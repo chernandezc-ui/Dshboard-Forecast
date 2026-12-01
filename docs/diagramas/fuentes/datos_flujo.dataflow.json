@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Del archivo al dashboard: carga de datos con SQLite",
+    "locale": "es",
+    "output": "datos_flujo.html",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    { "label": "Archivos" },
+    { "label": "Al iniciar el servidor" },
+    { "label": "SQLite" },
+    { "label": "Servidor local" },
+    { "label": "Pantallas" }
+  ],
+  "nodes": [
+    { "id": "estandar", "type": "external", "label": "Presupuesto", "sublabel": "Excel · 7 hojas", "stage": 0, "row": 0, "tag": "obligatorio" },
+    { "id": "bi", "type": "external", "label": "BI de cosecha", "sublabel": "171.872 registros diarios", "stage": 0, "row": 1, "tag": "histórico" },
+    { "id": "podas", "type": "external", "label": "Historial podas", "sublabel": "Parquet · 301 filas", "stage": 0, "row": 2, "tag": "poda real" },
+    { "id": "fpya", "type": "external", "label": "Excel F-PYA", "sublabel": "matriz de poda · detalle", "stage": 0, "row": 3, "tag": "opcional" },
+    { "id": "cargador", "type": "backend", "label": "cargar_datos.py", "sublabel": "lee, resuelve nombres, escribe", "stage": 1, "row": 1, "tag": "solo si cambió" },
+    { "id": "controles", "type": "security", "label": "Controles", "sublabel": "kg oficial · curvas suman 1", "stage": 1, "row": 2, "tag": "frena si falla" },
+    { "id": "db", "type": "database", "label": "dashboard.db", "sublabel": "datos/ · maestros y hechos", "stage": 2, "row": 1, "tag": "SQLite" },
+    { "id": "api", "type": "backend", "label": "servidor.py", "sublabel": "/api/datos/*", "stage": 3, "row": 1, "tag": "solo lectura" },
+    { "id": "app", "type": "frontend", "label": "Dashboard", "sublabel": "Escenarios · Gantt · Histórico", "stage": 4, "row": 1, "tag": "sin subir nada" },
+    { "id": "navegador", "type": "frontend", "label": "Navegador", "sublabel": "escenarios y precios", "stage": 4, "row": 3, "tag": "hoy: local" }
+  ],
+  "flows": [
+    { "id": "f-estandar", "from": "estandar", "to": "cargador", "label": "7 hojas", "classification": "presupuesto", "variant": "emphasis" },
+    { "id": "f-bi", "from": "bi", "to": "cargador", "label": "registros diarios", "classification": "histórico", "variant": "emphasis" },
+    { "id": "f-podas", "from": "podas", "to": "cargador", "label": "podas reales", "classification": "serie Real", "variant": "default" },
+    { "id": "f-fpya", "from": "fpya", "to": "cargador", "label": "matriz de poda", "classification": "opcional", "variant": "dashed" },
+    { "id": "f-controles", "from": "cargador", "to": "controles", "label": "filas leídas", "classification": "staging", "variant": "default" },
+    { "id": "f-db", "from": "controles", "to": "db", "label": "carga aprobada", "classification": "transacción", "variant": "emphasis" },
+    { "id": "f-sql", "from": "db", "to": "api", "label": "consultas SQL", "classification": "modo lectura", "variant": "emphasis" },
+    { "id": "f-json", "from": "api", "to": "app", "label": "JSON por pantalla", "classification": "al abrir la página", "variant": "emphasis" },
+    { "id": "f-local", "from": "app", "to": "navegador", "label": "guardado local", "classification": "trabajo de la persona", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Qué se carga y de dónde",
+      "items": [
+        "El presupuesto estándar trae casi todo: Programacion, curvas, tiempos, Wish List, curvas en ejecución, siembra y matriz",
+        "El BI de cosecha y el parquet de podas llegan aparte porque cambian a otro ritmo",
+        "El Excel maestro F-PYA solo hace falta mientras la matriz de poda del estándar siga vacía"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Por qué hay controles antes de escribir",
+      "items": [
+        "Si un control falla, la base anterior sigue sirviendo: no se mezcla un archivo a medias",
+        "Cada curva y cada fila del Wish List debe sumar 1; el kg oficial de cada campaña debe coincidir",
+        "Cada archivo se guarda con su huella: sin cambios no se vuelve a cargar"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Qué no cambia",
+      "items": [
+        "Subir un archivo a mano en Carga de Datos sigue funcionando como respaldo",
+        "Los escenarios y los precios siguen en el navegador hasta decidir moverlos a la base",
+        "El servidor abre la base en solo lectura, igual que hoy con las bases del BI"
+      ]
+    }
+  ]
+}

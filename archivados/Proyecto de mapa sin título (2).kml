@@ -1,0 +1,3473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="1YEiQ8p8HfYV1denhxYROfsmwoOwRTjEw">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>Proyecto de mapa sin título</name>
+	<gx:CascadingStyle kml:id="__managed_style_270756888D42F75549C0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40a21f7b</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_09C193510742F75549C1_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40a21f7b</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_270756888D42F75549C0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40a21f7b</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_09C193510742F75549C1_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40a21f7b</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_09C193510742F75549C1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_09C193510742F75549C1_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_09C193510742F75549C1_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_39E283B84142F75549C0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_07DB25869942F75549C0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_07DB25869942F75549C0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_07DB25869942F75549C0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_270756888D42F75549C0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_270756888D42F75549C0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_270756888D42F75549C0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_068FDF01F642F75549BC_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_068FDF01F642F75549BC">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_068FDF01F642F75549BC_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_068FDF01F642F75549BC_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_39E283B84142F75549C0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_39E283B84142F75549C0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_39E283B84142F75549C0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_39E283B84142F75549C0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0052F3C04242F75549C3">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0052F3C04242F75549C3_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0052F3C04242F75549C3_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_0052F3C04242F75549C3_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_07DB25869942F75549C0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0052F3C04242F75549C3_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+				<displayMode>hide</displayMode>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_07A96EFCD342F75549BF_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_07A96EFCD342F75549BF">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_07DB25869942F75549C0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_17901C567A42F75549C0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_17901C567A42F75549C0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_17901C567A42F75549C0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_17901C567A42F75549C0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_17901C567A42F75549C0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_068FDF01F642F75549BC_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ffa21f7b</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40bc47ab</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_07A96EFCD342F75549BF_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>5.33333</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<Folder id="02DDD2BACF42F64191A4">
+		<ex:extension>base64;GgA</ex:extension>
+		<name>Carpeta sin título</name>
+		<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+		<Folder id="09F670D73342F641A80C">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>VALVULA1</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="1A013F6FDD42F641A80C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55016036182508</longitude>
+					<latitude>-7.035753377738943</latitude>
+					<altitude>88.9040316443136</altitude>
+					<heading>66.62101512393089</heading>
+					<tilt>0.2041468324767234</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>624.109661333132</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_0052F3C04242F75549C3</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54980542152143,-7.035429454811424,0 -79.55059717957825,-7.03593610485748,0 -79.54999967980991,-7.036868665878302,0 -79.5492224817893,-7.036371004622684,0 -79.54980542152143,-7.035429454811424,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="25264B532642F641A80C">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>VALVULA 3</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="315584FEE442F641A80C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.5479213237731</longitude>
+					<latitude>-7.034825340786888</latitude>
+					<altitude>92.82538885859974</altitude>
+					<heading>61.38188155048861</heading>
+					<tilt>0.2041445409142425</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>574.6442142003071</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_17901C567A42F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54815744877828,-7.03439583552792,0 -79.54896367010421,-7.034891841338555,0 -79.54836825617154,-7.035829461919785,0 -79.54756323486373,-7.035333887937647,0 -79.54815744877828,-7.03439583552792,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="484DA614EE42F641A80C">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>VALVULA 2</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="5B2E1CCE1D42F641A80C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54847408315982</longitude>
+					<latitude>-7.035485259361425</latitude>
+					<altitude>92.67371012575848</altitude>
+					<heading>66.69810795490862</heading>
+					<tilt>0.204141083569098</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>466.6120792836592</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_17901C567A42F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54899397427776,-7.034918285159749,0 -79.54977192797229,-7.035412491420212,0 -79.54918518644968,-7.036357409482594,0 -79.54839270954221,-7.035841331252111,0 -79.54899397427776,-7.034918285159749,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="065A048BD742F6437506">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0C188180FD42F645B9BE">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54773081436893</longitude>
+					<latitude>-7.035310093176006</latitude>
+					<altitude>92.11809287596499</altitude>
+					<heading>12.90483516418429</heading>
+					<tilt>4.114105246185323</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>97.58596770760053</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_39E283B84142F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54753291806179,-7.035364870286998,0 -79.54836724860567,-7.035871233717346,0 -79.54755839616936,-7.037094270390868,0 -79.54677438583855,-7.036588334039857,0 -79.54753291806179,-7.035364870286998,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="04C3EF4CD442F64683D0">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0D157E982342F647D1A1">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54956385576587</longitude>
+					<latitude>-7.037637512815895</latitude>
+					<altitude>87.41284211696052</altitude>
+					<heading>110.1908200733053</heading>
+					<tilt>0</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>613.0932556470361</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54916175552812,-7.036391166031269,0 -79.54838470275733,-7.037634879393084,0 -79.54758328227173,-7.037106101843917,0 -79.54838980672007,-7.035898437464605,0 -79.54916175552812,-7.036391166031269,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0C2DEDF4ED42F647F6A1">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0A870536F142F6491DF9">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54987345949851</longitude>
+					<latitude>-7.038000172669204</latitude>
+					<altitude>87.97272190608783</altitude>
+					<heading>86.27913880176662</heading>
+					<tilt>0</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>1497.180115533265</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54917507757898,-7.036417909073032,0 -79.54998073163837,-7.036915917929456,0 -79.54922010386164,-7.038142259795063,0 -79.5484208962575,-7.037639414598606,0 -79.54917507757898,-7.036417909073032,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0224064E2A42F64A0617">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0D801172FB42F64B1F3C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55002285205143</longitude>
+					<latitude>-7.037289178818208</latitude>
+					<altitude>86.22967930603832</altitude>
+					<heading>59.69860829790671</heading>
+					<tilt>0.2128213316488407</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>423.0075053457404</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55082514568171,-7.037435781737046,0 -79.55005843260071,-7.038671800236367,0 -79.54923688177036,-7.038148733055561,0 -79.54999577231912,-7.036923860804377,0 -79.55082514568171,-7.037435781737046,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0B66BFDDF442F64B2E5C">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="00089E753442F64B7497">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55002285205143</longitude>
+					<latitude>-7.037289178818208</latitude>
+					<altitude>86.22967930603832</altitude>
+					<heading>59.69860829790903</heading>
+					<tilt>0.2128213316454156</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>423.0075053457404</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55063021741826,-7.035953363082443,0 -79.5514085598133,-7.036449103941913,0 -79.55083682661387,-7.037392290012314,0 -79.55001883393449,-7.03689290246761,0 -79.55063021741826,-7.035953363082443,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="05EE643D7C42F64D41D9">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0DEEEA682342F64DE164">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55157755828898</longitude>
+					<latitude>-7.037221282554362</latitude>
+					<altitude>84.32650560033434</altitude>
+					<heading>54.98514915559894</heading>
+					<tilt>9.399676938918825</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>273.2759719809474</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.551469331576,-7.036487840227271,0 -79.55227868453514,-7.036992544375574,0 -79.55196096268195,-7.037447261731995,0 -79.55168687739808,-7.03793634837498,0 -79.55089637183519,-7.037432624573052,0 -79.55119069106294,-7.036973647252434,0 -79.551469331576,-7.036487840227271,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="01997B341642F64E72A9">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0460F8A70F42F64F08F4">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54925193372409</longitude>
+					<latitude>-7.039560929020512</latitude>
+					<altitude>87.7718341986543</altitude>
+					<heading>54.98501189246056</heading>
+					<tilt>9.400524869814358</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>850.614095377241</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55086850373998,-7.037469834592959,0 -79.55166440781613,-7.037980016765369,0 -79.55127868590304,-7.038586449931251,0 -79.55089545936831,-7.039188165228103,0 -79.55011804459103,-7.038690314639795,0 -79.55048125289964,-7.038082404330209,0 -79.55086850373998,-7.037469834592959,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="004B30E4D542F64FACB4">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="08036E03AA42F6508AA7">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55187545755977</longitude>
+					<latitude>-7.038087885408083</latitude>
+					<altitude>84.14445851129874</altitude>
+					<heading>54.73183555896892</heading>
+					<tilt>9.400222607223858</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>644.7883909955272</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55230309860357,-7.037005903546369,0 -79.55312429483428,-7.037515716887643,0 -79.5525042388881,-7.038461483084653,0 -79.55170839117719,-7.037945793026418,0 -79.55200612730061,-7.037447423177606,0 -79.55230309860357,-7.037005903546369,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0CE38ED5C542F6514E76">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0EB8FF42B142F6521140">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55127007229432</longitude>
+					<latitude>-7.03922081379219</latitude>
+					<altitude>87.2466048668132</altitude>
+					<heading>54.73199403759877</heading>
+					<tilt>9.40014349440372</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>590.9225839138527</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55168837431464,-7.037984910488068,0 -79.55248488643716,-7.038495650394788,0 -79.55173023055117,-7.0397179924694,0 -79.55090984057675,-7.039218652995405,0 -79.55168837431464,-7.037984910488068,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="011CB6757B42F6562CE4">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0BC8C8D12C42F656C8CB">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55332542375203</longitude>
+					<latitude>-7.038823519679497</latitude>
+					<altitude>83.92659853424145</altitude>
+					<heading>54.73131724556879</heading>
+					<tilt>9.399415841772171</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>95.47970336578148</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55314562677138,-7.037532958231464,0 -79.55392762458024,-7.038034224427795,0 -79.55332642757477,-7.038971344645043,0 -79.55252593159692,-7.03846453788071,0 -79.55314562677138,-7.037532958231464,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0A4061161442F657816E">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0048278B8342F657BD1B">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55226092788662</longitude>
+					<latitude>-7.039486848362635</latitude>
+					<altitude>86.27449530929978</altitude>
+					<heading>54.73102173367803</heading>
+					<tilt>9.400439812234577</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>792.6789971759717</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55250871525286,-7.038504683967976,0 -79.55331179303815,-7.03902498673953,0 -79.55255872730721,-7.040241429097416,0 -79.55175484511938,-7.039714378292336,0 -79.55250871525286,-7.038504683967976,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="065C2245B042F6B20A9C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54855042475226</longitude>
+					<latitude>-7.039613382740012</latitude>
+					<altitude>86.91066917598977</altitude>
+					<heading>150.8193593561877</heading>
+					<tilt>0.4571836441714852</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>85.27603758443547</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54764509350039,-7.040686818306601,0 -79.54839755458802,-7.03946796865764,0 -79.54919966269536,-7.03997139647879,0 -79.54843664809894,-7.04117690237626,0 -79.54764509350039,-7.040686818306601,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="0F793F2E2E42F6B25537">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.54953507255408</longitude>
+					<latitude>-7.041048828071475</latitude>
+					<altitude>81.8033257474098</altitude>
+					<heading>150.8195052120679</heading>
+					<tilt>0.4571941375376668</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>231.5213644911274</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54848987658069,-7.041215795767911,0 -79.54925932789412,-7.039998662382968,0 -79.55005658223963,-7.040502352864756,0 -79.54964855046332,-7.041114100195466,0 -79.54925443740642,-7.041728032602327,0 -79.54848987658069,-7.041215795767911,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="00ED37230642F6B2F618">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.5496473474999</longitude>
+					<latitude>-7.041591005442441</latitude>
+					<altitude>80.19944236353527</altitude>
+					<heading>150.8195297011038</heading>
+					<tilt>0.457189970219739</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>173.4899285981191</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.54929545113838,-7.041730790490299,0 -79.55007711936203,-7.040506441865985,0 -79.55088352219032,-7.041027318017498,0 -79.55070161523959,-7.041329551337078,0 -79.55050542410984,-7.041631722972439,0 -79.55030653966369,-7.041929457004918,0 -79.55011005929346,-7.04223457599211,0 -79.54929545113838,-7.041730790490299,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="0DFB6A059242F6B3A94E">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55015904737743</longitude>
+					<latitude>-7.040527954307309</latitude>
+					<altitude>84.4132216034308</altitude>
+					<heading>150.8198619007345</heading>
+					<tilt>0.4571813198131535</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>52.98164540449763</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_068FDF01F642F75549BC</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55009628502954,-7.040485598832699,0 -79.55088545486026,-7.039279335491792,0 -79.55169384513549,-7.039779213265691,0 -79.5509072222016,-7.040994249936068,0 -79.55009628502954,-7.040485598832699,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0495DF2D3242F65F5760">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="03676C356742F65F8EBE">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55433386402383</longitude>
+					<latitude>-7.039301473341746</latitude>
+					<altitude>84.39730519483471</altitude>
+					<heading>53.46356788638158</heading>
+					<tilt>4.15603381043359</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>1228.821526210086</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_17901C567A42F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.5533275905816,-7.039031271211972,0 -79.55416499684488,-7.039541208498327,0 -79.55374913680457,-7.040156197680908,0 -79.55335284966648,-7.040756927093438,0 -79.55257506944901,-7.040260352714331,0 -79.55296198153465,-7.039639326537788,0 -79.5533275905816,-7.039031271211972,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="02F875E73042F65FB158">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0A7124D47442F660723B">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.5522796981019</longitude>
+					<latitude>-7.038841682487119</latitude>
+					<altitude>84.2373633351844</altitude>
+					<heading>56.64243489604106</heading>
+					<tilt>16.21421001896121</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>1333.77627854934</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_17901C567A42F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55395560510041,-7.038051409199369,0 -79.55478216541425,-7.038570763317411,0 -79.55417507818274,-7.039520989018594,0 -79.55335214197022,-7.038999919557071,0 -79.55366126200092,-7.038522198367636,0 -79.55395560510041,-7.038051409199369,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="01577E30C642F6662081">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="07AFCBC8FD42F66625B1">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55494515096956</longitude>
+					<latitude>-7.039270039676659</latitude>
+					<altitude>84.78095985353181</altitude>
+					<heading>56.64288636734862</heading>
+					<tilt>16.21164250130289</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>311.1164623788864</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55480983655701,-7.038597075343872,0 -79.55559809065764,-7.039094412305357,0 -79.55528506557827,-7.039557349178698,0 -79.55513033030924,-7.039789085058654,0 -79.55498657119844,-7.040026150122059,0 -79.55419807361808,-7.039532765315839,0 -79.55480983655701,-7.038597075343872,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="02A498A98B42F66644C1">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0C3CFD473642F667166F">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55425656837313</longitude>
+					<latitude>-7.040892454645467</latitude>
+					<altitude>78.77149451600265</altitude>
+					<heading>56.64281615913549</heading>
+					<tilt>16.21129323644621</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>172.0017760648261</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55419140741982,-7.039562479018232,0 -79.55497336647694,-7.040053163927139,0 -79.55475683782436,-7.040355793298743,0 -79.55455627977204,-7.040667577373127,0 -79.55418596421494,-7.041274081521611,0 -79.55337334831319,-7.040784176893138,0 -79.55419140741982,-7.039562479018232,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="0132EF148C42F6B529A9">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55089368957873</longitude>
+					<latitude>-7.042602918285761</latitude>
+					<altitude>82.87246276366004</altitude>
+					<heading>150.8203555265744</heading>
+					<tilt>0.4571883198026984</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>150.6148896203922</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55014707122982,-7.042259803633764,0 -79.55053201088624,-7.041661527133498,0 -79.55091069751099,-7.041044595894254,0 -79.55168602412328,-7.041552980495588,0 -79.55101246953967,-7.04265644121369,0 -79.55081041320264,-7.042530621900704,0 -79.5507386219715,-7.042627766677849,0 -79.55014707122982,-7.042259803633764,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0AACD2A1D142F66747CE">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+		</Folder>
+		<Folder id="06D955C21B42F668A63C">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0FAF8CA35842F669A470">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55524090541537</longitude>
+					<latitude>-7.040615676570649</latitude>
+					<altitude>76.48789190219742</altitude>
+					<heading>148.8193111840081</heading>
+					<tilt>4.014380187664938</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>1071.590996460436</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55424649673745,-7.041329526903106,0 -79.55463741615314,-7.040700963771493,0 -79.55472724976217,-7.040544004319496,0 -79.55483293673461,-7.04038905625462,0 -79.55494306212286,-7.040239203828394,0 -79.55500215086627,-7.040161769131339,0 -79.55504201983973,-7.040088200813323,0 -79.55583604240424,-7.040588741526991,0 -79.55544098846279,-7.041195616927746,0 -79.55523002297066,-7.04150808080861,0 -79.55504874911828,-7.041834281351576,0 -79.55424649673745,-7.041329526903106,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0EE1D9230A42F669B81F">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="03197F446E42F66AA4AC">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55590272148099</longitude>
+					<latitude>-7.03974846663186</latitude>
+					<altitude>80.66897273832664</altitude>
+					<heading>148.8193275469845</heading>
+					<tilt>4.013831798847316</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>200.4037222082844</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55566372499405,-7.039139397277789,0 -79.55644137601641,-7.039614028557663,0 -79.55628338204869,-7.039850353184788,0 -79.55619902804122,-7.03999288525478,0 -79.55613851748309,-7.040096269952035,0 -79.55599963087148,-7.04033309429339,0 -79.55584682480864,-7.040568125223887,0 -79.55504465654772,-7.040076885969183,0 -79.5551187488727,-7.039975041756882,0 -79.55518619446559,-7.039859781261496,0 -79.55534482039786,-7.039605325786629,0 -79.55566372499405,-7.039139397277789,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="03E426CFCF42F66B7E87">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0FA8C746BA42F66C9FE0">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55655025433981</longitude>
+					<latitude>-7.041215918726755</latitude>
+					<altitude>74.8374821287567</altitude>
+					<heading>148.8193700755603</heading>
+					<tilt>4.013940522946958</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>373.1269242307827</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55508457078955,-7.041845743205,0 -79.55512258744852,-7.041776339678793,0 -79.5551661751058,-7.041704496181387,0 -79.55526302112034,-7.041532621674277,0 -79.55546792173274,-7.041228690408762,0 -79.55586228378043,-7.040610812861021,0 -79.55664753595072,-7.041105796719552,0 -79.55625179145453,-7.04171843361437,0 -79.55606458222155,-7.042032889187642,0 -79.55586766121067,-7.042335202132901,0 -79.55508457078955,-7.041845743205,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="093F3110A142F66E002B">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="01326AA03642F66FB186">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55650657047441</longitude>
+					<latitude>-7.040162057692628</latitude>
+					<altitude>77.13624171838505</altitude>
+					<heading>148.8193438880336</heading>
+					<tilt>4.013840176166319</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>213.7134354630326</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55587095066103,-7.040589023258834,0 -79.5560109218772,-7.040379949050478,0 -79.55616930580332,-7.040109160122664,0 -79.55646540214961,-7.03963688817605,0 -79.55728034357591,-7.040154770400383,0 -79.55712006427795,-7.040388531260941,0 -79.55704167654548,-7.04050010368384,0 -79.55696897422959,-7.040624308941541,0 -79.55688065914711,-7.040748149236645,0 -79.5568182250594,-7.040866623295934,0 -79.55665953659231,-7.041084792100174,0 -79.55587095066103,-7.040589023258834,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0B1AC60FD342F67AA31E">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0274BDF00342F67B9206">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55707245652113</longitude>
+					<latitude>-7.041597870950898</latitude>
+					<altitude>74.85973048094976</altitude>
+					<heading>148.8196952157482</heading>
+					<tilt>4.013812201462347</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>169.2730888810001</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55590238772172,-7.042352770435136,0 -79.55600013659704,-7.042211457601153,0 -79.55610371049737,-7.042046043105155,0 -79.55629019756431,-7.041732616032717,0 -79.55668392499204,-7.04112274693545,0 -79.55748385558475,-7.041635147990664,0 -79.55729524092617,-7.041916563597377,0 -79.55709216658083,-7.042245521356882,0 -79.55690000492793,-7.042552929156146,0 -79.55669740496637,-7.042853382536444,0 -79.55590238772172,-7.042352770435136,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="04933DDC4D42F67BF040">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="040AA6CEF342F67CF7D3">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55852133183728</longitude>
+					<latitude>-7.041983099756626</latitude>
+					<altitude>74.57509826342968</altitude>
+					<heading>148.8199125751256</heading>
+					<tilt>4.014052770856522</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>551.4499733241973</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55670323117377,-7.041107389867956,0 -79.55730750401456,-7.040171132892955,0 -79.55809700803962,-7.040671737510692,0 -79.55805669427329,-7.040720613996368,0 -79.55802573185537,-7.04076132757385,0 -79.55792786123064,-7.040891952541691,0 -79.55785022263778,-7.041004742079942,0 -79.55778325110721,-7.041118633546657,0 -79.55770574831716,-7.041244227607993,0 -79.55763428421557,-7.041372002531464,0 -79.55756751119519,-7.041492643623134,0 -79.55749549097432,-7.04160915676123,0 -79.55670323117377,-7.041107389867956,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="0557DA214642F6B45F44">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55178880397389</longitude>
+					<latitude>-7.039918621003197</latitude>
+					<altitude>87.80742633645201</altitude>
+					<heading>150.8204645960512</heading>
+					<tilt>0.4571832804614078</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>80.3526403396336</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55092947064492,-7.041008416625772,0 -79.55170109704115,-7.039786256304343,0 -79.55250931128971,-7.040298346507058,0 -79.55171789062412,-7.041513139064929,0 -79.55092947064492,-7.041008416625772,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0941BB7EDD42F67D0F5B">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="06A234F0F042F67DF548">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55868758412498</longitude>
+					<latitude>-7.043182692100086</latitude>
+					<altitude>74.25028843284169</altitude>
+					<heading>148.8199330439848</heading>
+					<tilt>4.014463986933684</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>1204.721272975003</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.557531597745,-7.041629464721593,0 -79.55780876522526,-7.041149581029412,0 -79.55795780649657,-7.040910266705293,0 -79.55806423118783,-7.040783479921429,0 -79.55812896040051,-7.040690896484123,0 -79.55891021143613,-7.041185292604345,0 -79.55877232054179,-7.041423622726274,0 -79.55862915182975,-7.041663353463302,0 -79.55847493478122,-7.04189402384222,0 -79.55831450297278,-7.042125337566331,0 -79.557531597745,-7.041629464721593,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="02079A928742F67E0A41">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="045DB12DF442F67EEFDF">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55812653725198</longitude>
+					<latitude>-7.042226737048527</latitude>
+					<altitude>76.15750681495288</altitude>
+					<heading>148.8200432931277</heading>
+					<tilt>4.013987832717363</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>448.288610913005</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55672704192544,-7.042875374626953,0 -79.55693089625076,-7.042574245701987,0 -79.55712592833787,-7.042267244613576,0 -79.55731172775351,-7.041959281188009,0 -79.55750859532642,-7.041654031330284,0 -79.55830351201529,-7.042154767658145,0 -79.55820977974213,-7.042299525191121,0 -79.55812525026937,-7.042447175546889,0 -79.55792456959549,-7.042784558113786,0 -79.5577403756968,-7.043092490629834,0 -79.55753360213122,-7.043392753887979,0 -79.55672704192544,-7.042875374626953,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0646C840A242F67F2BA4">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="097493C2EC42F67FE668">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55886332594552</longitude>
+					<latitude>-7.042368950715008</latitude>
+					<altitude>73.3348895408145</altitude>
+					<heading>160.3929232740801</heading>
+					<tilt>7.142892554217831</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>684.7396653671603</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55756987004719,-7.043414610902489,0 -79.55796464718171,-7.042803584817712,0 -79.558138776475,-7.042487264487299,0 -79.55833279596941,-7.042178982294899,0 -79.55911493106687,-7.042679446328893,0 -79.55873271028953,-7.043293481546555,0 -79.5585289307361,-7.043595456190496,0 -79.55834796015023,-7.043898035267933,0 -79.55756987004719,-7.043414610902489,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0930B29B1442F68006FB">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="01E864E9AB42F68356B7">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55868557445329</longitude>
+					<latitude>-7.041884756756314</latitude>
+					<altitude>73.8442672620294</altitude>
+					<heading>156.8920964423226</heading>
+					<tilt>24.50945184246362</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>533.8219256447337</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55835086258368,-7.042149950371017,0 -79.55850856490875,-7.041916038594703,0 -79.55866276364561,-7.041681506327096,0 -79.55881225391434,-7.041435209542121,0 -79.55894162330961,-7.041202683140164,0 -79.55972309959066,-7.04168770775768,0 -79.55956831283622,-7.041923807605322,0 -79.55942298970668,-7.042158991054575,0 -79.55928100246553,-7.042401833673706,0 -79.55913457468419,-7.042642681050482,0 -79.55835086258368,-7.042149950371017,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="05C25ED45042F6845533">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55912103923379</longitude>
+					<latitude>-7.042718744874158</latitude>
+					<altitude>73.06788581435865</altitude>
+					<heading>156.8923608421765</heading>
+					<tilt>24.50771494212118</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>68.2202506275644</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55837760853312,-7.043927414922392,0 -79.55875516593625,-7.04330844727331,0 -79.55915380959111,-7.042687788930311,0 -79.55995125362057,-7.043201599778052,0 -79.55955932232747,-7.043828156377042,0 -79.55918780680346,-7.04444068090215,0 -79.55837760853312,-7.043927414922392,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="08B9AE36A642F684D960">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="063EA037DE42F6865A2C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55961323172737</longitude>
+					<latitude>-7.042483438967952</latitude>
+					<altitude>71.93605416989685</altitude>
+					<heading>144.7421674778537</heading>
+					<tilt>21.81061072300663</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>494.3595595539956</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55916645206369,-7.042667290165082,0 -79.559739910004,-7.041708285771336,0 -79.56058185382702,-7.042244439224572,0 -79.56026571913675,-7.042705829138346,0 -79.56011198950881,-7.042936663208978,0 -79.55996547748121,-7.043170044207024,0 -79.55916645206369,-7.042667290165082,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="05F18C8B6C42F6867B01">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="066217373942F6873280">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.5621595352454</longitude>
+					<latitude>-7.044406829406085</latitude>
+					<altitude>69.26014414105033</altitude>
+					<heading>144.7424797094113</heading>
+					<tilt>21.81062035350258</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>497.2418330999791</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56249568252724,-7.044758766757388,0 -79.56264415786251,-7.044522390768226,0 -79.56281278549363,-7.044281748992844,0 -79.5631114727082,-7.043829173761072,0 -79.56372439530993,-7.044219409710808,0 -79.56345358201506,-7.044734161400448,0 -79.56310704185009,-7.045158626842063,0 -79.56249568252724,-7.044758766757388,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0CC2271DA642F6886D19">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0C7124145542F68967EC">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56281275855706</longitude>
+					<latitude>-7.045203029209727</latitude>
+					<altitude>70.11409304081987</altitude>
+					<heading>150.8181546229201</heading>
+					<tilt>0.4571838664797125</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>87.92980317833099</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56247571026945,-7.044792173252234,0 -79.56310288036239,-7.045185680777365,0 -79.56300011885797,-7.045339445234046,0 -79.56290522087384,-7.045498033027944,0 -79.56281888474172,-7.04565840813855,0 -79.56272480879463,-7.045812126230225,0 -79.56253408837944,-7.046122974112889,0 -79.56233182078662,-7.046423520393915,0 -79.56170257450898,-7.046011584466881,0 -79.56211417618378,-7.045416613081856,0 -79.56229301257035,-7.045102159825046,0 -79.56247571026945,-7.044792173252234,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="08E4E508BD42F71E7E7C">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56119008547896</longitude>
+					<latitude>-7.046199166544161</latitude>
+					<altitude>70.51231572043096</altitude>
+					<heading>143.9201993243499</heading>
+					<tilt>0.9132173680273001</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>263.5288875237893</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56084991905759,-7.045587343459532,0 -79.56162588109076,-7.046066165981374,0 -79.56123885482562,-7.046664606967687,0 -79.56087675746485,-7.047292641871265,0 -79.56006549279049,-7.046776866115603,0 -79.56027225054906,-7.04649209838853,0 -79.56046900317884,-7.046188991486193,0 -79.56084991905759,-7.045587343459532,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="08E97D4EFD42F71F0199">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56216237991906</longitude>
+					<latitude>-7.046608548294564</latitude>
+					<altitude>70.45774023187053</altitude>
+					<heading>143.9202136466442</heading>
+					<tilt>0.9132197060306089</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>279.8491159817786</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56165221326171,-7.046082417294536,0 -79.56228739640154,-7.046492343944603,0 -79.56152197149483,-7.04769589947743,0 -79.56090998836878,-7.047316299023121,0 -79.56127154392098,-7.04669359072425,0 -79.56165221326171,-7.046082417294536,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+			<Placemark id="072EAEE87D42F720B4DF">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.5544753626703</longitude>
+					<latitude>-7.044953793902409</latitude>
+					<altitude>80.91844744613506</altitude>
+					<heading>143.9196943378693</heading>
+					<tilt>0.9131934456167999</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>96.64862502869255</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55430496700208,-7.044889971870409,0 -79.55470127990884,-7.044292903836912,0 -79.55490270451413,-7.043991598482442,0 -79.55507995083322,-7.043686411630306,0 -79.55587743682149,-7.044199292856088,0 -79.55568263069873,-7.044492700706782,0 -79.55557547400316,-7.044636429064845,0 -79.55548260242071,-7.044785971916247,0 -79.55528415315392,-7.045087178461404,0 -79.55509628242001,-7.045392179005098,0 -79.55430496700208,-7.044889971870409,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="088A86FF8A42F68A09E9">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0B017B8E0142F68A6DDC">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56098195597477</longitude>
+					<latitude>-7.044485861891167</latitude>
+					<altitude>72.07230426066586</altitude>
+					<heading>150.8179008165718</heading>
+					<tilt>0.4572189994506178</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>577.5460496401502</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56089647584001,-7.045519965171507,0 -79.56165957555953,-7.044269652765379,0 -79.56245065981541,-7.044772531612733,0 -79.56207822598087,-7.045400824497008,0 -79.56167204475848,-7.045987358178297,0 -79.56128356560885,-7.045744622771945,0 -79.56089647584001,-7.045519965171507,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="09520C8DD442F68A939B">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0D43A54E9642F68B14D3">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56061828297304</longitude>
+					<latitude>-7.044892451798396</latitude>
+					<altitude>74.15500014708984</altitude>
+					<heading>150.8178531751804</heading>
+					<tilt>0.4572058918788192</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>394.8985935909878</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.5600566502841,-7.044997448876686,0 -79.56045416108837,-7.044376392321489,0 -79.5608152966912,-7.043742373150319,0 -79.56162853591111,-7.044264494068708,0 -79.56086787023401,-7.045497226645562,0 -79.5600566502841,-7.044997448876686,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="03D440968E42F68B4533">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0241E5795D42F68BDC06">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.5593254758611</longitude>
+					<latitude>-7.044618190801871</latitude>
+					<altitude>72.708737348943</altitude>
+					<heading>150.8177066180322</heading>
+					<tilt>0.457186337748935</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>122.4188185032472</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.55923280845458,-7.044480537048813,0 -79.56001483368715,-7.043229637860096,0 -79.56078526047148,-7.043722181429549,0 -79.56042189024163,-7.044351851682878,0 -79.56003903282587,-7.044976419731597,0 -79.55923280845458,-7.044480537048813,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0E58BC3EE142F6A40F78">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0FA3D4DFE142F6A656F4">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56158942034247</longitude>
+					<latitude>-7.043635284234846</latitude>
+					<altitude>68.20210589310406</altitude>
+					<heading>150.8164073780876</heading>
+					<tilt>0.457208317684891</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>428.7764561815857</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56168122162428,-7.044255928859716,0 -79.56224066030154,-7.043283614065283,0 -79.56306149423135,-7.043809042553222,0 -79.56276860515786,-7.044277298232527,0 -79.56246173757059,-7.044742217888754,0 -79.56168122162428,-7.044255928859716,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="09C07F0A0A42F6A66D2E">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="03DA33644F42F6A6C638">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.56094318612453</longitude>
+					<latitude>-7.04378567544817</latitude>
+					<altitude>69.45713542157021</altitude>
+					<heading>150.8162070670168</heading>
+					<tilt>0.4571837923445624</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>87.00445490709173</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56083952737694,-7.043708655598683,0 -79.5614519750465,-7.042786047130686,0 -79.56221330783036,-7.043263989101772,0 -79.56165533298608,-7.044235121939013,0 -79.56083952737694,-7.043708655598683,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Folder id="0BF6D899B542F6A6E183">
+			<ex:extension>base64;GgA</ex:extension>
+			<name>Carpeta sin título</name>
+			<styleUrl>#__managed_style_07A96EFCD342F75549BF</styleUrl>
+			<Placemark id="0FD2A034F442F6A76AC0">
+				<name>Polígono sin título</name>
+				<LookAt>
+					<longitude>-79.55701032801718</longitude>
+					<latitude>-7.04055305948116</latitude>
+					<altitude>76.27996804343813</altitude>
+					<heading>150.816182932319</heading>
+					<tilt>0.4573270007464221</tilt>
+					<gx:fovy>35</gx:fovy>
+					<range>2082.761143543466</range>
+					<altitudeMode>absolute</altitudeMode>
+				</LookAt>
+				<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-79.56002626980631,-7.043204518314482,0 -79.56033671165702,-7.042734557478701,0 -79.56049719469243,-7.042502291313125,0 -79.56064594500081,-7.042260890525812,0 -79.56140629019562,-7.042763956687059,0 -79.56110029662135,-7.043224037127722,0 -79.56080262369922,-7.043687104523928,0 -79.56002626980631,-7.043204518314482,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</Placemark>
+		</Folder>
+		<Placemark id="024D06DB1C42F6B6935F">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55332451102309</longitude>
+				<latitude>-7.041743825460195</latitude>
+				<altitude>79.35438047032356</altitude>
+				<heading>55.93974180772931</heading>
+				<tilt>19.97403604722736</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>587.0944325379969</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55254092944489,-7.040315939351038,0 -79.55330108383428,-7.040819617432337,0 -79.55292582042865,-7.041440873755325,0 -79.5525600739095,-7.042039340345487,0 -79.55174762117731,-7.041536666831925,0 -79.55254092944489,-7.040315939351038,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="0382E3EEAC42F6B76EE4">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55272823683742</longitude>
+				<latitude>-7.042110378317469</latitude>
+				<altitude>80.26919086295841</altitude>
+				<heading>149.59230933665</heading>
+				<tilt>17.8435778442757</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>99.34002524954849</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55258352408916,-7.042056558891024,0 -79.55278145901222,-7.041761397083045,0 -79.55296621763908,-7.041453977094853,0 -79.5531585425897,-7.04114947696171,0 -79.55333161669553,-7.040840278625685,0 -79.55414405032826,-7.041339786856422,0 -79.55393516480953,-7.041630147953608,0 -79.55373935645035,-7.041942911270445,0 -79.55354866814383,-7.042257388446499,0 -79.55335252260093,-7.042559651486153,0 -79.55258352408916,-7.042056558891024,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="0405C5416D42F6B9031C">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55378622645851</longitude>
+				<latitude>-7.042496825200434</latitude>
+				<altitude>77.27962517228845</altitude>
+				<heading>149.5924531527002</heading>
+				<tilt>17.84380942226124</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>183.378535476968</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55421937659399,-7.04138338883448,0 -79.55501507901587,-7.041893541299278,0 -79.55461791971136,-7.042494108571029,0 -79.55442712058965,-7.042803626135687,0 -79.5542497596679,-7.043113085643741,0 -79.55342843592926,-7.042602528669246,0 -79.55381163672041,-7.041985934793218,0 -79.55421937659399,-7.04138338883448,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="06E3674DE442F6B9BF30">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55385416864047</longitude>
+				<latitude>-7.043115145394735</latitude>
+				<altitude>79.60573511712049</altitude>
+				<heading>149.5927594525766</heading>
+				<tilt>17.84378854236371</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>175.8014189934693</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55266524841667,-7.043851538142394,0 -79.55339558808824,-7.042625038051685,0 -79.55423632092192,-7.043140687360117,0 -79.55383413349556,-7.043741223586474,0 -79.55362813224046,-7.044036024219247,0 -79.55345853237071,-7.044350822682129,0 -79.55266524841667,-7.043851538142394,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="005E1AA52842F6BB0884">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55195549679243</longitude>
+				<latitude>-7.042378273295177</latitude>
+				<altitude>81.62079136717223</altitude>
+				<heading>149.5925431400014</heading>
+				<tilt>17.84457879727217</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>462.5813093342003</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55178595573048,-7.043299197576564,0 -79.55256496916206,-7.042071378591675,0 -79.55333761525371,-7.042585266265923,0 -79.5525883510296,-7.043819933618618,0 -79.55178595573048,-7.043299197576564,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="0B835B6D0342F6BB722C">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55172840064667</longitude>
+				<latitude>-7.043189943822505</latitude>
+				<altitude>83.12633675637505</altitude>
+				<heading>149.592573089828</heading>
+				<tilt>17.84360525522196</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>109.2874684643721</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.5509774215306,-7.042782670075738,0 -79.55172197246316,-7.041565272997367,0 -79.55253065518765,-7.0420654057395,0 -79.55176740693901,-7.04327860877364,0 -79.5509774215306,-7.042782670075738,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="09D000945B42F6BC5F9B">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55472233628032</longitude>
+				<latitude>-7.044174793877112</latitude>
+				<altitude>81.44970598964517</altitude>
+				<heading>149.1938381609204</heading>
+				<tilt>33.03317984305152</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>285.9827895211492</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55348874224576,-7.044376381032405,0 -79.55385879586494,-7.043768446803726,0 -79.554262818312,-7.043181866239284,0 -79.5550415969893,-7.04366972681118,0 -79.55488208010375,-7.043951252146454,0 -79.55470444087811,-7.044219657371171,0 -79.55433079214646,-7.044768773335381,0 -79.55413413564963,-7.044649251113029,0 -79.5540707446976,-7.044748557000246,0 -79.55348874224576,-7.044376381032405,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="06A5E40ED042F6C27378">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55571411893334</longitude>
+				<latitude>-7.042792595320691</latitude>
+				<altitude>74.87222830681215</altitude>
+				<heading>149.1943490487144</heading>
+				<tilt>33.03354239854517</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>359.9406316926252</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55428646746191,-7.043130869674833,0 -79.55446638580084,-7.042818718076244,0 -79.55465109339355,-7.042509537592932,0 -79.55485645010431,-7.042215258786126,0 -79.55504215189309,-7.041905693708192,0 -79.55581884053954,-7.04239533396114,0 -79.55571944021186,-7.042543034897675,0 -79.55562954686613,-7.042702283481358,0 -79.55544866262291,-7.04301697862394,0 -79.55525328993845,-7.04332032859072,0 -79.55515602542516,-7.043471791040319,0 -79.55507493046277,-7.043616880094323,0 -79.55428646746191,-7.043130869674833,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="06E60AF27B42F6C2CD90">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55662601364776</longitude>
+				<latitude>-7.043425731908762</latitude>
+				<altitude>75.37252603796401</altitude>
+				<heading>150.7134884331981</heading>
+				<tilt>33.03263956456276</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>175.7705000759234</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55509478330767,-7.043640111770009,0 -79.55548474713825,-7.043042269772047,0 -79.55584848878208,-7.042419190775037,0 -79.55663782478892,-7.042911024412005,0 -79.55590326720792,-7.044157018022195,0 -79.55509478330767,-7.043640111770009,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="0FB62C20AC42F6C34C2C">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.5574398168082</longitude>
+				<latitude>-7.044558326761506</latitude>
+				<altitude>74.97995004343638</altitude>
+				<heading>161.2627559498248</heading>
+				<tilt>0</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>1111.803111535264</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55593982447149,-7.044176043462323,0 -79.55667686218214,-7.042926622826028,0 -79.55749068810096,-7.043467157785774,0 -79.55708484676538,-7.044055518334085,0 -79.55689523682484,-7.044353313335108,0 -79.55671450424308,-7.044660375139651,0 -79.55593982447149,-7.044176043462323,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="0F2EDF3C1342F6C3D1A0">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55742429338854</longitude>
+				<latitude>-7.045259700517057</latitude>
+				<altitude>74.55458047608609</altitude>
+				<heading>143.919341966003</heading>
+				<tilt>0.9132115279534935</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>222.7421302280346</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55674054622193,-7.044684621375208,0 -79.55751932781889,-7.043482302618659,0 -79.55829922090847,-7.04396132711457,0 -79.55792328718961,-7.044575617334797,0 -79.55753245389091,-7.045176052988243,0 -79.55674054622193,-7.044684621375208,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="0A6EDFEA0542F6C47EE0">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55826919342495</longitude>
+				<latitude>-7.045199531584039</latitude>
+				<altitude>72.66326724904296</altitude>
+				<heading>143.9194004752408</heading>
+				<tilt>0.9131953807855496</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>110.0907345253836</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55756730115145,-7.045200242179412,0 -79.55795641155754,-7.04460143005413,0 -79.55833532729368,-7.043993363811397,0 -79.55913184680139,-7.044501912669407,0 -79.55873948776092,-7.045094826716977,0 -79.55835896896519,-7.045692421270575,0 -79.55756730115145,-7.045200242179412,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+		<Placemark id="06AD1DEFFF42F6C4C6BC">
+			<name>Polígono sin título</name>
+			<LookAt>
+				<longitude>-79.55916464139789</longitude>
+				<latitude>-7.045472274235888</latitude>
+				<altitude>73.32081868251899</altitude>
+				<heading>143.9196167807661</heading>
+				<tilt>0.9132352071843887</tilt>
+				<gx:fovy>35</gx:fovy>
+				<range>387.9664053984743</range>
+				<altitudeMode>absolute</altitudeMode>
+			</LookAt>
+			<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+			<Polygon>
+				<outerBoundaryIs>
+					<LinearRing>
+						<coordinates>
+							-79.55841882758619,-7.045746164773464,0 -79.55919621124289,-7.044538204998229,0 -79.55999150933476,-7.04504764639672,0 -79.55919754953659,-7.046233964119136,0 -79.55841882758619,-7.045746164773464,0 
+						</coordinates>
+					</LinearRing>
+				</outerBoundaryIs>
+			</Polygon>
+		</Placemark>
+	</Folder>
+	<Placemark id="0876D4557742F6A870E4">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54729460197863</longitude>
+			<latitude>-7.039015211341418</latitude>
+			<altitude>90.48928836687259</altitude>
+			<heading>150.8163818748995</heading>
+			<tilt>0.4572335176773735</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>780.0173527769223</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54515508409507,-7.039124488562283,0 -79.54594691673097,-7.037901177561841,0 -79.54674221000867,-7.038408101210659,0 -79.54595801186719,-7.039631847461822,0 -79.54515508409507,-7.039124488562283,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="06F675001942F6A90233">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54622137853778</longitude>
+			<latitude>-7.038023555656541</latitude>
+			<altitude>94.78560232793477</altitude>
+			<heading>150.816762068573</heading>
+			<tilt>0.4571895911176984</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>167.8997465861357</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54673245281865,-7.036656019420207,0 -79.54751343446837,-7.03715602354708,0 -79.54675664154306,-7.038372782657459,0 -79.5459652720742,-7.037873907886517,0 -79.54673245281865,-7.036656019420207,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0648CBBF8B42F6A9A774">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54757408943736</longitude>
+			<latitude>-7.037211562364897</latitude>
+			<altitude>91.95549468291891</altitude>
+			<heading>150.8172259225981</heading>
+			<tilt>0.4571809139113519</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>47.02353348867746</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54754755111441,-7.037179554767167,0 -79.54835515673001,-7.037684481943516,0 -79.54757558673406,-7.038890263058446,0 -79.54678638606016,-7.038395082707524,0 -79.54717153054432,-7.037789337612415,0 -79.54736604420134,-7.037489593431472,0 -79.54754755111441,-7.037179554767167,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0EC6F2392242F6AF3AB4">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54776507828633</longitude>
+			<latitude>-7.039630508606009</latitude>
+			<altitude>88.32481699117487</altitude>
+			<heading>150.8175801887356</heading>
+			<tilt>0.4572145336887885</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>515.6006704872561</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54598671730905,-7.039640981982418,0 -79.54639532794396,-7.039033152365331,0 -79.54676974236615,-7.038419707219259,0 -79.54755668228995,-7.038933434673756,0 -79.54679978159132,-7.040142554447211,0 -79.54598671730905,-7.039640981982418,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="09EC85C7C342F6AFA9FC">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54783718323991</longitude>
+			<latitude>-7.039883501408157</latitude>
+			<altitude>88.06879377690476</altitude>
+			<heading>150.8176955907064</heading>
+			<tilt>0.4571933191565507</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>219.9850852513919</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54683531107621,-7.040174593778619,0 -79.54757876984979,-7.038944257794047,0 -79.54837280151771,-7.039446040845796,0 -79.54766358327814,-7.040563737820853,0 -79.5474537765365,-7.040437324970417,0 -79.54740206145597,-7.040529064322636,0 -79.54683531107621,-7.040174593778619,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0F007B4AB842F6B04F14">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54886141597623</longitude>
+			<latitude>-7.038860542083204</latitude>
+			<altitude>89.3489816940035</altitude>
+			<heading>150.817848315024</heading>
+			<tilt>0.4571900092566781</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>173.897784814053</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54760281265884,-7.038908403571651,0 -79.54837753166474,-7.037695301490219,0 -79.54916727220558,-7.038200458022629,0 -79.54896707343825,-7.038498405181258,0 -79.5487796137234,-7.038805358726274,0 -79.54858512401255,-7.039101398034376,0 -79.54840496275907,-7.039413750294454,0 -79.54760281265884,-7.038908403571651,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="01418722BF42F6B11873">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55006316433351</longitude>
+			<latitude>-7.039769053026319</latitude>
+			<altitude>87.91305255864759</altitude>
+			<heading>150.8189325360635</heading>
+			<tilt>0.4571914685683989</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>194.2666067954088</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54843128380695,-7.03942828291766,0 -79.54920542555159,-7.038216458422457,0 -79.55001735369886,-7.03872025568158,0 -79.549611897386,-7.039315003534167,0 -79.54923031309046,-7.039930889175719,0 -79.54843128380695,-7.03942828291766,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="02D70F365842F6B19881">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55035002653862</longitude>
+			<latitude>-7.040287265854713</latitude>
+			<altitude>85.76548001676062</altitude>
+			<heading>150.8189399556091</heading>
+			<tilt>0.4572038441938106</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>366.7570941315353</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.549278488807,-7.03998647680416,0 -79.54966623600276,-7.039365670994051,0 -79.55008392537738,-7.03875668443157,0 -79.55085166405051,-7.039261568601074,0 -79.55008039571027,-7.040472432072143,0 -79.549278488807,-7.03998647680416,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="03EF50DBDA42F7174899">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.56013605133359</longitude>
+			<latitude>-7.045874693302527</latitude>
+			<altitude>74.69321825427605</altitude>
+			<heading>143.9199936041952</heading>
+			<tilt>0.9132065014215071</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>187.6949113945375</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55924060353576,-7.046249631772564,0 -79.55945252318234,-7.04596190980659,0 -79.55963649274899,-7.045659992878122,0 -79.559823326104,-7.045344609860654,0 -79.56002305356581,-7.045056941530699,0 -79.56081955019658,-7.045558879836224,0 -79.56062473084482,-7.045856090981265,0 -79.5604404964288,-7.046161317105707,0 -79.56004044063158,-7.046756241258421,0 -79.55924060353576,-7.046249631772564,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="02E5F74B0742F7219F5F">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55597638097997</longitude>
+			<latitude>-7.045692260620399</latitude>
+			<altitude>78.2338831628317</altitude>
+			<heading>143.9200139224699</heading>
+			<tilt>0.9132042092459408</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>171.762594828233</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55513628774558,-7.045412689810404,0 -79.55551923170094,-7.044811251618456,0 -79.55591568780794,-7.044218569209558,0 -79.55668756857675,-7.044709683321265,0 -79.55650559335938,-7.045017391880833,0 -79.55640370037847,-7.045163934913738,0 -79.55635028624687,-7.045234134985283,0 -79.55630412371733,-7.045309962703549,0 -79.55610255981264,-7.045604819183052,0 -79.55591881503923,-7.045909784994306,0 -79.55513628774558,-7.045412689810404,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0BD6A09E9442F7222300">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55694731889326</longitude>
+			<latitude>-7.046376773750489</latitude>
+			<altitude>78.11393406838702</altitude>
+			<heading>143.9202556530015</heading>
+			<tilt>0.9131969554912904</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>121.1622449539573</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55595134934383,-7.04593023054962,0 -79.556339845937,-7.045326972185341,0 -79.55654913685645,-7.045027911115289,0 -79.55673082938037,-7.044719417904544,0 -79.55750874566854,-7.045212568919708,0 -79.55711988639094,-7.045822256749044,0 -79.55676530146401,-7.046454460563885,0 -79.55595134934383,-7.04593023054962,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="094BD6615842F7234EA9">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55763975503625</longitude>
+			<latitude>-7.046885132023773</latitude>
+			<altitude>74.25408872590879</altitude>
+			<heading>143.9208207839098</heading>
+			<tilt>0.9131921804308634</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>87.86541580730955</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55679328005805,-7.046470423970748,0 -79.55715692314369,-7.045848033164795,0 -79.55753886167317,-7.045239668234068,0 -79.55832758020135,-7.045745470632848,0 -79.5581464065254,-7.046018609115171,0 -79.55797078836058,-7.046299203097033,0 -79.55779832909867,-7.046577827900403,0 -79.5576274398795,-7.04685006500375,0 -79.55742423363127,-7.046720502177844,0 -79.55735446770557,-7.046826697676653,0 -79.55679328005805,-7.046470423970748,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="036E29603242F723E6CE">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55865863833017</longitude>
+			<latitude>-7.047189523542762</latitude>
+			<altitude>74.51384771679112</altitude>
+			<heading>147.9715756555785</heading>
+			<tilt>2.535267933345101</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1690.038045783585</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55762720851271,-7.046992134581397,0 -79.55839331733759,-7.04578014757178,0 -79.55916944393823,-7.046264296719027,0 -79.55880667591387,-7.046881257182766,0 -79.55842648976208,-7.047492867779937,0 -79.55762720851271,-7.046992134581397,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0E93AF350B42F7248E48">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55937567750635</longitude>
+			<latitude>-7.046431408181408</latitude>
+			<altitude>73.77232930137747</altitude>
+			<heading>147.9716833259221</heading>
+			<tilt>2.534640076475121</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>111.3121708340441</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55845764172008,-7.047517930095633,0 -79.55920864500143,-7.046287956701223,0 -79.56000549273854,-7.046800224790535,0 -79.55981533114297,-7.047106864261313,0 -79.55962150796024,-7.047411506255601,0 -79.55926438610412,-7.048033181109008,0 -79.55886654515683,-7.047768860260947,0 -79.55845764172008,-7.047517930095633,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0D387C50D642F72573EC">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.56052758586567</longitude>
+			<latitude>-7.047574708255001</latitude>
+			<altitude>73.66040213336062</altitude>
+			<heading>147.971967638033</heading>
+			<tilt>2.534708827076549</tilt>
+			<gx:fovy>35.00000000000001</gx:fovy>
+			<range>332.2610154332142</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55930613783561,-7.048053612141008,0 -79.56004166249896,-7.046805475449388,0 -79.56084675542314,-7.047333319103589,0 -79.56066167782672,-7.0476020336197,0 -79.56049006529597,-7.047880505927578,0 -79.5603325890809,-7.0481756764051,0 -79.56012426052737,-7.04843339020438,0 -79.55992154336599,-7.048309807115433,0 -79.55986610903193,-7.048397174599195,0 -79.55930613783561,-7.048053612141008,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0C2742919842F72B31FC">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55697192274982</longitude>
+			<latitude>-7.046238633474585</latitude>
+			<altitude>77.77135828817923</altitude>
+			<heading>147.9720431280273</heading>
+			<tilt>2.535747471977509</tilt>
+			<gx:fovy>35.00000000000002</gx:fovy>
+			<range>2943.925774859672</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.56009588767537,-7.04854452036796,0 -79.56031693100286,-7.048260672448589,0 -79.56042185634121,-7.048121200974734,0 -79.56050187636046,-7.047964638028539,0 -79.56067924663681,-7.047654897869406,0 -79.56088157246666,-7.047352555258833,0 -79.56149727749664,-7.047745111648047,0 -79.56131572986108,-7.04806338300205,0 -79.56115165109918,-7.048379895807262,0 -79.56110930112986,-7.048470947567603,0 -79.56106059628223,-7.048541796837377,0 -79.56094920101019,-7.048680424437441,0 -79.56073340327633,-7.048960610272147,0 -79.56009588767537,-7.04854452036796,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="06EABB303A42F72CE983">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.56016636413605</longitude>
+			<latitude>-7.049014793141401</latitude>
+			<altitude>73.1835620807317</altitude>
+			<heading>147.9713493770277</heading>
+			<tilt>2.534632620346847</tilt>
+			<gx:fovy>35.00000000000002</gx:fovy>
+			<range>140.6446164701993</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55928510793069,-7.049837703738866,0 -79.55968761998986,-7.049236223421295,0 -79.56004019360701,-7.048617745158722,0 -79.56068653074674,-7.049039726202593,0 -79.55992088425873,-7.050246933522931,0 -79.55928510793069,-7.049837703738866,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="03BAB4C4C042F734858C">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55715139126137</longitude>
+			<latitude>-7.048199967760483</latitude>
+			<altitude>74.45668958528464</altitude>
+			<heading>147.9705686160256</heading>
+			<tilt>2.535214328145607</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.344738559099</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09C193510742F75549C1</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.5575694407016,-7.047060284448088,0 -79.55838079766846,-7.047568687672421,0 -79.55760881878727,-7.048769290750419,0 -79.55683425330048,-7.048289700588421,0 -79.5575694407016,-7.047060284448088,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="03C34A304D42F7369A5C">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55842604073987,-7.047599711507411,0 -79.55922731712465,-7.048113254623643,0 -79.55844706102752,-7.049307737442324,0 -79.55764371705163,-7.048784742464314,0 -79.55842604073987,-7.047599711507411,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0D60A6B52A42F736F68F">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55926106523204,-7.048138054659042,0 -79.56001563712719,-7.048596287138498,0 -79.55926545457652,-7.049818139973405,0 -79.55847218020638,-7.049330620890592,0 -79.55926106523204,-7.048138054659042,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="09C0C9B2B942F73816F7">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55674314985043,-7.046557807598744,0 -79.55751296525271,-7.047019238058104,0 -79.55675849909214,-7.048235876706006,0 -79.55595899300005,-7.047726395381815,0 -79.55634319165594,-7.047139136069379,0 -79.55674314985043,-7.046557807598744,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="004F830F8B42F73859A1">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55590535887305,-7.046016181820926,0 -79.55670504459502,-7.046528009133965,0 -79.55651894745442,-7.046820955183597,0 -79.55630308392263,-7.047108939798119,0 -79.55592140308514,-7.047709207505561,0 -79.55514212708378,-7.047209625619309,0 -79.55590535887305,-7.046016181820926,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="049EBBE5F242F738E3D4">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55508745095801,-7.045476701911253,0 -79.55588435689756,-7.045989504448529,0 -79.55509718464594,-7.047191219061295,0 -79.55431746885577,-7.046696373847521,0 -79.55508745095801,-7.045476701911253,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="080BDC5D4A42F7391EAE">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55427202464774,-7.044963284568282,0 -79.55506208431314,-7.045471858911371,0 -79.55427451402821,-7.046686614467598,0 -79.55347303833251,-7.046174105368785,0 -79.55427202464774,-7.044963284568282,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="020A34B0A842F7395FE6">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55344766358061,-7.044444058188049,0 -79.55422158256708,-7.044952136608675,0 -79.55347453858855,-7.046161230430062,0 -79.55267514481451,-7.045645966472351,0 -79.55344766358061,-7.044444058188049,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0A530C055242F73A4A54">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55603974242909</longitude>
+			<latitude>-7.050060192860871</latitude>
+			<altitude>75.81916067784505</altitude>
+			<heading>147.9702199911767</heading>
+			<tilt>2.535218209528962</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1613.104918359896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55261569852887,-7.043926260276945,0 -79.55340610252718,-7.044420535743519,0 -79.55303145556248,-7.04502594914233,0 -79.55263867201053,-7.045628392796284,0 -79.55182048048619,-7.04513685616085,0 -79.55220968557092,-7.044522162108235,0 -79.55261569852887,-7.043926260276945,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0D1BACE50642F73D378C">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55174629653693,-7.043380345708097,0 -79.55254455870568,-7.043874278053395,0 -79.55175239146529,-7.045093823489007,0 -79.550955065111,-7.044590709771834,0 -79.55174629653693,-7.043380345708097,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0BF83E5AE142F73D8C3C">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.5509404340979,-7.04285496145923,0 -79.55173003719277,-7.043360564272565,0 -79.55091264435929,-7.044564877707477,0 -79.55014385756036,-7.04405063185169,0 -79.5509404340979,-7.04285496145923,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0A783A330C42F73DDE29">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55008651405927,-7.042329796429125,0 -79.55091553670492,-7.042854454617477,0 -79.55048563107866,-7.043441160674226,0 -79.55011168847932,-7.044061099472489,0 -79.54932192241554,-7.043529272789511,0 -79.55008651405927,-7.042329796429125,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0EDD99DEFC42F73E2FD0">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.5492629158567,-7.041818160796202,0 -79.55007589371759,-7.042312431468646,0 -79.5492958723831,-7.043543094745141,0 -79.54848250897426,-7.043026684836744,0 -79.5492629158567,-7.041818160796202,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="047899F38042F73E8186">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54843691201766,-7.041279724904913,0 -79.54924217548918,-7.041800744275773,0 -79.54849391392622,-7.043002972681357,0 -79.5476640273322,-7.042507804566964,0 -79.54843691201766,-7.041279724904913,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0AE17389D942F73ED3D1">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54760512860582,-7.040764695211132,0 -79.5483802359812,-7.041263430611024,0 -79.54762772157619,-7.042477700016849,0 -79.54682670973335,-7.041952432585793,0 -79.54760512860582,-7.040764695211132,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="00B71A526C42F73F1C86">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55032265079626</longitude>
+			<latitude>-7.046505924932055</latitude>
+			<altitude>85.852502316699</altitude>
+			<heading>147.9695184016204</heading>
+			<tilt>2.535214214290211</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1603.061786426115</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54678153092857,-7.040228400197448,0 -79.54758095744623,-7.040730441743618,0 -79.54680472182592,-7.041953138351305,0 -79.54599375852273,-7.041439900531564,0 -79.54678153092857,-7.040228400197448,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="007C4387D142F7419466">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.5488266535536</longitude>
+			<latitude>-7.044158077570678</latitude>
+			<altitude>89.54766311579485</altitude>
+			<heading>147.9674117937715</heading>
+			<tilt>2.535148174197598</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1437.005875813047</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54593611846575,-7.039718908433683,0 -79.54674569942433,-7.040223071635944,0 -79.5459760529414,-7.041429490512906,0 -79.54519327488907,-7.040924041096394,0 -79.54593611846575,-7.039718908433683,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="02BE45886142F741FF8C">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.5488266535536</longitude>
+			<latitude>-7.044158077570678</latitude>
+			<altitude>89.54766311579485</altitude>
+			<heading>147.9674117937715</heading>
+			<tilt>2.535148174197598</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1437.005875813047</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54513380706855,-7.039180070262741,0 -79.54591963991157,-7.039685309229816,0 -79.54516218055495,-7.040922729797088,0 -79.54436060478265,-7.04042124306961,0 -79.54513380706855,-7.039180070262741,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="063C3D78F042F744C9EC">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55761871149429</longitude>
+			<latitude>-7.049835782727111</latitude>
+			<altitude>70.4992771692673</altitude>
+			<heading>150.5061002105915</heading>
+			<tilt>0.1180492147091596</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1208.442390197015</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55926562314447,-7.049868840774806,0 -79.55989791298846,-7.050290609060604,0 -79.55910521801921,-7.051484406576065,0 -79.55848072686778,-7.051088157075714,0 -79.55926562314447,-7.049868840774806,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0273144E8142F7453540">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55761871149429</longitude>
+			<latitude>-7.049835782727111</latitude>
+			<altitude>70.4992771692673</altitude>
+			<heading>150.5061002105915</heading>
+			<tilt>0.1180492147091596</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1208.442390197015</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55844784987305,-7.049369270870297,0 -79.55923754811603,-7.049872517566608,0 -79.55885934537417,-7.050438571773181,0 -79.55845326775447,-7.051062017041169,0 -79.55766121306068,-7.050567736979523,0 -79.55844784987305,-7.049369270870297,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="03E662AF0042F745947F">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55761871149429</longitude>
+			<latitude>-7.049835782727111</latitude>
+			<altitude>70.4992771692673</altitude>
+			<heading>150.5061002105915</heading>
+			<tilt>0.1180492147091596</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1208.442390197015</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55761272197422,-7.048832344289581,0 -79.55841794109975,-7.049350063855876,0 -79.55764383527072,-7.050545963757842,0 -79.55683869307659,-7.050039167726842,0 -79.55761272197422,-7.048832344289581,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="009B41860242F745F400">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55761871149429</longitude>
+			<latitude>-7.049835782727111</latitude>
+			<altitude>70.4992771692673</altitude>
+			<heading>150.5061002105915</heading>
+			<tilt>0.1180492147091596</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1208.442390197015</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55680043006214,-7.048316339690751,0 -79.55758408480334,-7.04881962012301,0 -79.5568119709622,-7.050028527911582,0 -79.55603702592383,-7.049537553820177,0 -79.55680043006214,-7.048316339690751,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="06C5111A4442F7464F98">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55761871149429</longitude>
+			<latitude>-7.049835782727111</latitude>
+			<altitude>70.4992771692673</altitude>
+			<heading>150.5061002105915</heading>
+			<tilt>0.1180492147091596</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1208.442390197015</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.5559297417922,-7.04776781667569,0 -79.55674478614118,-7.048278478845547,0 -79.55596662845811,-7.049498164820168,0 -79.55516426258062,-7.048988533301336,0 -79.5559297417922,-7.04776781667569,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="02AFCF70F542F74A36D8">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55600489616276</longitude>
+			<latitude>-7.048250384354828</latitude>
+			<altitude>75.80238174680326</altitude>
+			<heading>150.5053315032962</heading>
+			<tilt>0.1180510219226071</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1306.191783157701</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09C193510742F75549C1</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55511564206225,-7.047242694202098,0 -79.55590900917257,-7.04774647597671,0 -79.55513225439675,-7.048964880674821,0 -79.55432306314516,-7.048452836073228,0 -79.55511564206225,-7.047242694202098,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0646C9D68842F74B3A9C">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55600489616276</longitude>
+			<latitude>-7.048250384354828</latitude>
+			<altitude>75.80238174680326</altitude>
+			<heading>150.5053315032962</heading>
+			<tilt>0.1180510219226071</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1306.191783157701</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55429016858207,-7.046735433996773,0 -79.55509337481212,-7.047237319046011,0 -79.55430396428039,-7.048435051113333,0 -79.55350538536086,-7.047944350945347,0 -79.55429016858207,-7.046735433996773,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="003DAA92D442F74B8460">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55600489616276</longitude>
+			<latitude>-7.048250384354828</latitude>
+			<altitude>75.80238174680326</altitude>
+			<heading>150.5053315032962</heading>
+			<tilt>0.1180510219226071</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1306.191783157701</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55345869451719,-7.046196629189019,0 -79.55427318944491,-7.04671919954581,0 -79.55347502913551,-7.047946794683658,0 -79.55263783251992,-7.047436569581765,0 -79.55345869451719,-7.046196629189019,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0CAD183F7242F74BD7E7">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55600489616276</longitude>
+			<latitude>-7.048250384354828</latitude>
+			<altitude>75.80238174680326</altitude>
+			<heading>150.5053315032962</heading>
+			<tilt>0.1180510219226071</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1306.191783157701</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55265468821317,-7.045677936808305,0 -79.55344757832748,-7.046183369780046,0 -79.55264849275265,-7.047418738828831,0 -79.55184819450386,-7.046911227486041,0 -79.55265468821317,-7.045677936808305,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0E4AC40CB842F74C21F3">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55600489616276</longitude>
+			<latitude>-7.048250384354828</latitude>
+			<altitude>75.80238174680326</altitude>
+			<heading>150.5053315032962</heading>
+			<tilt>0.1180510219226071</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1306.191783157701</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55180676160765,-7.045157382761985,0 -79.55263818480717,-7.0456547324717,0 -79.55184478339164,-7.046896924105321,0 -79.55101270825108,-7.046389640165522,0 -79.55180676160765,-7.045157382761985,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0B75315EC042F74CFAE3">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55179276024404</longitude>
+			<latitude>-7.045885625099879</latitude>
+			<altitude>83.23761327525148</altitude>
+			<heading>150.5048145623019</heading>
+			<tilt>0.1180508838561757</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1298.756594703882</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55094675382757,-7.044616127451085,0 -79.55174998472755,-7.045119558743642,0 -79.55099631427863,-7.046358601593153,0 -79.55017386567148,-7.045830818791328,0 -79.55094675382757,-7.044616127451085,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="06A1A56FAA42F74D5261">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55179255442047</longitude>
+			<latitude>-7.045885509462527</latitude>
+			<altitude>83.23761292441868</altitude>
+			<heading>150.5048144932257</heading>
+			<tilt>0.1180508837851666</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1298.756594703882</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.5501328949242,-7.044081006402474,0 -79.55092604086865,-7.044613769834936,0 -79.55017335650011,-7.045828970848565,0 -79.54935070433844,-7.045318066586025,0 -79.5501328949242,-7.044081006402474,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="069335CD0942F74DA711">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55179255442047</longitude>
+			<latitude>-7.045885509462527</latitude>
+			<altitude>83.23761292441868</altitude>
+			<heading>150.5048144932257</heading>
+			<tilt>0.1180508837851666</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1298.756594703882</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54928596170066,-7.043570476814516,0 -79.5501101326643,-7.044086298618408,0 -79.54933437189693,-7.045312767252367,0 -79.54851156975577,-7.044797100126402,0 -79.54928596170066,-7.043570476814516,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="02BFDDE0AA42F74E00CC">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55179255442047</longitude>
+			<latitude>-7.045885509462527</latitude>
+			<altitude>83.23761292441868</altitude>
+			<heading>150.5048144932257</heading>
+			<tilt>0.1180508837851666</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1298.756594703882</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54848026417031,-7.043042692200641,0 -79.54927089029177,-7.043556436001065,0 -79.54851019224867,-7.044779022239869,0 -79.54770753286512,-7.044300256747019,0 -79.54848026417031,-7.043042692200641,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0A8850E50342F74E5130">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55179255442047</longitude>
+			<latitude>-7.045885509462527</latitude>
+			<altitude>83.23761292441868</altitude>
+			<heading>150.5048144932257</heading>
+			<tilt>0.1180508837851666</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1298.756594703882</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54765081672828,-7.042523280028149,0 -79.54846562567307,-7.043048341868691,0 -79.54768225151051,-7.044265040907347,0 -79.54690077852355,-7.043764571685423,0 -79.54765081672828,-7.042523280028149,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="08570E929E42F74F1A9F">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54781754145131</longitude>
+			<latitude>-7.043653832601549</latitude>
+			<altitude>89.64794069103154</altitude>
+			<heading>150.5043268582019</heading>
+			<tilt>0.1180507648046225</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1292.346134272957</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54679159532772,-7.042004938309772,0 -79.54761609211211,-7.042514528861624,0 -79.54685408902201,-7.043724739686456,0 -79.54605421959623,-7.043218094690593,0 -79.54679159532772,-7.042004938309772,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="01210B91E642F74F75E0">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54781754145131</longitude>
+			<latitude>-7.043653832601549</latitude>
+			<altitude>89.64794069103154</altitude>
+			<heading>150.5043268582019</heading>
+			<tilt>0.1180507648046225</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1292.346134272957</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54597324573432,-7.041475666075083,0 -79.54679837362568,-7.041971107231273,0 -79.54603663976029,-7.043207135780327,0 -79.54521795100207,-7.042700037653845,0 -79.54597324573432,-7.041475666075083,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="00C8C3981942F74FC9F0">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54781754145131</longitude>
+			<latitude>-7.043653832601549</latitude>
+			<altitude>89.64794069103154</altitude>
+			<heading>150.5043268582019</heading>
+			<tilt>0.1180507648046225</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1292.346134272957</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54518158609601,-7.040944533120827,0 -79.54595305406352,-7.041465162028189,0 -79.54518633027509,-7.042699107199428,0 -79.54437481169121,-7.042203361522051,0 -79.54518158609601,-7.040944533120827,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="027C95162542F750160B">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.54781754145131</longitude>
+			<latitude>-7.043653832601549</latitude>
+			<altitude>89.64794069103154</altitude>
+			<heading>150.5043268582019</heading>
+			<tilt>0.1180507648046225</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1292.346134272957</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.54434987632007,-7.040438987701218,0 -79.54515000213907,-7.040952451651107,0 -79.54437255009657,-7.042183174264166,0 -79.54353908149406,-7.041666171705224,0 -79.54396235830539,-7.0410582487526,0 -79.54434987632007,-7.040438987701218,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="06715CED5E42F760D5C0">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55808077265073</longitude>
+			<latitude>-7.051841697755052</latitude>
+			<altitude>71.02671562170597</altitude>
+			<heading>147.9730573601136</heading>
+			<tilt>2.534725068642332</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>373.1077331785127</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_07DB25869942F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.5576807912494,-7.052363202913594,0 -79.55844062208152,-7.05113377896769,0 -79.55906165726132,-7.051530930646156,0 -79.55887837046927,-7.051851757554785,0 -79.55873784251831,-7.052186434229022,0 -79.55854547896858,-7.052484505843079,0 -79.55830818312018,-7.052766913342248,0 -79.5576807912494,-7.052363202913594,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0A04B3F62342F7728979">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55751919020804</longitude>
+			<latitude>-7.053903376295752</latitude>
+			<altitude>73.02863626298209</altitude>
+			<heading>147.9725224828805</heading>
+			<tilt>2.534606089416506</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>73.94586514700677</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55689868277027,-7.053618443679191,0 -79.55728279587697,-7.053030528764196,0 -79.55765559195601,-7.052413241608963,0 -79.55827993751006,-7.052799810386925,0 -79.5579096536141,-7.05340554744391,0 -79.557521499063,-7.054011188251089,0 -79.55689868277027,-7.053618443679191,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0F0C201A0C42F77337E0">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55620147778644</longitude>
+			<latitude>-7.053128817083129</latitude>
+			<altitude>75.66126803825453</altitude>
+			<heading>147.9724737348378</heading>
+			<tilt>2.534636515696241</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>150.4537937160421</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55606425765637,-7.053097248164263,0 -79.5564876965594,-7.052504824573205,0 -79.55683435172476,-7.051882541194182,0 -79.55762814132278,-7.052384862022263,0 -79.55726096899545,-7.053002757602774,0 -79.55686138609357,-7.053602155259304,0 -79.55606425765637,-7.053097248164263,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0A80D3231342F77414E3">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55782077335097</longitude>
+			<latitude>-7.050984954294511</latitude>
+			<altitude>71.65864035427035</altitude>
+			<heading>149.7448778062129</heading>
+			<tilt>0.3753789725553987</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>184.3603617634471</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55686044258029,-7.051843410829554,0 -79.55762401068509,-7.050644688520732,0 -79.55840330869312,-7.051130095002149,0 -79.55764917064218,-7.052343053744998,0 -79.55686044258029,-7.051843410829554,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="00558EA8B642F774BF00">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55598286474513</longitude>
+			<latitude>-7.051484937655566</latitude>
+			<altitude>75.10301603552659</altitude>
+			<heading>149.7446978931136</heading>
+			<tilt>0.3753738083198538</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>96.75068758747329</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55523044768616,-7.052567151766747,0 -79.55562774391299,-7.051969141654673,0 -79.55600807010781,-7.051366741536012,0 -79.55681159066999,-7.051867271475997,0 -79.55644832392063,-7.052478895652201,0 -79.55603756733791,-7.053076056581826,0 -79.55523044768616,-7.052567151766747,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0413F0A3D042F77FCABC">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55623151071669</longitude>
+			<latitude>-7.051269633494374</latitude>
+			<altitude>74.92448946737363</altitude>
+			<heading>149.7447834852318</heading>
+			<tilt>0.3753900476055107</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>372.4017898572129</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55602673407087,-7.05133285296216,0 -79.55679901487946,-7.050110990620927,0 -79.55759158288407,-7.05062720553487,0 -79.55682094370556,-7.051822309549715,0 -79.55602673407087,-7.05133285296216,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0156A0AE5242F79F7A76">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55478042886855</longitude>
+			<latitude>-7.052145886376614</latitude>
+			<altitude>75.95398794920648</altitude>
+			<heading>149.7447265167358</heading>
+			<tilt>0.3753872739457602</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>325.3482268913649</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55440857868369,-7.052044249921844,0 -79.55478459223592,-7.051444971403012,0 -79.55486212343516,-7.051359360183578,0 -79.55493872020176,-7.051246609326386,0 -79.55518008072677,-7.050837368824937,0 -79.55598871711057,-7.051342332357859,0 -79.5552013250247,-7.052545875111861,0 -79.55440857868369,-7.052044249921844,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="0CC073B29042F7A0A010">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55562562128071</longitude>
+			<latitude>-7.050290337882473</latitude>
+			<altitude>75.96918416030293</altitude>
+			<heading>168.4694556281702</heading>
+			<tilt>0.1726479451328523</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1063.044952024502</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55519988580203,-7.050807782169562,0 -79.55540346347291,-7.050516385709415,0 -79.55562633031677,-7.050176919636438,0 -79.55579445544518,-7.049881944575993,0 -79.55598416387961,-7.04960585628072,0 -79.55676503604577,-7.050095421792291,0 -79.55599395283555,-7.051313328057599,0 -79.55519988580203,-7.050807782169562,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+	<Placemark id="036317DDA842F7A31684">
+		<name>Polígono sin título</name>
+		<LookAt>
+			<longitude>-79.55079424429097</longitude>
+			<latitude>-7.049313111986041</latitude>
+			<altitude>83.12162596589111</altitude>
+			<heading>147.1836197736506</heading>
+			<tilt>1.414035841542616</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>2272.043697316549</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_270756888D42F75549C0</styleUrl>
+		<Polygon>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-79.55355043854236,-7.051508549547756,0 -79.55433179217349,-7.050304951278056,0 -79.55512746390539,-7.050805632528911,0 -79.5543606631298,-7.052006649421536,0 -79.55355043854236,-7.051508549547756,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+	</Placemark>
+</Document>
+</kml>

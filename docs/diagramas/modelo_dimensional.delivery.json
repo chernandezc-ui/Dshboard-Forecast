@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7314b722-b20f-48c2-97ae-a151f1c2d993",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\modelo_dimensional.archify.md",
+  "output": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+  "specification": {
+    "sha256": "be0235d599c748ed078f10af37aa136226a6e7d5b45f7ae2319da8ec10498c18",
+    "bytes": 9420
+  },
+  "artifact": {
+    "sha256": "443db73425a96c620d1defaa96383a1f15ab23a98a5063412630a09d6fa86e9d",
+    "bytes": 2263904
+  },
+  "explainer": {
+    "preparedSha256": "064fa8946d3f2dec9e96318e85e9cf3ed77f9052308f45f04cb2e16f7fb6ce99",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "erd-nucleo",
+        "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-nucleo.erd.json",
+        "relativePath": "erd-nucleo.erd.json",
+        "sha256": "3d358b52399086d6b9fd7ca309c164dce6414cf527328a1d1ffdb1a98bf328e4",
+        "bytes": 10449
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "erd-curvas",
+        "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-curvas.erd.json",
+        "relativePath": "erd-curvas.erd.json",
+        "sha256": "852d93af735625ecfc814cb34f9010ae6962edb3b4db930182ca1f7fb5f05647",
+        "bytes": 7484
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "erd-wish",
+        "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-wish.erd.json",
+        "relativePath": "erd-wish.erd.json",
+        "sha256": "d7d554b3a1ffffd6a1d8c1c06c469914db79d6512f2e947f5593527ad8f493ec",
+        "bytes": 10976
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "erd-login",
+        "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-login.erd.json",
+        "relativePath": "erd-login.erd.json",
+        "sha256": "bcb9fea7869f6abfccf242d092ddc60c0248d990fdbc7e0a262682e5af1cdb30",
+        "bytes": 5827
+      }
+    ]
+  }
+}

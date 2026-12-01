@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Login, eventos y calidad de la carga",
+    "locale": "es",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 50
+  },
+  "entities": [
+    {
+      "id": "dim_usuario",
+      "label": "dim_usuario",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 0,
+      "width": 237,
+      "attributes": [
+        {
+          "name": "usuario_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "login",
+          "type": "NVARCHAR(60)",
+          "key": "uk"
+        },
+        {
+          "name": "nombre",
+          "type": "NVARCHAR(120)"
+        },
+        {
+          "name": "rol",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "activo",
+          "type": "BIT"
+        },
+        {
+          "name": "clave_hash",
+          "type": "NVARCHAR(200)"
+        }
+      ]
+    },
+    {
+      "id": "dim_escenario",
+      "label": "dim_escenario",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 1,
+      "width": 211,
+      "attributes": [
+        {
+          "name": "escenario_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "nombre",
+          "type": "NVARCHAR(120)"
+        }
+      ]
+    },
+    {
+      "id": "dim_campania",
+      "label": "dim_campania",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 2,
+      "width": 211,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "campania",
+          "type": "NVARCHAR(5)",
+          "key": "uk"
+        }
+      ]
+    },
+    {
+      "id": "fact_evento_uso",
+      "label": "fact_evento_uso",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 0,
+      "width": 237,
+      "attributes": [
+        {
+          "name": "evento_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "usuario_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_usuario.usuario_key"
+        },
+        {
+          "name": "escenario_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_escenario.escenario_key"
+        },
+        {
+          "name": "ocurrio_en",
+          "type": "DATETIME2"
+        },
+        {
+          "name": "tipo_evento",
+          "type": "NVARCHAR(30)"
+        },
+        {
+          "name": "resultado",
+          "type": "NVARCHAR(10)"
+        },
+        {
+          "name": "duracion_ms",
+          "type": "INT"
+        }
+      ]
+    },
+    {
+      "id": "fact_carga",
+      "label": "fact_carga",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 1,
+      "width": 217,
+      "attributes": [
+        {
+          "name": "carga_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "usuario_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_usuario.usuario_key"
+        },
+        {
+          "name": "archivo",
+          "type": "NVARCHAR(200)"
+        },
+        {
+          "name": "hoja",
+          "type": "NVARCHAR(80)"
+        },
+        {
+          "name": "cargado_en",
+          "type": "DATETIME2"
+        },
+        {
+          "name": "huella",
+          "type": "NVARCHAR(64)"
+        },
+        {
+          "name": "filas_leidas",
+          "type": "INT"
+        },
+        {
+          "name": "filas_escritas",
+          "type": "INT"
+        }
+      ]
+    },
+    {
+      "id": "fact_control_calidad",
+      "label": "fact_control_calidad",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 2,
+      "width": 263,
+      "attributes": [
+        {
+          "name": "carga_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "fact_carga.carga_key"
+        },
+        {
+          "name": "control_codigo",
+          "type": "NVARCHAR(40)",
+          "key": "pk"
+        },
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "valor_esperado",
+          "type": "DECIMAL(16,3)"
+        },
+        {
+          "name": "valor_leido",
+          "type": "DECIMAL(16,3)"
+        },
+        {
+          "name": "paso",
+          "type": "BIT"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fact_evento_uso-a-dim_usuario",
+      "from": "fact_evento_uso",
+      "to": "dim_usuario",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "quién"
+    },
+    {
+      "id": "fact_evento_uso-a-dim_escenario",
+      "from": "fact_evento_uso",
+      "to": "dim_escenario",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "escenario"
+    },
+    {
+      "id": "fact_carga-a-dim_usuario",
+      "from": "fact_carga",
+      "to": "dim_usuario",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "quién cargó"
+    },
+    {
+      "id": "fact_control_calidad-a-fact_carga",
+      "from": "fact_control_calidad",
+      "to": "fact_carga",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "carga"
+    },
+    {
+      "id": "fact_control_calidad-a-dim_campania",
+      "from": "fact_control_calidad",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "campaña"
+    }
+  ]
+}

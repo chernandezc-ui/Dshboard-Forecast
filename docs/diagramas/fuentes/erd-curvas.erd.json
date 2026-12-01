@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Curvas, tiempos y matriz de poda",
+    "locale": "es",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 50
+  },
+  "entities": [
+    {
+      "id": "dim_variedad",
+      "label": "dim_variedad",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 0,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "nombre",
+          "type": "NVARCHAR(80)"
+        }
+      ]
+    },
+    {
+      "id": "dim_semana",
+      "label": "dim_semana",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 1,
+      "width": 190,
+      "attributes": [
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "semana_iso",
+          "type": "INT"
+        }
+      ]
+    },
+    {
+      "id": "dim_campania",
+      "label": "dim_campania",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 2,
+      "width": 211,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "campania",
+          "type": "NVARCHAR(5)",
+          "key": "uk"
+        }
+      ]
+    },
+    {
+      "id": "dim_bloque",
+      "label": "dim_bloque",
+      "sublabel": "dimensión",
+      "row": 2,
+      "col": 2,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "modulo",
+          "type": "NVARCHAR(20)"
+        }
+      ]
+    },
+    {
+      "id": "fact_perfil_tiempos",
+      "label": "fact_perfil_tiempos",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 0,
+      "width": 217,
+      "attributes": [
+        {
+          "name": "fundo",
+          "type": "NVARCHAR(20)",
+          "key": "pk"
+        },
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_variedad.variedad_key"
+        },
+        {
+          "name": "sem_poda_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "semanas_formacion",
+          "type": "INT"
+        },
+        {
+          "name": "semanas_cosecha",
+          "type": "INT"
+        }
+      ]
+    },
+    {
+      "id": "fact_curva_perfil",
+      "label": "fact_curva_perfil",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 1,
+      "width": 198,
+      "attributes": [
+        {
+          "name": "fundo",
+          "type": "NVARCHAR(20)",
+          "key": "pk"
+        },
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_variedad.variedad_key"
+        },
+        {
+          "name": "sem_poda_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "item",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "curva",
+          "type": "DECIMAL(9,6)"
+        }
+      ]
+    },
+    {
+      "id": "fact_curva_ejecucion",
+      "label": "fact_curva_ejecucion",
+      "sublabel": "hecho",
+      "row": 2,
+      "col": 1,
+      "width": 198,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_bloque.bloque_key"
+        },
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "valor",
+          "type": "DECIMAL(9,6)"
+        }
+      ]
+    },
+    {
+      "id": "fact_matriz_poda",
+      "label": "fact_matriz_poda",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 2,
+      "width": 263,
+      "attributes": [
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_variedad.variedad_key"
+        },
+        {
+          "name": "sem_poda_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "tipo_anio",
+          "type": "NVARCHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "factor_usado",
+          "type": "DECIMAL(9,4)"
+        },
+        {
+          "name": "factor_original",
+          "type": "DECIMAL(9,4)"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fact_perfil_tiempos-a-dim_variedad",
+      "from": "fact_perfil_tiempos",
+      "to": "dim_variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "variedad"
+    },
+    {
+      "id": "fact_perfil_tiempos-a-dim_semana",
+      "from": "fact_perfil_tiempos",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana de poda"
+    },
+    {
+      "id": "fact_curva_perfil-a-dim_variedad",
+      "from": "fact_curva_perfil",
+      "to": "dim_variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "variedad"
+    },
+    {
+      "id": "fact_curva_perfil-a-dim_semana",
+      "from": "fact_curva_perfil",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana de poda"
+    },
+    {
+      "id": "fact_curva_ejecucion-a-dim_campania",
+      "from": "fact_curva_ejecucion",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "campaña"
+    },
+    {
+      "id": "fact_curva_ejecucion-a-dim_bloque",
+      "from": "fact_curva_ejecucion",
+      "to": "dim_bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "bloque"
+    },
+    {
+      "id": "fact_curva_ejecucion-a-dim_semana",
+      "from": "fact_curva_ejecucion",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana"
+    },
+    {
+      "id": "fact_matriz_poda-a-dim_variedad",
+      "from": "fact_matriz_poda",
+      "to": "dim_variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "variedad"
+    },
+    {
+      "id": "fact_matriz_poda-a-dim_semana",
+      "from": "fact_matriz_poda",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana de poda"
+    }
+  ]
+}

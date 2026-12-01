@@ -1,0 +1,948 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Tablas SQLite del dashboard: de los archivos a los datos",
+    "locale": "es",
+    "output": "datos_modelo.html",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "estructura",
+        "label": "Quién es quién",
+        "focus": [
+          "fundo",
+          "modulo",
+          "variedad",
+          "bloque"
+        ],
+        "note": "Cada cosa existe una sola vez; los archivos la nombran como quieran."
+      },
+      {
+        "id": "presupuesto",
+        "label": "Presupuesto",
+        "focus": [
+          "bloque_campania",
+          "programacion_tramo",
+          "bloque",
+          "campania",
+          "licenciatario"
+        ],
+        "note": "355 filas de Programacion = tramos de las combinaciones bloque + campaña."
+      },
+      {
+        "id": "curvas",
+        "label": "Curvas, tiempos y matriz",
+        "focus": [
+          "perfil",
+          "curva_perfil",
+          "curva_ejecucion",
+          "curva_ejecucion_semana",
+          "matriz_poda"
+        ],
+        "note": "Tiempos y Curva_Proyectada son un solo perfil; cada curva suma 1."
+      },
+      {
+        "id": "wish",
+        "label": "Wish List",
+        "focus": [
+          "wish_list",
+          "wish_semana",
+          "campania",
+          "licenciatario"
+        ],
+        "note": "Una fila por campaña, condición y breeder; cada fila suma 1."
+      },
+      {
+        "id": "historico",
+        "label": "Histórico y podas",
+        "focus": [
+          "cosecha",
+          "cosecha_semana",
+          "poda_real",
+          "bloque_campania",
+          "carga"
+        ],
+        "note": "El BI llega diario; el dashboard lo lee resumido por semana."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 64,
+    "gapY": 52
+  },
+  "entities": [
+    {
+      "id": "fundo",
+      "label": "fundo",
+      "tag": "Estructura",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "fundo_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "nombre",
+          "type": "TEXT",
+          "key": "uk"
+        }
+      ],
+      "sublabel": "ACP, Qali"
+    },
+    {
+      "id": "modulo",
+      "label": "modulo",
+      "tag": "Estructura",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "modulo_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "fundo_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "fundo.fundo_id"
+        },
+        {
+          "name": "nombre",
+          "type": "TEXT"
+        },
+        {
+          "name": "tipo",
+          "type": "TEXT"
+        },
+        {
+          "name": "ingeniero",
+          "type": "TEXT"
+        }
+      ],
+      "sublabel": "hoy en el código"
+    },
+    {
+      "id": "variedad",
+      "label": "variedad",
+      "tag": "Estructura",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "variedad_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "nombre",
+          "type": "TEXT"
+        },
+        {
+          "name": "clave",
+          "type": "TEXT",
+          "key": "uk"
+        }
+      ],
+      "sublabel": "una sola escritura"
+    },
+    {
+      "id": "bloque",
+      "label": "bloque",
+      "tag": "Estructura",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "bloque_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "modulo_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "modulo.modulo_id"
+        },
+        {
+          "name": "variedad_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "variedad.variedad_id"
+        },
+        {
+          "name": "sector",
+          "type": "TEXT"
+        },
+        {
+          "name": "siembra",
+          "type": "TEXT"
+        }
+      ],
+      "sublabel": "módulo + variedad"
+    },
+    {
+      "id": "licenciatario",
+      "label": "licenciatario",
+      "tag": "Referencias y Wish",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "licenciatario_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "nombre",
+          "type": "TEXT",
+          "key": "uk"
+        }
+      ],
+      "sublabel": "breeder"
+    },
+    {
+      "id": "campania",
+      "label": "campania",
+      "tag": "Referencias y Wish",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "campania",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "anio_inicio",
+          "type": "INTEGER"
+        },
+        {
+          "name": "fenomeno",
+          "type": "TEXT"
+        },
+        {
+          "name": "tipo_anio",
+          "type": "TEXT"
+        },
+        {
+          "name": "kg_control",
+          "type": "REAL"
+        },
+        {
+          "name": "fecha_corte",
+          "type": "TEXT"
+        }
+      ],
+      "sublabel": "26/27"
+    },
+    {
+      "id": "wish_list",
+      "label": "wish_list",
+      "tag": "Referencias y Wish",
+      "row": 0,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "wish_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "campania",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "campania.campania"
+        },
+        {
+          "name": "condicion",
+          "type": "TEXT"
+        },
+        {
+          "name": "licenciatario_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "licenciatario.licenciatario_id"
+        },
+        {
+          "name": "licenciatario_detallado",
+          "type": "TEXT"
+        },
+        {
+          "name": "criterio",
+          "type": "TEXT"
+        },
+        {
+          "name": "aporte_licenciatario",
+          "type": "REAL"
+        }
+      ],
+      "sublabel": "hoja Wish List"
+    },
+    {
+      "id": "wish_semana",
+      "label": "wish_semana",
+      "tag": "Referencias y Wish",
+      "row": 0,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "wish_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "wish_list.wish_id"
+        },
+        {
+          "name": "semana",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "valor",
+          "type": "REAL"
+        }
+      ],
+      "sublabel": "52 semanas"
+    },
+    {
+      "id": "bloque_campania",
+      "label": "bloque_campania",
+      "tag": "Presupuesto",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "bc_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "bloque_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "bloque.bloque_id"
+        },
+        {
+          "name": "campania",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "campania.campania"
+        },
+        {
+          "name": "condicion",
+          "type": "TEXT"
+        },
+        {
+          "name": "licenciatario_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "licenciatario.licenciatario_id"
+        }
+      ],
+      "sublabel": "qué es cada bloque en cada campaña"
+    },
+    {
+      "id": "programacion_tramo",
+      "label": "programacion_tramo",
+      "tag": "Presupuesto",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "tramo_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "bc_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "bloque_campania.bc_id"
+        },
+        {
+          "name": "ha",
+          "type": "REAL"
+        },
+        {
+          "name": "plantas",
+          "type": "INTEGER"
+        },
+        {
+          "name": "toneladas",
+          "type": "REAL"
+        },
+        {
+          "name": "poda_semana",
+          "type": "INTEGER"
+        },
+        {
+          "name": "poda_fin",
+          "type": "INTEGER"
+        },
+        {
+          "name": "licenciatario_origen",
+          "type": "TEXT"
+        },
+        {
+          "name": "instalacion",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sector",
+          "type": "TEXT"
+        },
+        {
+          "name": "transicion",
+          "type": "INTEGER"
+        },
+        {
+          "name": "inicio_cosecha",
+          "type": "INTEGER"
+        }
+      ],
+      "sublabel": "hoja Programacion",
+      "width": 250
+    },
+    {
+      "id": "cosecha_semana",
+      "label": "cosecha_semana",
+      "tag": "Histórico",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "bc_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "bloque_campania.bc_id"
+        },
+        {
+          "name": "sector",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "semana",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "kg",
+          "type": "REAL"
+        },
+        {
+          "name": "ha_productivas",
+          "type": "REAL"
+        },
+        {
+          "name": "plantas_productivas",
+          "type": "INTEGER"
+        }
+      ],
+      "sublabel": "resumen semanal del BI",
+      "width": 260
+    },
+    {
+      "id": "poda_real",
+      "label": "poda_real",
+      "tag": "Histórico",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "poda_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "bloque_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "bloque.bloque_id"
+        },
+        {
+          "name": "campania",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "campania.campania"
+        },
+        {
+          "name": "serie",
+          "type": "TEXT"
+        },
+        {
+          "name": "sector",
+          "type": "TEXT"
+        },
+        {
+          "name": "anio_poda",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sem_poda",
+          "type": "INTEGER"
+        }
+      ],
+      "sublabel": "NUEVA · parquet de podas"
+    },
+    {
+      "id": "cosecha",
+      "label": "cosecha",
+      "tag": "Histórico",
+      "row": 2,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "campana",
+          "type": "INTEGER"
+        },
+        {
+          "name": "fecha",
+          "type": "TEXT"
+        },
+        {
+          "name": "semana",
+          "type": "INTEGER"
+        },
+        {
+          "name": "sector",
+          "type": "TEXT"
+        },
+        {
+          "name": "modulo",
+          "type": "TEXT"
+        },
+        {
+          "name": "turno",
+          "type": "INTEGER"
+        },
+        {
+          "name": "valvula",
+          "type": "INTEGER"
+        },
+        {
+          "name": "variedad",
+          "type": "TEXT"
+        },
+        {
+          "name": "kg_total",
+          "type": "REAL"
+        },
+        {
+          "name": "area",
+          "type": "REAL"
+        },
+        {
+          "name": "plantas",
+          "type": "INTEGER"
+        },
+        {
+          "name": "semcal",
+          "type": "INTEGER"
+        },
+        {
+          "name": "semana_cosecha",
+          "type": "INTEGER"
+        }
+      ],
+      "sublabel": "NUEVA aquí · el BI tal cual",
+      "width": 240
+    },
+    {
+      "id": "carga",
+      "label": "carga",
+      "tag": "Control",
+      "row": 2,
+      "col": 5,
+      "attributes": [
+        {
+          "name": "carga_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "archivo",
+          "type": "TEXT"
+        },
+        {
+          "name": "hoja",
+          "type": "TEXT"
+        },
+        {
+          "name": "tabla",
+          "type": "TEXT"
+        },
+        {
+          "name": "filas",
+          "type": "INTEGER"
+        },
+        {
+          "name": "huella",
+          "type": "TEXT"
+        },
+        {
+          "name": "cargado",
+          "type": "TEXT"
+        }
+      ],
+      "sublabel": "qué se cargó y cuándo"
+    },
+    {
+      "id": "perfil",
+      "label": "perfil",
+      "tag": "Curvas y tiempos",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "perfil_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "fundo_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "fundo.fundo_id"
+        },
+        {
+          "name": "variedad_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "variedad.variedad_id"
+        },
+        {
+          "name": "sem_poda",
+          "type": "INTEGER"
+        },
+        {
+          "name": "semanas_formacion",
+          "type": "INTEGER"
+        },
+        {
+          "name": "semanas_cosecha",
+          "type": "INTEGER"
+        }
+      ],
+      "sublabel": "hoja Tiempos"
+    },
+    {
+      "id": "curva_perfil",
+      "label": "curva_perfil",
+      "tag": "Curvas y tiempos",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "perfil_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "perfil.perfil_id"
+        },
+        {
+          "name": "sector",
+          "type": "TEXT",
+          "key": "pk"
+        },
+        {
+          "name": "item",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "curva",
+          "type": "REAL"
+        }
+      ],
+      "sublabel": "hoja Curva_Proyectada"
+    },
+    {
+      "id": "curva_ejecucion",
+      "label": "curva_ejecucion",
+      "tag": "Curvas y tiempos",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "ce_id",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "campania",
+          "type": "TEXT",
+          "key": "fk",
+          "references": "campania.campania"
+        },
+        {
+          "name": "bloque_id",
+          "type": "INTEGER",
+          "key": "fk",
+          "references": "bloque.bloque_id"
+        }
+      ],
+      "sublabel": "curva real de un bloque"
+    },
+    {
+      "id": "curva_ejecucion_semana",
+      "label": "curva_ejecucion_semana",
+      "tag": "Curvas y tiempos",
+      "row": 3,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "ce_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "curva_ejecucion.ce_id"
+        },
+        {
+          "name": "semana",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "valor",
+          "type": "REAL"
+        }
+      ],
+      "sublabel": "la fila suma 1"
+    },
+    {
+      "id": "matriz_poda",
+      "label": "matriz_poda",
+      "tag": "Curvas y tiempos",
+      "row": 3,
+      "col": 4,
+      "attributes": [
+        {
+          "name": "variedad_id",
+          "type": "INTEGER",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "variedad.variedad_id"
+        },
+        {
+          "name": "semana",
+          "type": "INTEGER",
+          "key": "pk"
+        },
+        {
+          "name": "f_frio",
+          "type": "REAL"
+        },
+        {
+          "name": "f_neutral",
+          "type": "REAL"
+        },
+        {
+          "name": "f_caliente",
+          "type": "REAL"
+        },
+        {
+          "name": "o_frio",
+          "type": "REAL"
+        },
+        {
+          "name": "o_neutral",
+          "type": "REAL"
+        },
+        {
+          "name": "o_caliente",
+          "type": "REAL"
+        }
+      ],
+      "sublabel": "factor por semana de poda",
+      "width": 240
+    }
+  ],
+  "relationships": [
+    {
+      "id": "modulo_fundo",
+      "from": "modulo",
+      "to": "fundo",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "bloque_modulo",
+      "from": "bloque",
+      "to": "modulo",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "bloque_variedad",
+      "from": "bloque",
+      "to": "variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "bc_bloque",
+      "from": "bloque_campania",
+      "to": "bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "bc_campania",
+      "from": "bloque_campania",
+      "to": "campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "bc_lic",
+      "from": "bloque_campania",
+      "to": "licenciatario",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "toOptional": true
+    },
+    {
+      "id": "tramo_bc",
+      "from": "programacion_tramo",
+      "to": "bloque_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "cosecha_bc",
+      "from": "cosecha_semana",
+      "to": "bloque_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "poda_bloque",
+      "from": "poda_real",
+      "to": "bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "poda_campania",
+      "from": "poda_real",
+      "to": "campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "perfil_fundo",
+      "from": "perfil",
+      "to": "fundo",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "perfil_variedad",
+      "from": "perfil",
+      "to": "variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "curva_perfil",
+      "from": "curva_perfil",
+      "to": "perfil",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "ce_campania",
+      "from": "curva_ejecucion",
+      "to": "campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "ce_bloque",
+      "from": "curva_ejecucion",
+      "to": "bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "ces_ce",
+      "from": "curva_ejecucion_semana",
+      "to": "curva_ejecucion",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "matriz_variedad",
+      "from": "matriz_poda",
+      "to": "variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "wish_campania",
+      "from": "wish_list",
+      "to": "campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "wish_lic",
+      "from": "wish_list",
+      "to": "licenciatario",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "wish_sem",
+      "from": "wish_semana",
+      "to": "wish_list",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Qué es nuevo frente a la v3",
+      "items": [
+        "poda_real: el parquet de podas (serie Real) con su bloque y campaña resueltos",
+        "cosecha: el BI diario tal cual, de donde sale cosecha_semana",
+        "carga.huella: el hash del archivo, para no recargar lo que no cambió"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Reglas que no cambian",
+      "items": [
+        "kg = toneladas × 1000; lo que falta queda vacío, nunca 0",
+        "El histórico no trae condición ni breeder: condicion queda vacía, no se inventa",
+        "Fundo, módulo y breeder se comparan sin distinguir mayúsculas"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Lo que sigue en el navegador",
+      "items": [
+        "Precios, escenarios, ajustes y curvas propias (tablas precio, escenario, escenario_ajuste y curva_propia de la v3)",
+        "Se pasan a la base solo si se decide que la base reemplaza al navegador"
+      ]
+    }
+  ]
+}

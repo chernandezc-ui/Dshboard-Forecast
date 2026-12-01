@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Wish List, precios y escenarios",
+    "locale": "es",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 50
+  },
+  "entities": [
+    {
+      "id": "dim_campania",
+      "label": "dim_campania",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 0,
+      "width": 211,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "campania",
+          "type": "NVARCHAR(5)",
+          "key": "uk"
+        }
+      ]
+    },
+    {
+      "id": "dim_comercial",
+      "label": "dim_comercial",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 1,
+      "width": 250,
+      "attributes": [
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "condicion",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "licenciatario",
+          "type": "NVARCHAR(60)"
+        },
+        {
+          "name": "detalle",
+          "type": "NVARCHAR(60)"
+        }
+      ]
+    },
+    {
+      "id": "dim_semana",
+      "label": "dim_semana",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 2,
+      "width": 190,
+      "attributes": [
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "semana_iso",
+          "type": "INT"
+        }
+      ]
+    },
+    {
+      "id": "dim_bloque",
+      "label": "dim_bloque",
+      "sublabel": "dimensión",
+      "row": 2,
+      "col": 0,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "modulo",
+          "type": "NVARCHAR(20)"
+        }
+      ]
+    },
+    {
+      "id": "dim_variedad",
+      "label": "dim_variedad",
+      "sublabel": "dimensión",
+      "row": 3,
+      "col": 0,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "nombre",
+          "type": "NVARCHAR(80)"
+        }
+      ]
+    },
+    {
+      "id": "dim_escenario",
+      "label": "dim_escenario",
+      "sublabel": "dimensión",
+      "row": 2,
+      "col": 2,
+      "width": 243,
+      "attributes": [
+        {
+          "name": "escenario_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "escenario_id",
+          "type": "NVARCHAR(40)",
+          "key": "uk"
+        },
+        {
+          "name": "nombre",
+          "type": "NVARCHAR(120)"
+        },
+        {
+          "name": "color",
+          "type": "NVARCHAR(9)"
+        }
+      ]
+    },
+    {
+      "id": "fact_wish_semana",
+      "label": "fact_wish_semana",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 0,
+      "width": 198,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_comercial.comercial_key"
+        },
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "valor",
+          "type": "DECIMAL(9,6)"
+        }
+      ]
+    },
+    {
+      "id": "fact_wish_aporte",
+      "label": "fact_wish_aporte",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 1,
+      "width": 217,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_comercial.comercial_key"
+        },
+        {
+          "name": "aporte",
+          "type": "DECIMAL(9,6)"
+        },
+        {
+          "name": "criterio",
+          "type": "NVARCHAR(40)"
+        }
+      ]
+    },
+    {
+      "id": "fact_precio",
+      "label": "fact_precio",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 2,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_comercial.comercial_key"
+        },
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "usd_kg",
+          "type": "DECIMAL(6,3)"
+        }
+      ]
+    },
+    {
+      "id": "fact_escenario_ajuste",
+      "label": "fact_escenario_ajuste",
+      "sublabel": "hecho",
+      "row": 2,
+      "col": 1,
+      "width": 224,
+      "attributes": [
+        {
+          "name": "escenario_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_escenario.escenario_key"
+        },
+        {
+          "name": "clave",
+          "type": "NVARCHAR(120)",
+          "key": "pk"
+        },
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_bloque.bloque_key"
+        },
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_comercial.comercial_key"
+        },
+        {
+          "name": "poda_objetivo",
+          "type": "INT"
+        },
+        {
+          "name": "kg_planta",
+          "type": "DECIMAL(8,3)"
+        }
+      ]
+    },
+    {
+      "id": "fact_curva_propia_punto",
+      "label": "fact_curva_propia_punto",
+      "sublabel": "hecho",
+      "row": 3,
+      "col": 1,
+      "width": 211,
+      "attributes": [
+        {
+          "name": "curva_id",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "orden",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_variedad.variedad_key"
+        },
+        {
+          "name": "empresa",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "modo",
+          "type": "NVARCHAR(10)"
+        },
+        {
+          "name": "activa",
+          "type": "BIT"
+        },
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "valor",
+          "type": "DECIMAL(9,6)"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fact_wish_semana-a-dim_campania",
+      "from": "fact_wish_semana",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "campaña"
+    },
+    {
+      "id": "fact_wish_semana-a-dim_comercial",
+      "from": "fact_wish_semana",
+      "to": "dim_comercial",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "breeder detallado"
+    },
+    {
+      "id": "fact_wish_semana-a-dim_semana",
+      "from": "fact_wish_semana",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana"
+    },
+    {
+      "id": "fact_wish_aporte-a-dim_campania",
+      "from": "fact_wish_aporte",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "campaña"
+    },
+    {
+      "id": "fact_wish_aporte-a-dim_comercial",
+      "from": "fact_wish_aporte",
+      "to": "dim_comercial",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "breeder detallado"
+    },
+    {
+      "id": "fact_precio-a-dim_campania",
+      "from": "fact_precio",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "campaña"
+    },
+    {
+      "id": "fact_precio-a-dim_comercial",
+      "from": "fact_precio",
+      "to": "dim_comercial",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "condición"
+    },
+    {
+      "id": "fact_precio-a-dim_semana",
+      "from": "fact_precio",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana"
+    },
+    {
+      "id": "fact_escenario_ajuste-a-dim_escenario",
+      "from": "fact_escenario_ajuste",
+      "to": "dim_escenario",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "escenario"
+    },
+    {
+      "id": "fact_escenario_ajuste-a-dim_campania",
+      "from": "fact_escenario_ajuste",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "campaña"
+    },
+    {
+      "id": "fact_escenario_ajuste-a-dim_bloque",
+      "from": "fact_escenario_ajuste",
+      "to": "dim_bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "bloque"
+    },
+    {
+      "id": "fact_escenario_ajuste-a-dim_comercial",
+      "from": "fact_escenario_ajuste",
+      "to": "dim_comercial",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "condición"
+    },
+    {
+      "id": "fact_curva_propia_punto-a-dim_variedad",
+      "from": "fact_curva_propia_punto",
+      "to": "dim_variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "variedad"
+    },
+    {
+      "id": "fact_curva_propia_punto-a-dim_semana",
+      "from": "fact_curva_propia_punto",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "label": "semana"
+    }
+  ]
+}

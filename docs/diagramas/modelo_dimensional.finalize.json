@@ -1,0 +1,1492 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "standard",
+  "startedAt": "2026-10-30T00:53:07.930Z",
+  "specification": {
+    "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\modelo_dimensional.archify.md",
+    "sha256": "be0235d599c748ed078f10af37aa136226a6e7d5b45f7ae2319da8ec10498c18",
+    "bytes": 9420
+  },
+  "artifact": {
+    "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+    "sha256": "443db73425a96c620d1defaa96383a1f15ab23a98a5063412630a09d6fa86e9d",
+    "bytes": 2263904
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\Soporte\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\modelo_dimensional.archify.md",
+        "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "be0235d599c748ed078f10af37aa136226a6e7d5b45f7ae2319da8ec10498c18",
+          "bytes": 9420
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1575,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\Soporte\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\modelo_dimensional.archify.md",
+        "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "7314b722-b20f-48c2-97ae-a151f1c2d993",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\modelo_dimensional.archify.md",
+        "output": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+        "explainer": {
+          "preparedSha256": "064fa8946d3f2dec9e96318e85e9cf3ed77f9052308f45f04cb2e16f7fb6ce99",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "erd-nucleo",
+              "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-nucleo.erd.json",
+              "relativePath": "erd-nucleo.erd.json",
+              "sha256": "3d358b52399086d6b9fd7ca309c164dce6414cf527328a1d1ffdb1a98bf328e4",
+              "bytes": 10449
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "erd-curvas",
+              "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-curvas.erd.json",
+              "relativePath": "erd-curvas.erd.json",
+              "sha256": "852d93af735625ecfc814cb34f9010ae6962edb3b4db930182ca1f7fb5f05647",
+              "bytes": 7484
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "erd-wish",
+              "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-wish.erd.json",
+              "relativePath": "erd-wish.erd.json",
+              "sha256": "d7d554b3a1ffffd6a1d8c1c06c469914db79d6512f2e947f5593527ad8f493ec",
+              "bytes": 10976
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "erd-login",
+              "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\erd-login.erd.json",
+              "relativePath": "erd-login.erd.json",
+              "sha256": "bcb9fea7869f6abfccf242d092ddc60c0248d990fdbc7e0a262682e5af1cdb30",
+              "bytes": 5827
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "be0235d599c748ed078f10af37aa136226a6e7d5b45f7ae2319da8ec10498c18",
+          "bytes": 9420
+        },
+        "artifact": {
+          "sha256": "443db73425a96c620d1defaa96383a1f15ab23a98a5063412630a09d6fa86e9d",
+          "bytes": 2263904
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 870,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\Soporte\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "443db73425a96c620d1defaa96383a1f15ab23a98a5063412630a09d6fa86e9d",
+          "bytes": 2263904
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "157 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "4 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "erd-nucleo: pass",
+              "erd-curvas: pass",
+              "erd-wish: pass",
+              "erd-login: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "erd-nucleo",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\Soporte\\AppData\\Local\\Temp\\archify-explainer-check-qjraJp\\child.html",
+                "artifact": {
+                  "sha256": "4a71facd65a839433b44902cc5227b0d7c9910565d4b11b7fe63190943dea43a",
+                  "bytes": 877967
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": [
+                      "[composition/proper-crossing] standard relationship id \"fact_presupuesto_tramo-a-dim_semana\" (\"fact_presupuesto_tramo\" -> \"dim_semana\") crosses relationship id \"fact_cosecha_dia-a-dim_campania\" (\"fact_cosecha_dia\" -> \"dim_campania\") at [281.3, 302]",
+                      "[composition/proper-crossing] standard relationship id \"fact_presupuesto_tramo-a-dim_semana\" (\"fact_presupuesto_tramo\" -> \"dim_semana\") crosses relationship id \"fact_superficie_cosecha-a-dim_campania\" (\"fact_superficie_cosecha\" -> \"dim_campania\") at [286.5, 88.3]",
+                      "[composition/proper-crossing] standard relationship id \"fact_presupuesto_tramo-a-dim_semana\" (\"fact_presupuesto_tramo\" -> \"dim_semana\") crosses relationship id \"fact_poda_real-a-dim_campania\" (\"fact_poda_real\" -> \"dim_campania\") at [281.3, 123]",
+                      "[composition/proper-crossing] standard relationship id \"fact_cosecha_dia-a-dim_semana\" (\"fact_cosecha_dia\" -> \"dim_semana\") crosses relationship id \"fact_superficie_cosecha-a-dim_campania\" (\"fact_superficie_cosecha\" -> \"dim_campania\") at [397, 139]",
+                      "[composition/proper-crossing] standard relationship id \"fact_cosecha_dia-a-dim_bloque\" (\"fact_cosecha_dia\" -> \"dim_bloque\") crosses relationship id \"fact_poda_real-a-dim_campania\" (\"fact_poda_real\" -> \"dim_campania\") at [285.5, 564.1]",
+                      "[composition/proper-crossing] standard relationship id \"fact_superficie_cosecha-a-dim_campania\" (\"fact_superficie_cosecha\" -> \"dim_campania\") crosses relationship id \"fact_poda_real-a-dim_semana\" (\"fact_poda_real\" -> \"dim_semana\") at [535, 262]",
+                      "[composition/proper-crossing] standard relationship id \"fact_superficie_cosecha-a-dim_bloque\" (\"fact_superficie_cosecha\" -> \"dim_bloque\") crosses relationship id \"fact_poda_real-a-dim_campania\" (\"fact_poda_real\" -> \"dim_campania\") at [284.8, 544]",
+                      "[composition/proper-crossing] standard relationship id \"fact_superficie_cosecha-a-dim_bloque\" (\"fact_superficie_cosecha\" -> \"dim_bloque\") crosses relationship id \"fact_poda_real-a-dim_semana\" (\"fact_poda_real\" -> \"dim_semana\") at [535, 286]"
+                    ]
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "standard",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 8
+                  },
+                  "metrics": {
+                    "properCrossings": 8,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": null,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 9,
+                    "maxBends": 5,
+                    "routesOverSuggestedBends": 5,
+                    "maxStretch": 1.716,
+                    "routesOverSuggestedStretch": 2,
+                    "minSegmentPx": 15.8,
+                    "minInteriorSegmentPx": 55,
+                    "shortSegmentCount": 2,
+                    "shortEndpointSegmentCount": 2,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "fact_presupuesto_tramo-a-dim_comercial",
+                          "from": "fact_presupuesto_tramo",
+                          "to": "dim_comercial",
+                          "label": "",
+                          "collectionIndex": 2,
+                          "artifactIndex": 3
+                        },
+                        "bends": 5,
+                        "stretch": 1.716
+                      },
+                      {
+                        "relationship": {
+                          "id": "fact_superficie_cosecha-a-dim_campania",
+                          "from": "fact_superficie_cosecha",
+                          "to": "dim_campania",
+                          "label": "",
+                          "collectionIndex": 7,
+                          "artifactIndex": 8
+                        },
+                        "bends": 4,
+                        "stretch": 1
+                      },
+                      {
+                        "relationship": {
+                          "id": "fact_superficie_cosecha-a-dim_bloque",
+                          "from": "fact_superficie_cosecha",
+                          "to": "dim_bloque",
+                          "label": "",
+                          "collectionIndex": 8,
+                          "artifactIndex": 9
+                        },
+                        "bends": 4,
+                        "stretch": 1
+                      },
+                      {
+                        "relationship": {
+                          "id": "fact_poda_real-a-dim_semana",
+                          "from": "fact_poda_real",
+                          "to": "dim_semana",
+                          "label": "",
+                          "collectionIndex": 11,
+                          "artifactIndex": 12
+                        },
+                        "bends": 3,
+                        "stretch": 1.088,
+                        "directCorridorBlockers": [
+                          {
+                            "id": "fact_cosecha_dia",
+                            "label": "fact_cosecha_dia",
+                            "box": [
+                              303.5,
+                              206,
+                              211,
+                              216
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "relationship": {
+                          "id": "dim_bloque-a-dim_variedad",
+                          "from": "dim_bloque",
+                          "to": "dim_variedad",
+                          "label": "",
+                          "collectionIndex": 12,
+                          "artifactIndex": 13
+                        },
+                        "bends": 4,
+                        "stretch": 1.441
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "dim_campania"
+                    },
+                    "minimumSourceTextPx": 9,
+                    "minimumProjectedTextPx": 9,
+                    "semanticTextCount": 140
+                  },
+                  "issues": [
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_presupuesto_tramo-a-dim_semana",
+                        "from": "fact_presupuesto_tramo",
+                        "to": "dim_semana",
+                        "label": "",
+                        "collectionIndex": 3,
+                        "artifactIndex": 4
+                      },
+                      "otherRelationship": {
+                        "id": "fact_cosecha_dia-a-dim_campania",
+                        "from": "fact_cosecha_dia",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 4,
+                        "artifactIndex": 5
+                      },
+                      "point": [
+                        281.3,
+                        302
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_presupuesto_tramo-a-dim_semana",
+                        "from": "fact_presupuesto_tramo",
+                        "to": "dim_semana",
+                        "label": "",
+                        "collectionIndex": 3,
+                        "artifactIndex": 4
+                      },
+                      "otherRelationship": {
+                        "id": "fact_superficie_cosecha-a-dim_campania",
+                        "from": "fact_superficie_cosecha",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 7,
+                        "artifactIndex": 8
+                      },
+                      "point": [
+                        286.5,
+                        88.3
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_presupuesto_tramo-a-dim_semana",
+                        "from": "fact_presupuesto_tramo",
+                        "to": "dim_semana",
+                        "label": "",
+                        "collectionIndex": 3,
+                        "artifactIndex": 4
+                      },
+                      "otherRelationship": {
+                        "id": "fact_poda_real-a-dim_campania",
+                        "from": "fact_poda_real",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 9,
+                        "artifactIndex": 10
+                      },
+                      "point": [
+                        281.3,
+                        123
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_cosecha_dia-a-dim_semana",
+                        "from": "fact_cosecha_dia",
+                        "to": "dim_semana",
+                        "label": "",
+                        "collectionIndex": 5,
+                        "artifactIndex": 6
+                      },
+                      "otherRelationship": {
+                        "id": "fact_superficie_cosecha-a-dim_campania",
+                        "from": "fact_superficie_cosecha",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 7,
+                        "artifactIndex": 8
+                      },
+                      "point": [
+                        397,
+                        139
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_cosecha_dia-a-dim_bloque",
+                        "from": "fact_cosecha_dia",
+                        "to": "dim_bloque",
+                        "label": "",
+                        "collectionIndex": 6,
+                        "artifactIndex": 7
+                      },
+                      "otherRelationship": {
+                        "id": "fact_poda_real-a-dim_campania",
+                        "from": "fact_poda_real",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 9,
+                        "artifactIndex": 10
+                      },
+                      "point": [
+                        285.5,
+                        564.1
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_superficie_cosecha-a-dim_campania",
+                        "from": "fact_superficie_cosecha",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 7,
+                        "artifactIndex": 8
+                      },
+                      "otherRelationship": {
+                        "id": "fact_poda_real-a-dim_semana",
+                        "from": "fact_poda_real",
+                        "to": "dim_semana",
+                        "label": "",
+                        "collectionIndex": 11,
+                        "artifactIndex": 12
+                      },
+                      "point": [
+                        535,
+                        262
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_superficie_cosecha-a-dim_bloque",
+                        "from": "fact_superficie_cosecha",
+                        "to": "dim_bloque",
+                        "label": "",
+                        "collectionIndex": 8,
+                        "artifactIndex": 9
+                      },
+                      "otherRelationship": {
+                        "id": "fact_poda_real-a-dim_campania",
+                        "from": "fact_poda_real",
+                        "to": "dim_campania",
+                        "label": "",
+                        "collectionIndex": 9,
+                        "artifactIndex": 10
+                      },
+                      "point": [
+                        284.8,
+                        544
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_superficie_cosecha-a-dim_bloque",
+                        "from": "fact_superficie_cosecha",
+                        "to": "dim_bloque",
+                        "label": "",
+                        "collectionIndex": 8,
+                        "artifactIndex": 9
+                      },
+                      "otherRelationship": {
+                        "id": "fact_poda_real-a-dim_semana",
+                        "from": "fact_poda_real",
+                        "to": "dim_semana",
+                        "label": "",
+                        "collectionIndex": 11,
+                        "artifactIndex": 12
+                      },
+                      "point": [
+                        535,
+                        286
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "erd-curvas",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\Soporte\\AppData\\Local\\Temp\\archify-explainer-check-Xay0tw\\child.html",
+                "artifact": {
+                  "sha256": "aba3045e189df986e680b421d253b52b2f6bd93f6b689f956a3ed347eb3aa09a",
+                  "bytes": 867483
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": [
+                      "[composition/label-route-clearance] standard label \"semana de poda\" on relationship id \"fact_matriz_poda-a-dim_semana\" (\"fact_matriz_poda\" -> \"dim_semana\") is 0px from relationship id \"fact_curva_ejecucion-a-dim_campania\" (\"fact_curva_ejecucion\" -> \"dim_campania\") segment 1 [677.5, 398] -> [677.5, 78] with 14px hidden by the mask (minimum 2px) — use renderer-supported label controls (message y for sequence; otherwise labelAt, labelDx, labelDy, or labelSegment), or adjust the other relationship route/via/channel."
+                    ]
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": [
+                      "[composition/proper-crossing] standard relationship id \"fact_perfil_tiempos-a-dim_semana\" (\"fact_perfil_tiempos\" -> \"dim_semana\") crosses relationship id \"fact_curva_perfil-a-dim_variedad\" (\"fact_curva_perfil\" -> \"dim_variedad\") at [320.9, 232.5]",
+                      "[composition/proper-crossing] standard relationship id \"fact_curva_ejecucion-a-dim_campania\" (\"fact_curva_ejecucion\" -> \"dim_campania\") crosses relationship id \"fact_matriz_poda-a-dim_variedad\" (\"fact_matriz_poda\" -> \"dim_variedad\") at [713, 78]",
+                      "[composition/proper-crossing] standard relationship id \"fact_curva_ejecucion-a-dim_campania\" (\"fact_curva_ejecucion\" -> \"dim_campania\") crosses relationship id \"fact_matriz_poda-a-dim_semana\" (\"fact_matriz_poda\" -> \"dim_semana\") at [677.5, 222]"
+                    ]
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "standard",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 4
+                  },
+                  "metrics": {
+                    "properCrossings": 3,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 1,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 0,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8.173828125,
+                    "maxBends": 4,
+                    "routesOverSuggestedBends": 1,
+                    "maxStretch": 1.194,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 16,
+                    "minInteriorSegmentPx": 63,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "fact_matriz_poda-a-dim_variedad",
+                          "from": "fact_matriz_poda",
+                          "to": "dim_variedad",
+                          "label": "variedad",
+                          "collectionIndex": 7,
+                          "artifactIndex": 8
+                        },
+                        "bends": 4,
+                        "stretch": 1.194
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "actualReaderWidth": 960,
+                    "desiredReaderWidth": 960,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "dim_variedad"
+                    },
+                    "minimumSourceTextPx": 9,
+                    "minimumProjectedTextPx": 8.173828125,
+                    "semanticTextCount": 98
+                  },
+                  "issues": [
+                    {
+                      "severity": "warning",
+                      "code": "composition/label-route-clearance",
+                      "label": "semana de poda",
+                      "labelRelationship": {
+                        "id": "fact_matriz_poda-a-dim_semana",
+                        "from": "fact_matriz_poda",
+                        "to": "dim_semana",
+                        "label": "semana de poda",
+                        "collectionIndex": 8,
+                        "artifactIndex": 9
+                      },
+                      "otherRelationship": {
+                        "id": "fact_curva_ejecucion-a-dim_campania",
+                        "from": "fact_curva_ejecucion",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 4,
+                        "artifactIndex": 5
+                      },
+                      "segmentIndex": 1,
+                      "labelRect": {
+                        "x": 618.4,
+                        "y": 130,
+                        "width": 88.1,
+                        "height": 14
+                      },
+                      "clearance": 0,
+                      "intersectionLength": 14,
+                      "threshold": 2,
+                      "from": [
+                        677.5,
+                        398
+                      ],
+                      "to": [
+                        677.5,
+                        78
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_perfil_tiempos-a-dim_semana",
+                        "from": "fact_perfil_tiempos",
+                        "to": "dim_semana",
+                        "label": "semana de poda",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "otherRelationship": {
+                        "id": "fact_curva_perfil-a-dim_variedad",
+                        "from": "fact_curva_perfil",
+                        "to": "dim_variedad",
+                        "label": "variedad",
+                        "collectionIndex": 2,
+                        "artifactIndex": 3
+                      },
+                      "point": [
+                        320.9,
+                        232.5
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_curva_ejecucion-a-dim_campania",
+                        "from": "fact_curva_ejecucion",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 4,
+                        "artifactIndex": 5
+                      },
+                      "otherRelationship": {
+                        "id": "fact_matriz_poda-a-dim_variedad",
+                        "from": "fact_matriz_poda",
+                        "to": "dim_variedad",
+                        "label": "variedad",
+                        "collectionIndex": 7,
+                        "artifactIndex": 8
+                      },
+                      "point": [
+                        713,
+                        78
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_curva_ejecucion-a-dim_campania",
+                        "from": "fact_curva_ejecucion",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 4,
+                        "artifactIndex": 5
+                      },
+                      "otherRelationship": {
+                        "id": "fact_matriz_poda-a-dim_semana",
+                        "from": "fact_matriz_poda",
+                        "to": "dim_semana",
+                        "label": "semana de poda",
+                        "collectionIndex": 8,
+                        "artifactIndex": 9
+                      },
+                      "point": [
+                        677.5,
+                        222
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "erd-wish",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\Soporte\\AppData\\Local\\Temp\\archify-explainer-check-NK4mVg\\child.html",
+                "artifact": {
+                  "sha256": "376939db3a18bc35ed233755bb3f61faf2daf0d1c8088abaf11a9e09ca618159",
+                  "bytes": 885046
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": [
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_comercial\" (\"fact_wish_semana\" -> \"dim_comercial\") crosses relationship id \"fact_wish_aporte-a-dim_campania\" (\"fact_wish_aporte\" -> \"dim_campania\") at [320.3, 264]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_comercial\" (\"fact_wish_semana\" -> \"dim_comercial\") crosses relationship id \"fact_precio-a-dim_campania\" (\"fact_precio\" -> \"dim_campania\") at [320.3, 161]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_comercial\" (\"fact_wish_semana\" -> \"dim_comercial\") crosses relationship id \"fact_escenario_ajuste-a-dim_campania\" (\"fact_escenario_ajuste\" -> \"dim_campania\") at [322.2, 100]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_semana\" (\"fact_wish_semana\" -> \"dim_semana\") crosses relationship id \"fact_precio-a-dim_campania\" (\"fact_precio\" -> \"dim_campania\") at [773.5, 161]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_semana\" (\"fact_wish_semana\" -> \"dim_semana\") crosses relationship id \"fact_precio-a-dim_comercial\" (\"fact_precio\" -> \"dim_comercial\") at [773.5, 276]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_semana\" (\"fact_wish_semana\" -> \"dim_semana\") crosses relationship id \"fact_escenario_ajuste-a-dim_campania\" (\"fact_escenario_ajuste\" -> \"dim_campania\") at [330, 346]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_semana-a-dim_semana\" (\"fact_wish_semana\" -> \"dim_semana\") crosses relationship id \"fact_escenario_ajuste-a-dim_comercial\" (\"fact_escenario_ajuste\" -> \"dim_comercial\") at [678, 346]",
+                      "[composition/proper-crossing] standard relationship id \"fact_wish_aporte-a-dim_comercial\" (\"fact_wish_aporte\" -> \"dim_comercial\") crosses relationship id \"fact_precio-a-dim_campania\" (\"fact_precio\" -> \"dim_campania\") at [541, 161]",
+                      "[composition/proper-crossing] standard relationship id \"fact_precio-a-dim_campania\" (\"fact_precio\" -> \"dim_campania\") crosses relationship id \"fact_escenario_ajuste-a-dim_comercial\" (\"fact_escenario_ajuste\" -> \"dim_comercial\") at [678, 161]",
+                      "[composition/proper-crossing] standard relationship id \"fact_precio-a-dim_campania\" (\"fact_precio\" -> \"dim_campania\") crosses relationship id \"fact_curva_propia_punto-a-dim_semana\" (\"fact_curva_propia_punto\" -> \"dim_semana\") at [758, 161]",
+                      "[composition/proper-crossing] standard relationship id \"fact_precio-a-dim_comercial\" (\"fact_precio\" -> \"dim_comercial\") crosses relationship id \"fact_curva_propia_punto-a-dim_semana\" (\"fact_curva_propia_punto\" -> \"dim_semana\") at [758, 276]",
+                      "[composition/proper-crossing] standard relationship id \"fact_escenario_ajuste-a-dim_escenario\" (\"fact_escenario_ajuste\" -> \"dim_escenario\") crosses relationship id \"fact_curva_propia_punto-a-dim_semana\" (\"fact_curva_propia_punto\" -> \"dim_semana\") at [758, 430]"
+                    ]
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "standard",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 12
+                  },
+                  "metrics": {
+                    "properCrossings": 12,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 4.3,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8.063583815028903,
+                    "maxBends": 3,
+                    "routesOverSuggestedBends": 1,
+                    "maxStretch": 1.128,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 24,
+                    "minInteriorSegmentPx": 30,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "fact_wish_semana-a-dim_semana",
+                          "from": "fact_wish_semana",
+                          "to": "dim_semana",
+                          "label": "semana",
+                          "collectionIndex": 2,
+                          "artifactIndex": 3
+                        },
+                        "bends": 3,
+                        "stretch": 1.053
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "dim_campania"
+                    },
+                    "minimumSourceTextPx": 9,
+                    "minimumProjectedTextPx": 8.063583815028903,
+                    "semanticTextCount": 145
+                  },
+                  "issues": [
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_comercial",
+                        "from": "fact_wish_semana",
+                        "to": "dim_comercial",
+                        "label": "breeder detallado",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "otherRelationship": {
+                        "id": "fact_wish_aporte-a-dim_campania",
+                        "from": "fact_wish_aporte",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 3,
+                        "artifactIndex": 4
+                      },
+                      "point": [
+                        320.3,
+                        264
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_comercial",
+                        "from": "fact_wish_semana",
+                        "to": "dim_comercial",
+                        "label": "breeder detallado",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "otherRelationship": {
+                        "id": "fact_precio-a-dim_campania",
+                        "from": "fact_precio",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 5,
+                        "artifactIndex": 6
+                      },
+                      "point": [
+                        320.3,
+                        161
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_comercial",
+                        "from": "fact_wish_semana",
+                        "to": "dim_comercial",
+                        "label": "breeder detallado",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "otherRelationship": {
+                        "id": "fact_escenario_ajuste-a-dim_campania",
+                        "from": "fact_escenario_ajuste",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 9,
+                        "artifactIndex": 10
+                      },
+                      "point": [
+                        322.2,
+                        100
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_semana",
+                        "from": "fact_wish_semana",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 2,
+                        "artifactIndex": 3
+                      },
+                      "otherRelationship": {
+                        "id": "fact_precio-a-dim_campania",
+                        "from": "fact_precio",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 5,
+                        "artifactIndex": 6
+                      },
+                      "point": [
+                        773.5,
+                        161
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_semana",
+                        "from": "fact_wish_semana",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 2,
+                        "artifactIndex": 3
+                      },
+                      "otherRelationship": {
+                        "id": "fact_precio-a-dim_comercial",
+                        "from": "fact_precio",
+                        "to": "dim_comercial",
+                        "label": "condición",
+                        "collectionIndex": 6,
+                        "artifactIndex": 7
+                      },
+                      "point": [
+                        773.5,
+                        276
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_semana",
+                        "from": "fact_wish_semana",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 2,
+                        "artifactIndex": 3
+                      },
+                      "otherRelationship": {
+                        "id": "fact_escenario_ajuste-a-dim_campania",
+                        "from": "fact_escenario_ajuste",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 9,
+                        "artifactIndex": 10
+                      },
+                      "point": [
+                        330,
+                        346
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_semana-a-dim_semana",
+                        "from": "fact_wish_semana",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 2,
+                        "artifactIndex": 3
+                      },
+                      "otherRelationship": {
+                        "id": "fact_escenario_ajuste-a-dim_comercial",
+                        "from": "fact_escenario_ajuste",
+                        "to": "dim_comercial",
+                        "label": "condición",
+                        "collectionIndex": 11,
+                        "artifactIndex": 12
+                      },
+                      "point": [
+                        678,
+                        346
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_wish_aporte-a-dim_comercial",
+                        "from": "fact_wish_aporte",
+                        "to": "dim_comercial",
+                        "label": "breeder detallado",
+                        "collectionIndex": 4,
+                        "artifactIndex": 5
+                      },
+                      "otherRelationship": {
+                        "id": "fact_precio-a-dim_campania",
+                        "from": "fact_precio",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 5,
+                        "artifactIndex": 6
+                      },
+                      "point": [
+                        541,
+                        161
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_precio-a-dim_campania",
+                        "from": "fact_precio",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 5,
+                        "artifactIndex": 6
+                      },
+                      "otherRelationship": {
+                        "id": "fact_escenario_ajuste-a-dim_comercial",
+                        "from": "fact_escenario_ajuste",
+                        "to": "dim_comercial",
+                        "label": "condición",
+                        "collectionIndex": 11,
+                        "artifactIndex": 12
+                      },
+                      "point": [
+                        678,
+                        161
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_precio-a-dim_campania",
+                        "from": "fact_precio",
+                        "to": "dim_campania",
+                        "label": "campaña",
+                        "collectionIndex": 5,
+                        "artifactIndex": 6
+                      },
+                      "otherRelationship": {
+                        "id": "fact_curva_propia_punto-a-dim_semana",
+                        "from": "fact_curva_propia_punto",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 13,
+                        "artifactIndex": 14
+                      },
+                      "point": [
+                        758,
+                        161
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_precio-a-dim_comercial",
+                        "from": "fact_precio",
+                        "to": "dim_comercial",
+                        "label": "condición",
+                        "collectionIndex": 6,
+                        "artifactIndex": 7
+                      },
+                      "otherRelationship": {
+                        "id": "fact_curva_propia_punto-a-dim_semana",
+                        "from": "fact_curva_propia_punto",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 13,
+                        "artifactIndex": 14
+                      },
+                      "point": [
+                        758,
+                        276
+                      ]
+                    },
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_escenario_ajuste-a-dim_escenario",
+                        "from": "fact_escenario_ajuste",
+                        "to": "dim_escenario",
+                        "label": "escenario",
+                        "collectionIndex": 8,
+                        "artifactIndex": 9
+                      },
+                      "otherRelationship": {
+                        "id": "fact_curva_propia_punto-a-dim_semana",
+                        "from": "fact_curva_propia_punto",
+                        "to": "dim_semana",
+                        "label": "semana",
+                        "collectionIndex": 13,
+                        "artifactIndex": 14
+                      },
+                      "point": [
+                        758,
+                        430
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "erd-login",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\Soporte\\AppData\\Local\\Temp\\archify-explainer-check-Pv663F\\child.html",
+                "artifact": {
+                  "sha256": "79c5d82f03a689dfc7effcb2ea7c80660cb4fce0793f36f12773e0c32d1c2c24",
+                  "bytes": 859840
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": [
+                      "[composition/proper-crossing] standard relationship id \"fact_evento_uso-a-dim_escenario\" (\"fact_evento_uso\" -> \"dim_escenario\") crosses relationship id \"fact_carga-a-dim_usuario\" (\"fact_carga\" -> \"dim_usuario\") at [333, 331.4]"
+                    ]
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "standard",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 1
+                  },
+                  "metrics": {
+                    "properCrossings": 1,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 7.5,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8.412060301507537,
+                    "maxBends": 2,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 20,
+                    "minInteriorSegmentPx": 20,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "actualReaderWidth": 960,
+                    "desiredReaderWidth": 960,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "dim_usuario"
+                    },
+                    "minimumSourceTextPx": 9,
+                    "minimumProjectedTextPx": 8.412060301507537,
+                    "semanticTextCount": 87
+                  },
+                  "issues": [
+                    {
+                      "severity": "warning",
+                      "code": "composition/proper-crossing",
+                      "relationship": {
+                        "id": "fact_evento_uso-a-dim_escenario",
+                        "from": "fact_evento_uso",
+                        "to": "dim_escenario",
+                        "label": "escenario",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "otherRelationship": {
+                        "id": "fact_carga-a-dim_usuario",
+                        "from": "fact_carga",
+                        "to": "dim_usuario",
+                        "label": "quién cargó",
+                        "collectionIndex": 2,
+                        "artifactIndex": 3
+                      },
+                      "point": [
+                        333,
+                        331.4
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "7314b722-b20f-48c2-97ae-a151f1c2d993"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.finalize.json",
+    "summaryReceipt": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-10-30T00:53:10.869Z",
+  "durationMs": 2939,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "disabled"
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Presupuesto, cosecha y poda real",
+    "locale": "es",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 28,
+    "gapY": 50
+  },
+  "entities": [
+    {
+      "id": "dim_campania",
+      "label": "dim_campania",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 0,
+      "width": 224,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "campania",
+          "type": "NVARCHAR(5)",
+          "key": "uk"
+        },
+        {
+          "name": "fenomeno",
+          "type": "NVARCHAR(5)"
+        },
+        {
+          "name": "tipo_anio",
+          "type": "NVARCHAR(10)"
+        }
+      ]
+    },
+    {
+      "id": "dim_semana",
+      "label": "dim_semana",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 1,
+      "width": 224,
+      "attributes": [
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "semana_iso",
+          "type": "INT"
+        },
+        {
+          "name": "mes_rotulo",
+          "type": "NVARCHAR(3)"
+        }
+      ]
+    },
+    {
+      "id": "dim_comercial",
+      "label": "dim_comercial",
+      "sublabel": "dimensión",
+      "row": 0,
+      "col": 2,
+      "width": 250,
+      "attributes": [
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "condicion",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "licenciatario",
+          "type": "NVARCHAR(60)"
+        },
+        {
+          "name": "detalle",
+          "type": "NVARCHAR(60)"
+        }
+      ]
+    },
+    {
+      "id": "dim_bloque",
+      "label": "dim_bloque",
+      "sublabel": "dimensión",
+      "row": 2,
+      "col": 0,
+      "width": 237,
+      "attributes": [
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "fundo",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "modulo",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "tipo_modulo",
+          "type": "NVARCHAR(12)"
+        },
+        {
+          "name": "ingeniero",
+          "type": "NVARCHAR(60)"
+        },
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_variedad.variedad_key"
+        },
+        {
+          "name": "siembra",
+          "type": "DATE"
+        }
+      ]
+    },
+    {
+      "id": "dim_variedad",
+      "label": "dim_variedad",
+      "sublabel": "dimensión",
+      "row": 2,
+      "col": 2,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "variedad_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "clave",
+          "type": "NVARCHAR(80)",
+          "key": "uk"
+        },
+        {
+          "name": "nombre",
+          "type": "NVARCHAR(80)"
+        }
+      ]
+    },
+    {
+      "id": "fact_presupuesto_tramo",
+      "label": "fact_presupuesto_tramo",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 0,
+      "width": 230,
+      "attributes": [
+        {
+          "name": "tramo_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_bloque.bloque_key"
+        },
+        {
+          "name": "comercial_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_comercial.comercial_key"
+        },
+        {
+          "name": "sem_poda_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "sem_instal_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "sem_inicio_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "ha",
+          "type": "DECIMAL(9,2)"
+        },
+        {
+          "name": "plantas",
+          "type": "INT"
+        },
+        {
+          "name": "toneladas",
+          "type": "DECIMAL(12,3)"
+        }
+      ]
+    },
+    {
+      "id": "fact_cosecha_dia",
+      "label": "fact_cosecha_dia",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 1,
+      "width": 211,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "semana_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_bloque.bloque_key"
+        },
+        {
+          "name": "fecha",
+          "type": "DATE"
+        },
+        {
+          "name": "sector",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "turno",
+          "type": "NVARCHAR(10)"
+        },
+        {
+          "name": "valvula",
+          "type": "NVARCHAR(10)"
+        },
+        {
+          "name": "fila_origen",
+          "type": "INT"
+        },
+        {
+          "name": "kg",
+          "type": "DECIMAL(12,2)"
+        }
+      ]
+    },
+    {
+      "id": "fact_superficie_cosecha",
+      "label": "fact_superficie_cosecha",
+      "sublabel": "hecho",
+      "row": 1,
+      "col": 2,
+      "width": 256,
+      "attributes": [
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "dim_bloque.bloque_key"
+        },
+        {
+          "name": "sector",
+          "type": "NVARCHAR(20)",
+          "key": "pk"
+        },
+        {
+          "name": "ha_productivas",
+          "type": "DECIMAL(9,2)"
+        },
+        {
+          "name": "plantas_productivas",
+          "type": "INT"
+        }
+      ]
+    },
+    {
+      "id": "fact_poda_real",
+      "label": "fact_poda_real",
+      "sublabel": "hecho",
+      "row": 2,
+      "col": 1,
+      "width": 204,
+      "attributes": [
+        {
+          "name": "poda_key",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "campania_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_campania.campania_key"
+        },
+        {
+          "name": "bloque_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_bloque.bloque_key"
+        },
+        {
+          "name": "sem_poda_key",
+          "type": "INT",
+          "key": "fk",
+          "references": "dim_semana.semana_key"
+        },
+        {
+          "name": "serie",
+          "type": "NVARCHAR(12)"
+        },
+        {
+          "name": "sector",
+          "type": "NVARCHAR(20)"
+        },
+        {
+          "name": "anio_poda",
+          "type": "INT"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fact_presupuesto_tramo-a-dim_campania",
+      "from": "fact_presupuesto_tramo",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_presupuesto_tramo-a-dim_bloque",
+      "from": "fact_presupuesto_tramo",
+      "to": "dim_bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_presupuesto_tramo-a-dim_comercial",
+      "from": "fact_presupuesto_tramo",
+      "to": "dim_comercial",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_presupuesto_tramo-a-dim_semana",
+      "from": "fact_presupuesto_tramo",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_cosecha_dia-a-dim_campania",
+      "from": "fact_cosecha_dia",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_cosecha_dia-a-dim_semana",
+      "from": "fact_cosecha_dia",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_cosecha_dia-a-dim_bloque",
+      "from": "fact_cosecha_dia",
+      "to": "dim_bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_superficie_cosecha-a-dim_campania",
+      "from": "fact_superficie_cosecha",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_superficie_cosecha-a-dim_bloque",
+      "from": "fact_superficie_cosecha",
+      "to": "dim_bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_poda_real-a-dim_campania",
+      "from": "fact_poda_real",
+      "to": "dim_campania",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_poda_real-a-dim_bloque",
+      "from": "fact_poda_real",
+      "to": "dim_bloque",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "fact_poda_real-a-dim_semana",
+      "from": "fact_poda_real",
+      "to": "dim_semana",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "dim_bloque-a-dim_variedad",
+      "from": "dim_bloque",
+      "to": "dim_variedad",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ]
+}

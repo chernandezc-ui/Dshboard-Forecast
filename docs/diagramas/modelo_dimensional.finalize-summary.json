@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\fuentes\\modelo_dimensional.archify.md",
+    "sha256": "be0235d599c748ed078f10af37aa136226a6e7d5b45f7ae2319da8ec10498c18",
+    "bytes": 9420
+  },
+  "artifact": {
+    "path": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.html",
+    "sha256": "443db73425a96c620d1defaa96383a1f15ab23a98a5063412630a09d6fa86e9d",
+    "bytes": 2263904
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.finalize.json",
+    "summaryReceipt": "D:\\Dashboard_Presupuesto_Arandano_Evergreen_V6_EDITABLE\\docs\\diagramas\\modelo_dimensional.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2939,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

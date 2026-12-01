@@ -1,0 +1,3215 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#063b32" />
+    <title>Visor Geoespacial Agronómico · Agrícola Cerro Prieto</title>
+    <link rel="icon" href="logo.png" />
+    <script>
+      try {
+        if (localStorage.getItem("acp_dashboard_sidebar_v1") === "off") {
+          document.documentElement.classList.add("side-off");
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="styles.css?v=195" />
+    <link rel="stylesheet" href="leaflet.css" />
+    <script src="almacen.js?v=3"></script>
+    <style>
+      :root {
+        --map-bg: #f2f6f4;
+      }
+
+      body {
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .app-shell {
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        overflow: hidden;
+      }
+
+      html.side-off .app-shell {
+        grid-template-columns: 0 minmax(0, 1fr);
+      }
+
+      .main-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+        background: var(--canvas);
+      }
+
+      /* BARRA SUPERIOR (TOPBAR) */
+      .topbar {
+        min-height: 64px;
+        padding: 8px 20px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-shrink: 0;
+        z-index: 30;
+      }
+
+      .page-title-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .page-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #ddf5eb;
+        color: #00856a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        flex-shrink: 0;
+      }
+
+      .page-title h1 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .page-title p {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .top-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        text-decoration: none;
+        transition:
+          background 0.12s,
+          border-color 0.12s,
+          color 0.12s;
+        white-space: nowrap;
+      }
+
+      .top-btn:hover {
+        background: #f0f6f3;
+        border-color: #bad3c7;
+        color: var(--eg900);
+      }
+
+      .top-btn.primary {
+        background: var(--eg800);
+        border-color: var(--eg800);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .top-btn.primary:hover {
+        background: var(--eg900);
+        border-color: var(--eg900);
+      }
+
+      /* BARRA DE FILTROS MINIMALISTA */
+      .map-filterbar {
+        background: #ffffff;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+        flex-shrink: 0;
+        z-index: 25;
+      }
+
+      .filter-pills-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .filter-pill {
+        background: #f4f7f5;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        min-height: 28px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background 0.12s ease,
+          border-color 0.12s ease,
+          color 0.12s ease;
+        white-space: nowrap;
+      }
+
+      .filter-pill:hover {
+        background: #eaf1ed;
+        color: var(--ink);
+        border-color: #bad3c7;
+      }
+
+      .filter-pill.active {
+        background: var(--mint);
+        border-color: var(--eg700);
+        color: var(--eg950);
+        font-weight: 700;
+      }
+
+      .filter-pill .pill-badge {
+        background: rgba(6, 59, 50, 0.08);
+        color: var(--eg900);
+        font-size: 10px;
+        padding: 1px 5px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .filter-pill.active .pill-badge {
+        background: var(--eg800);
+        color: #ffffff;
+      }
+
+      .filter-controls-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        min-width: 0;
+      }
+
+      .map-select-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .map-select-box label,
+      .map-opacity-box label {
+        display: inline;
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+
+      .map-select {
+        width: auto !important;
+        min-width: 120px;
+        max-width: 210px;
+        min-height: 30px !important;
+        height: 30px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 11.5px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .map-select:focus-visible {
+        border-color: var(--eg700);
+        outline: 2px solid #2f6fed;
+        outline-offset: 1px;
+      }
+
+      .map-opacity-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      .map-opacity-slider {
+        width: 72px;
+        cursor: pointer;
+        accent-color: var(--eg800);
+      }
+
+      .map-search-box {
+        position: relative;
+        flex: 1 1 190px;
+        min-width: 175px;
+        max-width: 250px;
+      }
+
+      .map-search-input {
+        width: 100%;
+        min-height: 30px !important;
+        height: 30px;
+        background: #f8faf9;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 11.5px;
+        padding: 4px 32px 4px 10px;
+        border-radius: 6px;
+        transition:
+          background 0.12s,
+          border-color 0.12s,
+          box-shadow 0.12s;
+      }
+
+      .map-search-input:focus {
+        background: #ffffff;
+        border-color: var(--eg700);
+        box-shadow: 0 0 0 2px rgba(20, 130, 102, 0.15);
+      }
+
+      .map-search-clear {
+        position: absolute;
+        right: 2px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 26px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 15px;
+        line-height: 1;
+      }
+
+      .map-search-clear:hover {
+        color: var(--ink);
+        background: #eaf1ed;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .ico-sm {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: 0 0 auto;
+      }
+
+      /* CONTENEDOR DEL MAPA */
+      .map-container {
+        flex: 1;
+        display: flex;
+        position: relative;
+        overflow: hidden;
+        background: var(--map-bg);
+      }
+
+      #leafletMap {
+        width: 100%;
+        height: 100%;
+        background: #e5ece8;
+      }
+
+      /* SOBREESCRIBIR ESTILOS DE LEAFLET PARA MINIMALISMO ACP */
+      .leaflet-bar {
+        border-radius: 8px !important;
+        border: 1px solid var(--line) !important;
+        box-shadow: 0 2px 8px rgba(6, 59, 50, 0.08) !important;
+        overflow: hidden;
+      }
+
+      .leaflet-bar a {
+        background-color: #ffffff !important;
+        color: var(--ink) !important;
+        border-bottom: 1px solid var(--line) !important;
+        transition: background 0.12s;
+      }
+
+      .leaflet-bar a:hover {
+        background-color: #f0f6f3 !important;
+        color: var(--eg900) !important;
+      }
+
+      .leaflet-control-attribution {
+        background: rgba(255, 255, 255, 0.85) !important;
+        font-size: 10px !important;
+        color: var(--muted) !important;
+        border-radius: 4px;
+      }
+
+      /* TOOLTIP FLOTANTE LEAFLET CON ESTILO MINIMALISTA */
+      .leaflet-tooltip.acp-tooltip {
+        background: #ffffff !important;
+        border: 1px solid var(--line) !important;
+        box-shadow: 0 6px 18px rgba(6, 59, 50, 0.12) !important;
+        color: var(--ink) !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
+        font-family: inherit !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+      }
+
+      .leaflet-tooltip.acp-tooltip::before {
+        display: none !important;
+      }
+
+      .tt-header {
+        font-weight: 700;
+        color: var(--eg950);
+        margin-bottom: 2px;
+        font-size: 12px;
+      }
+
+      .tt-sub {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .tt-area {
+        font-weight: 700;
+        color: var(--eg800);
+        margin-top: 3px;
+      }
+
+      /* HUD COORDENADAS Y CONTROLES */
+      .map-hud-coords {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(6px);
+        border: 1px solid var(--line);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-family: inherit;
+        color: var(--muted);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 2px 8px rgba(6, 59, 50, 0.06);
+        pointer-events: none;
+      }
+
+      .map-hud-coords b {
+        color: var(--ink);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* BOTÓN FLOTANTE AUTO-AJUSTE (ZOOM TO EXTENTS) */
+      .map-floating-actions {
+        position: absolute;
+        top: 80px;
+        left: 12px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .map-float-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(6, 59, 50, 0.08);
+        transition:
+          background 0.12s,
+          border-color 0.12s,
+          color 0.12s,
+          transform 0.12s;
+      }
+
+      .map-float-btn:hover {
+        background: #f0f6f3;
+        border-color: #bad3c7;
+        color: var(--eg900);
+        transform: translateY(-1px);
+      }
+
+      /* PANEL INSPECTOR LATERAL */
+      .map-inspector {
+        width: 340px;
+        background: #ffffff;
+        border-left: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        z-index: 30;
+        box-shadow: -4px 0 20px rgba(6, 59, 50, 0.04);
+        transition: transform 0.22s ease;
+        overflow: hidden;
+      }
+
+      .map-inspector.collapsed {
+        transform: translateX(100%);
+        width: 0;
+        border-left: none;
+      }
+
+      .inspector-header {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        background: #ffffff;
+      }
+
+      .inspector-title-area h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+
+      .inspector-subtitle {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .inspector-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--mint);
+        color: var(--eg900);
+        border: 1px solid #cfe3d9;
+        margin-bottom: 4px;
+      }
+
+      .inspector-close {
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0;
+        line-height: 1;
+        flex: 0 0 auto;
+      }
+
+      .inspector-close:hover {
+        color: var(--ink);
+        background: #eef4f1;
+      }
+
+      .inspector-body {
+        flex: 1;
+        padding: 16px 18px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        scrollbar-width: thin;
+        scrollbar-color: #b7cbc2 transparent;
+      }
+
+      .inspector-card {
+        background: #f8faf9;
+        border: 1px solid #e2ece7;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .inspector-card-title {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--eg800);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .inspector-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .stat-box {
+        background: #ffffff;
+        border: 1px solid #e8efe9;
+        border-radius: 6px;
+        padding: 8px 10px;
+      }
+
+      .stat-label {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+
+      .stat-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat-unit {
+        font-size: 10px;
+        color: var(--muted);
+        font-weight: normal;
+        margin-left: 2px;
+      }
+
+      .scheme-thumbnail-box {
+        position: relative;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 1px solid #d5e4db;
+        background: #f0f4f2;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+
+      .scheme-thumbnail-box img {
+        width: 100%;
+        height: 140px;
+        object-fit: contain;
+        display: block;
+        background: #ffffff;
+        transition: transform 0.2s;
+      }
+
+      .scheme-thumbnail-box:hover img {
+        transform: scale(1.02);
+      }
+
+      .scheme-thumb-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(6, 59, 50, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        gap: 6px;
+      }
+
+      .scheme-thumbnail-box:hover .scheme-thumb-overlay {
+        opacity: 1;
+      }
+
+      /* MODAL DE IMAGEN COMPLETA */
+      .map-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 59, 50, 0.6);
+        backdrop-filter: blur(4px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .map-modal.active {
+        display: flex;
+      }
+
+      .map-modal-content {
+        background: #ffffff;
+        border-radius: 12px;
+        max-width: 90vw;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 16px 48px rgba(6, 59, 50, 0.25);
+        border: 1px solid var(--line);
+      }
+
+      .map-modal-header {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fafcfb;
+      }
+
+      .map-modal-header h3 {
+        margin: 0;
+        font-size: 14px;
+        color: var(--eg950);
+        font-weight: 700;
+      }
+
+      .map-modal-body {
+        padding: 16px;
+        overflow: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f7faf8;
+      }
+
+      .map-modal-body img {
+        max-width: 100%;
+        max-height: 75vh;
+        object-fit: contain;
+      }
+
+      /* ZONA DROP */
+      .map-drop-zone {
+        position: absolute;
+        inset: 20px;
+        border: 2px dashed var(--eg700);
+        background: rgba(232, 245, 239, 0.92);
+        backdrop-filter: blur(4px);
+        border-radius: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 1500;
+        color: var(--eg950);
+        text-align: center;
+      }
+
+      .map-drop-zone.dragover {
+        display: flex;
+      }
+
+      .map-drop-zone h2 {
+        font-size: 18px;
+        margin: 10px 0 4px;
+        font-weight: 700;
+        color: var(--eg950);
+      }
+
+      .map-drop-zone p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* ===== Responsividad Mapa (Tablet <= 900px y Móvil <= 680px) ===== */
+      @media (max-width: 1180px) {
+        .app-shell {
+          grid-template-columns: 180px minmax(0, 1fr);
+        }
+        .map-inspector {
+          width: 300px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .app-shell,
+        html.side-off .app-shell {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .map-inspector {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          max-height: 56vh;
+          border-left: none;
+          border-top: 1px solid var(--line);
+          border-radius: 14px 14px 0 0;
+          z-index: 1050;
+          box-shadow: 0 -8px 28px rgba(6, 59, 50, 0.18);
+          transform: translateY(0);
+        }
+        .map-inspector.collapsed {
+          width: 100%;
+          transform: translateY(105%);
+          pointer-events: none;
+          border-top: none;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .topbar {
+          min-height: 52px;
+          padding: 8px 12px;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .page-icon,
+        #subStatus {
+          display: none;
+        }
+        .page-title h1 {
+          font-size: 15px;
+        }
+        .top-actions {
+          gap: 6px;
+          flex-wrap: wrap;
+        }
+        .top-btn {
+          padding: 5px 9px;
+          font-size: 11px;
+        }
+        .map-filterbar {
+          padding: 6px 10px;
+          gap: 6px 8px;
+          max-height: 30vh;
+          overflow-y: auto;
+        }
+        .filter-pills-group {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          width: 100%;
+          padding-bottom: 2px;
+        }
+        .filter-controls-group {
+          width: 100%;
+          gap: 6px 8px;
+        }
+        .map-select-box {
+          flex: 1 1 calc(50% - 6px);
+          min-width: 0;
+          overflow: hidden;
+        }
+        .map-select {
+          flex: 1 1 0;
+          width: 100% !important;
+          min-width: 0;
+          max-width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font-size: 11px;
+          padding: 3px 6px;
+        }
+        .map-opacity-box {
+          flex: 1 1 130px;
+        }
+        .map-search-box {
+          flex: 1 1 100%;
+          max-width: none;
+        }
+        .map-hud-coords {
+          bottom: 10px;
+          left: 10px;
+          padding: 4px 9px;
+          gap: 8px;
+          font-size: 10px;
+        }
+        .map-hud-coords span:first-child {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .map-inspector,
+        .filter-pill,
+        .map-float-btn {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Saltar al mapa</a>
+    <!-- SVG DE ICONOS DEL DASHBOARD (HEREDADO DE INDEX.HTML) -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="i-sidebar" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M9 3v18" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+          <line x1="8" y1="2" x2="8" y2="18" />
+          <line x1="16" y1="6" x2="16" y2="22" />
+        </symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24">
+          <path d="M3 21 21 3" />
+          <path d="M15 3h6v6" />
+          <path d="M3 15v6h6" />
+          <path d="m14 10 2 2" />
+          <path d="m10 14 2 2" />
+        </symbol>
+        <symbol id="i-leaf" viewBox="0 0 24 24">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+    <div class="app-shell">
+      <!-- MENÚ LATERAL (IDÉNTICO AL DISEÑO DE INDEX.HTML) -->
+      <aside class="sidebar" id="appSidebar">
+        <div class="brand">
+          <img
+            src="logo.png"
+            alt="ACP Agrícola Cerro Prieto"
+            width="163"
+            height="53"
+            fetchpriority="high"
+          />
+        </div>
+
+        <nav class="nav-stack">
+          <div class="nav-label">ANÁLISIS</div>
+          <a
+            class="nav-item tab"
+            href="index.html"
+            style="text-decoration: none"
+          >
+            <span class="nav-ico">‹›</span
+            ><span>Escenarios y<br />Wish List</span>
+          </a>
+          <a
+            class="nav-item tab"
+            href="index.html#forecast"
+            style="text-decoration: none"
+          >
+            <span class="nav-ico">↗</span
+            ><span>Forecast<br />Arándano</span>
+          </a>
+          <a
+            class="nav-item tab"
+            href="index.html#history"
+            style="text-decoration: none"
+          >
+            <span class="nav-ico">‹›</span
+            ><span>Histórico &<br />Productividad</span>
+          </a>
+          <a
+            class="nav-item tab"
+            href="index.html#curves"
+            style="text-decoration: none"
+          >
+            <span class="nav-ico">⌗</span>Matriz y Curvas
+          </a>
+          <div class="nav-label">GEORREFERENCIA</div>
+          <button class="nav-item tab active" type="button">
+            <span class="nav-ico"
+              ><svg class="ico-sm" aria-hidden="true">
+                <use href="#i-map" /></svg></span
+            ><span>Mapa Predial<br />& Válvulas</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- CUERPO PRINCIPAL -->
+      <main class="main-shell" id="mainContent">
+        <!-- BARRA SUPERIOR (TOPBAR) -->
+        <header class="topbar">
+          <div class="page-title-area">
+            <button
+              type="button"
+              id="sideToggle"
+              class="side-toggle"
+              aria-controls="appSidebar"
+              aria-expanded="true"
+              aria-label="Ocultar el menú lateral"
+              title="Ocultar el menú lateral para ganar espacio"
+            >
+              <svg class="ico" aria-hidden="true">
+                <use href="#i-sidebar" />
+              </svg>
+            </button>
+            <div class="page-icon" aria-hidden="true">
+              <svg class="ico-sm" style="width: 18px; height: 18px">
+                <use href="#i-map" />
+              </svg>
+            </div>
+            <div class="page-title">
+              <h1 id="dynamicTitle">Mapa Predial · Válvulas y Lotes</h1>
+              <p id="subStatus">Cargando motor geoespacial...</p>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <input
+              type="file"
+              id="fileInput"
+              aria-label="Seleccionar archivo KMZ, KML o GeoJSON"
+              accept=".kmz,.kml,.geojson,.json"
+              style="display: none"
+            />
+            <button
+              type="button"
+              class="top-btn"
+              id="btnUpload"
+              title="Cargar cualquier archivo KMZ, KML o GeoJSON"
+            >
+              <svg
+                class="ico"
+                style="width: 14px; height: 14px"
+                aria-hidden="true"
+              >
+                <use href="#i-upload" />
+              </svg>
+              Subir Archivo
+            </button>
+            <button
+              type="button"
+              class="top-btn primary"
+              id="btnLoadAcpKmz"
+              title="Carga directa de MAPA_ACP.kmz"
+            >
+              Cargar MAPA_ACP.kmz
+            </button>
+            <button
+              type="button"
+              class="top-btn"
+              id="btnExportGeoJson"
+              title="Descargar capas agronómicas en formato GeoJSON"
+            >
+              <svg
+                class="ico"
+                style="width: 14px; height: 14px"
+                aria-hidden="true"
+              >
+                <use href="#i-download" />
+              </svg>
+              GeoJSON
+            </button>
+          </div>
+        </header>
+
+        <!-- BARRA DE FILTROS Y CAPAS MINIMALISTA -->
+        <div class="map-filterbar">
+          <div class="filter-pills-group">
+            <button type="button" class="filter-pill active" data-filter="all">
+              Todos <span class="pill-badge" id="countAll">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="variedad">
+              Arándano Variedades
+              <span class="pill-badge" id="countVariedad">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="valvula">
+              Válvulas y Bloques
+              <span class="pill-badge" id="countValvula">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="modulo">
+              Módulos Totales <span class="pill-badge" id="countModulo">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="infra">
+              Infraestructura <span class="pill-badge" id="countInfra">0</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="vias">
+              Vías y Límites <span class="pill-badge" id="countVias">0</span>
+            </button>
+          </div>
+
+          <div class="filter-controls-group">
+            <!-- Selector de Mapa Base (Capa de Fondo) -->
+            <div class="map-select-box">
+              <label for="selBaseMap">Fondo:</label>
+              <select id="selBaseMap" class="map-select">
+                <option value="satellite" selected>
+                  Satélite Real (Esri)
+                </option>
+                <option value="canvas">Mapa Claro Minimalista (Esri)</option>
+                <option value="osm">OpenStreetMap</option>
+                <option value="none">Sin Fondo (Vectorial)</option>
+              </select>
+            </div>
+
+            <!-- Selector de Coloración -->
+            <div class="map-select-box">
+              <label for="selColorMode">Color:</label>
+              <select id="selColorMode" class="map-select">
+                <option value="kml">Colores KML Oficiales</option>
+                <option value="variety" selected>Por Variedad</option>
+                <option value="sector">Por Sector</option>
+                <option value="module">Por Módulo</option>
+                <option value="yield">Rendimiento Ton/ha</option>
+              </select>
+            </div>
+
+            <!-- Selector de Sector -->
+            <div class="map-select-box">
+              <label for="selSector">Sector:</label>
+              <select id="selSector" class="map-select">
+                <option value="">Todos</option>
+                <option value="1">Sector 01</option>
+                <option value="2">Sector 02</option>
+                <option value="3">Sector 03</option>
+                <option value="4">Sector 04</option>
+                <option value="5">Sector 05</option>
+                <option value="6">Sector 06</option>
+                <option value="7">Sector 07</option>
+                <option value="8">Sector 08</option>
+                <option value="9">Sector 09</option>
+              </select>
+            </div>
+
+            <!-- Opacidad de Parcelas -->
+            <div class="map-opacity-box">
+              <label for="rangeOpacity">Opacidad:</label>
+              <input
+                type="range"
+                id="rangeOpacity"
+                class="map-opacity-slider"
+                min="15"
+                max="90"
+                value="45"
+                title="Opacidad de las capas sobre el mapa satelital"
+              />
+            </div>
+
+            <!-- Buscador -->
+            <div class="map-search-box">
+              <label class="sr-only" for="inputSearch"
+                >Buscar válvula, módulo o garita</label
+              >
+              <input
+                type="text"
+                id="inputSearch"
+                class="map-search-input"
+                placeholder="Buscar válvula, módulo, garita…"
+              />
+              <button
+                type="button"
+                id="btnSearchClear"
+                class="map-search-clear"
+                aria-label="Limpiar búsqueda"
+                title="Limpiar búsqueda"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÁREA DEL MAPA -->
+        <div class="map-container" id="dropArea">
+          <!-- Lienzo de Mapa con Leaflet -->
+          <div id="leafletMap"></div>
+
+          <!-- Botones Flotantes de Ajuste -->
+          <div class="map-floating-actions">
+            <button
+              type="button"
+              class="map-float-btn"
+              id="btnZoomFit"
+              title="Encuadre Total (Ver todo el Fundo Cerro Prieto)"
+            >
+              ⛶
+            </button>
+          </div>
+
+          <!-- Coordenadas HUD Minimalistas -->
+          <div class="map-hud-coords" id="hudCoords">
+            <span>Chepén · La Libertad</span>
+            <span>Lat: <b id="hudLat">-7.112000</b></span>
+            <span>Lng: <b id="hudLng">-79.599000</b></span>
+            <span>Zoom: <b id="hudZoom">13</b></span>
+          </div>
+
+          <!-- Zona Drop para Archivos -->
+          <div class="map-drop-zone" id="dropOverlay">
+            <div style="margin-bottom: 8px; color: var(--eg800)" aria-hidden="true">
+              <svg class="ico-sm" style="width: 36px; height: 36px">
+                <use href="#i-map" />
+              </svg>
+            </div>
+            <h2>Suelte su archivo KMZ o KML aquí</h2>
+            <p>Descompresión PKZIP y procesamiento agronómico automático</p>
+          </div>
+
+          <!-- PANEL INSPECTOR LATERAL -->
+          <aside
+            class="map-inspector"
+            id="inspectorPanel"
+            aria-label="Detalle de parcela"
+          >
+            <div class="inspector-header">
+              <div class="inspector-title-area">
+                <span class="inspector-badge" id="inspBadge">PRODUCCIÓN</span>
+                <h2 id="inspTitle">Seleccione una Parcela</h2>
+                <div class="inspector-subtitle" id="inspSubtitle">
+                  Haga clic sobre cualquier válvula o lote del mapa
+                </div>
+              </div>
+              <button
+                type="button"
+                class="inspector-close"
+                id="btnCloseInspector"
+                aria-label="Cerrar panel de parcela"
+                title="Cerrar panel"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="inspector-body" id="inspContent">
+              <!-- Métricas Topográficas -->
+              <div class="inspector-card">
+                <div class="inspector-card-title">
+                  <svg class="ico-sm" aria-hidden="true">
+                    <use href="#i-ruler" />
+                  </svg>
+                  Métricas Topográficas
+                </div>
+                <div class="inspector-grid">
+                  <div class="stat-box">
+                    <div class="stat-label">Área Catastral</div>
+                    <div class="stat-value">
+                      <span id="statAreaHa">--</span
+                      ><span class="stat-unit">ha</span>
+                    </div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Área Exacta</div>
+                    <div class="stat-value">
+                      <span id="statAreaM2">--</span
+                      ><span class="stat-unit">m²</span>
+                    </div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Sector</div>
+                    <div class="stat-value" id="statSector">--</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Módulo</div>
+                    <div class="stat-value" id="statModulo">--</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Datos Agronómicos -->
+              <div class="inspector-card">
+                <div class="inspector-card-title">
+                  <svg class="ico-sm" aria-hidden="true">
+                    <use href="#i-leaf" />
+                  </svg>
+                  Datos Agronómicos
+                </div>
+                <div class="inspector-grid">
+                  <div class="stat-box">
+                    <div class="stat-label">Variedad</div>
+                    <div
+                      class="stat-value"
+                      id="statVariedad"
+                      style="color: var(--eg800)"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Turno Riego</div>
+                    <div class="stat-value" id="statTurno">--</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Válvula / Lote</div>
+                    <div class="stat-value" id="statValvula">--</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Jerarquía KML</div>
+                    <div
+                      class="stat-value"
+                      id="statCarpeta"
+                      style="
+                        font-size: 11px;
+                        font-weight: normal;
+                        word-break: break-all;
+                      "
+                    >
+                      --
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Presupuesto Evergreen Sync -->
+              <div class="inspector-card">
+                <div class="inspector-card-title">
+                  <svg class="ico-sm" aria-hidden="true">
+                    <use href="#i-chart" />
+                  </svg>
+                  Presupuesto Evergreen 2026
+                </div>
+                <div class="inspector-grid">
+                  <div class="stat-box">
+                    <div class="stat-label">Kilos Módulo</div>
+                    <div class="stat-value" id="statKilos">--</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Rendimiento</div>
+                    <div class="stat-value" id="statRendimiento">--</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Semana Poda</div>
+                    <div class="stat-value" id="statPoda">--</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-label">Cosecha Estimada</div>
+                    <div class="stat-value" id="statCosecha">--</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Esquema Técnico de Riego -->
+              <div class="inspector-card" id="schemeBox" style="display: none">
+                <div class="inspector-card-title">
+                  <svg class="ico-sm" aria-hidden="true">
+                    <use href="#i-drop" />
+                  </svg>
+                  Esquema Hidráulico de Válvula
+                </div>
+                <p
+                  style="font-size: 11px; color: var(--muted); margin: 0 0 8px"
+                >
+                  Diagrama técnico extraído del archivo KMZ:
+                </p>
+                <div class="scheme-thumbnail-box" id="schemePreviewBtn">
+                  <img
+                    id="schemeImg"
+                    src=""
+                    alt="Esquema Técnico"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="scheme-thumb-overlay">
+                    <svg class="ico-sm" aria-hidden="true">
+                      <use href="#i-search" />
+                    </svg>
+                    Ampliar Esquema
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL DE IMAGEN COMPLETA -->
+    <div class="map-modal" id="imageModal">
+      <div class="map-modal-content">
+        <div class="map-modal-header">
+          <h3 id="modalTitle">Esquema Técnico de Riego</h3>
+          <button
+            type="button"
+            class="inspector-close"
+            id="btnCloseModal"
+            aria-label="Cerrar esquema ampliado"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="map-modal-body">
+          <img
+            id="modalImg"
+            src=""
+            alt="Esquema Ampliado"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAFLET JS LOCAL -->
+    <script src="leaflet.js"></script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ==============================================================================
+        // 1. DESCOMPRESIÓN ZIP PKZIP NATIVA (CENTRAL DIRECTORY + FALLBACK)
+        // ==============================================================================
+
+        async function decompressDeflateRaw(uint8Data) {
+          if (typeof DecompressionStream !== "undefined") {
+            try {
+              const ds = new DecompressionStream("deflate-raw");
+              const writer = ds.writable.getWriter();
+              writer.write(uint8Data);
+              writer.close();
+              const response = new Response(ds.readable);
+              const arrayBuffer = await response.arrayBuffer();
+              return new Uint8Array(arrayBuffer);
+            } catch (e) {
+              console.warn("DecompressionStream falló:", e);
+            }
+          }
+          throw new Error("DecompressionStream no disponible");
+        }
+
+        async function extractZipEntries(arrayBuffer) {
+          const view = new DataView(arrayBuffer);
+          const bytes = new Uint8Array(arrayBuffer);
+          const totalLen = bytes.length;
+          const textDecoder = new TextDecoder("utf-8");
+
+          let eocdOffset = -1;
+          const maxSearch = Math.min(totalLen, 65557 + 22);
+          for (let i = totalLen - 22; i >= totalLen - maxSearch; i--) {
+            if (view.getUint32(i, true) === 0x06054b50) {
+              eocdOffset = i;
+              break;
+            }
+          }
+
+          const entries = [];
+
+          if (eocdOffset !== -1) {
+            const numEntries = view.getUint16(eocdOffset + 10, true);
+            const cdOffset = view.getUint32(eocdOffset + 16, true);
+            let p = cdOffset;
+
+            for (let i = 0; i < numEntries && p < eocdOffset; i++) {
+              if (view.getUint32(p, true) !== 0x02014b50) break;
+              const compMethod = view.getUint16(p + 10, true);
+              const compSize = view.getUint32(p + 20, true);
+              const uncompSize = view.getUint32(p + 24, true);
+              const nameLen = view.getUint16(p + 28, true);
+              const extraLen = view.getUint16(p + 30, true);
+              const commentLen = view.getUint16(p + 32, true);
+              const localHeaderOffset = view.getUint32(p + 42, true);
+
+              const nameBytes = bytes.subarray(p + 46, p + 46 + nameLen);
+              const filename = textDecoder.decode(nameBytes);
+
+              if (
+                localHeaderOffset + 30 <= totalLen &&
+                view.getUint32(localHeaderOffset, true) === 0x04034b50
+              ) {
+                const locNameLen = view.getUint16(localHeaderOffset + 26, true);
+                const locExtraLen = view.getUint16(
+                  localHeaderOffset + 28,
+                  true,
+                );
+                const dataOffset =
+                  localHeaderOffset + 30 + locNameLen + locExtraLen;
+                const rawData = bytes.subarray(
+                  dataOffset,
+                  dataOffset + compSize,
+                );
+
+                entries.push({
+                  name: filename,
+                  compMethod,
+                  compSize,
+                  uncompSize,
+                  rawData,
+                });
+              }
+
+              p += 46 + nameLen + extraLen + commentLen;
+            }
+          } else {
+            let offset = 0;
+            while (offset < totalLen - 30) {
+              if (view.getUint32(offset, true) === 0x04034b50) {
+                const compMethod = view.getUint16(offset + 8, true);
+                const compSize = view.getUint32(offset + 18, true);
+                const nameLen = view.getUint16(offset + 26, true);
+                const extraLen = view.getUint16(offset + 28, true);
+                const filename = textDecoder.decode(
+                  bytes.subarray(offset + 30, offset + 30 + nameLen),
+                );
+                const dataOffset = offset + 30 + nameLen + extraLen;
+                const rawData = bytes.subarray(
+                  dataOffset,
+                  dataOffset + compSize,
+                );
+
+                entries.push({
+                  name: filename,
+                  compMethod,
+                  compSize,
+                  rawData,
+                });
+
+                offset = dataOffset + compSize;
+              } else {
+                offset++;
+              }
+            }
+          }
+
+          const resultFiles = {};
+          for (const entry of entries) {
+            let decompressedBytes;
+            if (entry.compMethod === 0) {
+              decompressedBytes = entry.rawData;
+            } else if (entry.compMethod === 8) {
+              decompressedBytes = await decompressDeflateRaw(entry.rawData);
+            } else {
+              continue;
+            }
+
+            if (
+              entry.name.endsWith(".kml") ||
+              entry.name.endsWith(".geojson") ||
+              entry.name.endsWith(".json")
+            ) {
+              resultFiles[entry.name] = textDecoder.decode(decompressedBytes);
+            } else {
+              resultFiles[entry.name] = decompressedBytes;
+            }
+          }
+
+          return resultFiles;
+        }
+
+        // ==============================================================================
+        // 2. PARSEO DE COLORES KML (AABBGGRR -> HEX / RGBA)
+        // ==============================================================================
+
+        function parseKmlColorToHex(kmlColor, defaultColor = "#148266") {
+          if (!kmlColor || typeof kmlColor !== "string") return defaultColor;
+          const clean = kmlColor.trim();
+          if (clean.length === 8) {
+            const b = clean.substring(2, 4);
+            const g = clean.substring(4, 6);
+            const r = clean.substring(6, 8);
+            return `#${r}${g}${b}`;
+          }
+          return defaultColor;
+        }
+
+        // ==============================================================================
+        // 3. MOTOR DE NOMBRAMIENTO INTELIGENTE (SMART AGRONOMIC IDENTITY)
+        // ==============================================================================
+
+        function smartAgronomicIdentity(item, counterMap) {
+          const raw = String(item.name || "").trim();
+          const path = item.folderPath.join(" / ");
+          const combined = (path + " " + raw).toUpperCase();
+
+          const varieties = [
+            "ROCIO",
+            "MALIBU",
+            "MANILA",
+            "BILOXI",
+            "EUREKA",
+            "SEKOYA POP",
+            "SEKOYA BEAUTY",
+            "MATIAS",
+            "ATLAS",
+            "VENTURA",
+            "CORONA",
+            "MAGICA",
+          ];
+          let variety = "";
+          for (const v of varieties) {
+            if (combined.includes(v)) {
+              variety = v.charAt(0) + v.slice(1).toLowerCase();
+              if (variety === "Rocio") variety = "Rocío";
+              if (variety === "Malibu") variety = "Malibú";
+              break;
+            }
+          }
+
+          let sector = "";
+          const secM =
+            path.match(/SECTOR\s*0*(\d+)/i) ||
+            raw.match(/S(?:ECTOR\s*)?0*(\d+)/i);
+          if (secM) sector = String(parseInt(secM[1], 10));
+
+          let modulo = "";
+          const modM =
+            path.match(/MOD(?:ULO)?\s*0*(\d+(?:\.\d+)?)/i) ||
+            raw.match(/MOD(?:ULO)?\s*0*(\d+(?:\.\d+)?)/i) ||
+            raw.match(/\bM0*(\d+)\b/i);
+          if (modM) modulo = String(parseFloat(modM[1]));
+
+          let turno = "";
+          const turM = raw.match(/T0*(\d+)/i) || path.match(/TURNO\s*0*(\d+)/i);
+          if (turM) turno = String(parseInt(turM[1], 10));
+
+          let valvula = "";
+          const valvM = raw.match(/V0*(\d+)/i);
+          if (valvM) valvula = String(parseInt(valvM[1], 10));
+
+          // A. Vías y Límites
+          if (item.geomType === "LineString") {
+            if (
+              combined.includes("DIVISION") ||
+              combined.includes("SEPARACION") ||
+              raw.startsWith("R") ||
+              raw.startsWith("RUTA")
+            ) {
+              const lineCode = raw.replace(/Ruta sin título/i, "").trim();
+              const codeStr = lineCode ? ` · ${lineCode}` : "";
+              return {
+                tipo: "vias",
+                categoria: "Infraestructura Vial",
+                badge: "Camino / Vía",
+                nombre:
+                  `Vía Interna / División Modular${codeStr}` +
+                  (sector ? ` (Sector ${sector})` : ""),
+                codigo: lineCode || `VIA-S${sector || "0"}`,
+                sector,
+                modulo,
+                turno,
+                valvula,
+                variety,
+              };
+            }
+            return {
+              tipo: "vias",
+              categoria: "Límites",
+              badge: "Límite",
+              nombre: raw || "Línea de Delimitación Agrícola",
+              codigo: "LIM",
+              sector,
+              modulo,
+              turno,
+              valvula,
+              variety,
+            };
+          }
+
+          // B. Macro-Lotes Catastro
+          if (path.includes("Area Features") || raw.startsWith("A:")) {
+            const haM = raw.match(/A:([0-9.]+)\s*Has?/i);
+            const has = haM ? haM[1] + " ha" : raw;
+            return {
+              tipo: "modulo",
+              categoria: "Catastro",
+              badge: "Macro-Lote",
+              nombre: `Macro-Lote Catastral (${has})`,
+              codigo: `CATASTRO-${has.replace(/\s+/g, "")}`,
+              sector,
+              modulo,
+              turno,
+              valvula,
+              variety,
+            };
+          }
+
+          // C. Infraestructura Fundo
+          if (
+            path.includes("ADMINISTRACION") ||
+            path.includes("CAMPAMENTO") ||
+            [
+              "GARITA",
+              "CERRO",
+              "CAMPAMENTO",
+              "OFIC",
+              "MAQUIN",
+              "PERIMETRO",
+            ].some((w) => combined.includes(w))
+          ) {
+            let cleanName = raw;
+            let badge = "Instalación";
+            if (combined.includes("MAQUIN")) {
+              cleanName = "Taller Central de Maquinaria y Pruebas";
+              badge = "Taller";
+            } else if (combined.includes("OFIC")) {
+              cleanName = "Oficinas Administrativas del Fundo";
+              badge = "Oficinas";
+            } else if (combined.includes("CERRO LA PATA")) {
+              cleanName = "Hito Geográfico · Cerro La Pata";
+              badge = "Topografía";
+            } else if (combined.includes("GARITA")) {
+              const gNum = (raw.match(/\d+/) || [""])[0];
+              cleanName =
+                `Puesto de Control · Garita ${gNum ? "0" + gNum : ""}`.trim();
+              badge = "Seguridad";
+            } else if (combined.includes("PERIMETRO")) {
+              cleanName = raw.includes("SANSA")
+                ? "Perímetro Predial Fundo Sansa"
+                : "Perímetro Total Cerro Prieto";
+              badge = "Perímetro";
+            } else if (path.includes("CAMPAMENTO")) {
+              const subKey = `CAMP_${modulo || "GEN"}`;
+              const idx = (counterMap[subKey] || 0) + 1;
+              counterMap[subKey] = idx;
+              cleanName = `Campamento Agrícola · Lote ${String(idx).padStart(2, "0")}`;
+              badge = "Campamento";
+            }
+            return {
+              tipo: "infra",
+              categoria: "Infraestructura",
+              badge,
+              nombre: cleanName,
+              codigo: badge.toUpperCase(),
+              sector,
+              modulo,
+              turno,
+              valvula,
+              variety,
+            };
+          }
+
+          // D. Válvulas Explícitas
+          if (valvula) {
+            const varTag = variety ? ` · Variedad ${variety}` : "";
+            const varBadge = variety ? ` [${variety}]` : "";
+            const sStr = sector
+              ? `Sector ${sector.padStart(2, "0")}`
+              : "Sector ACP";
+            const mStr = modulo ? ` · Módulo ${modulo.padStart(2, "0")}` : "";
+            const tStr = turno ? ` · Turno ${turno}` : "";
+            const vStr = ` · Válvula ${valvula.padStart(2, "0")}`;
+            const shortM = modulo
+              ? `M${modulo}`
+              : sector
+                ? `S${sector}`
+                : "ACP";
+            const shortCode = `${shortM}-V${valvula.padStart(2, "0")}${varBadge}`;
+
+            return {
+              tipo: variety ? "variedad" : "valvula",
+              categoria: "Producción Agrícola",
+              badge: variety ? `Arándano ${variety}` : "Válvula Riego",
+              nombre: `${sStr}${mStr}${tStr}${vStr}${varTag}`,
+              codigo: shortCode,
+              sector,
+              modulo,
+              turno,
+              valvula,
+              variety,
+            };
+          }
+
+          // E. Módulos con Bloques de Riego Repetidos
+          if (modulo) {
+            const groupKey = `S${sector || "X"}_M${modulo}`;
+            const idx = (counterMap[groupKey] || 0) + 1;
+            counterMap[groupKey] = idx;
+            const sStr = sector ? `Sector ${sector.padStart(2, "0")} · ` : "";
+            const varTag = variety ? ` · Variedad ${variety}` : "";
+            const varBadge = variety ? ` [${variety}]` : "";
+
+            return {
+              tipo: variety ? "variedad" : "valvula",
+              categoria: "Producción Agrícola",
+              badge: "Bloque de Riego",
+              nombre: `${sStr}Módulo ${modulo.padStart(2, "0")} · Bloque ${String(idx).padStart(2, "0")}${varTag}`,
+              codigo: `M${modulo}-B${String(idx).padStart(2, "0")}${varBadge}`,
+              sector,
+              modulo,
+              turno,
+              valvula: String(idx),
+              variety,
+            };
+          }
+
+          // F. Polígonos de Módulos Totales
+          if (raw.match(/MOD(?:ULO)?\s*0*(\d+)/i)) {
+            const mNum = raw.match(/MOD(?:ULO)?\s*0*(\d+)/i)[1];
+            const sStr = sector ? `Sector ${sector.padStart(2, "0")} · ` : "";
+            return {
+              tipo: "modulo",
+              categoria: "Producción Agrícola",
+              badge: "Módulo Integral",
+              nombre: `${sStr}Módulo ${mNum.padStart(2, "0")} (Contorno General)`,
+              codigo: `MOD-${mNum.padStart(2, "0")}`,
+              sector,
+              modulo: mNum,
+              turno,
+              valvula,
+              variety,
+            };
+          }
+
+          const fallbackKey = "GEN_LOT";
+          const idx = (counterMap[fallbackKey] || 0) + 1;
+          counterMap[fallbackKey] = idx;
+          return {
+            tipo: "valvula",
+            categoria: "Lotes ACP",
+            badge: "Lote",
+            nombre: raw ? `Lote ${raw}` : `Lote Agrícola ACP #${idx}`,
+            codigo: `ACP-${idx}`,
+            sector,
+            modulo,
+            turno,
+            valvula,
+            variety,
+          };
+        }
+
+        function computePolygonAreaHa(coords) {
+          if (!coords || coords.length < 3) return 0;
+          const R = 6378137;
+          let area = 0;
+          const n = coords.length;
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            const lat1 = (coords[i][1] * Math.PI) / 180;
+            const lat2 = (coords[j][1] * Math.PI) / 180;
+            const lng1 = (coords[i][0] * Math.PI) / 180;
+            const lng2 = (coords[j][0] * Math.PI) / 180;
+            area += (lng2 - lng1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+          }
+          return (Math.abs(area) * R * R) / 4.0 / 10000;
+        }
+
+        function parseCoordinatesString(coordStr) {
+          if (!coordStr || typeof coordStr !== "string") return [];
+          const points = [];
+          const tupleRegex =
+            /([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*,\s*([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)(?:\s*,\s*([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?))?/g;
+          let m;
+          while ((m = tupleRegex.exec(coordStr)) !== null) {
+            const lng = parseFloat(m[1]);
+            const lat = parseFloat(m[2]);
+            if (
+              !isNaN(lng) &&
+              !isNaN(lat) &&
+              lat >= -90 &&
+              lat <= 90 &&
+              lng >= -180 &&
+              lng <= 180
+            ) {
+              points.push([lng, lat]);
+            }
+          }
+          return points;
+        }
+
+        // ==============================================================================
+        // 4. PARSEO ROBUSTO DE KML (DOM + MOTOR REGEX DE RESPALDO)
+        // ==============================================================================
+
+        function parseKmlFeatures(kmlString, imageBlobs = {}) {
+          const features = [];
+          const counterMap = {};
+
+          function getNodeTag(node) {
+            return (node.localName || node.tagName || node.nodeName || "")
+              .toLowerCase()
+              .replace(/^.*:/, "");
+          }
+
+          function getChildren(node) {
+            const arr = [];
+            const c = node.childNodes || [];
+            for (let i = 0; i < c.length; i++) {
+              if (c[i].nodeType === 1) arr.push(c[i]);
+            }
+            return arr;
+          }
+
+          // A. Parsear estilos KML con soporte a namespaces y estilos locales
+          const styles = {};
+          const styleMaps = {};
+
+          let xmlDoc = null;
+          try {
+            const parser = new DOMParser();
+            xmlDoc = parser.parseFromString(kmlString, "text/xml");
+          } catch (e) {
+            console.warn("DOMParser falló, usando regex:", e);
+          }
+
+          // Extraer estilos vía DOM o Regex
+          if (xmlDoc) {
+            const styleEls = xmlDoc.getElementsByTagNameNS
+              ? xmlDoc.getElementsByTagNameNS("*", "Style")
+              : xmlDoc.getElementsByTagName("Style");
+            for (let i = 0; i < styleEls.length; i++) {
+              const el = styleEls[i];
+              const id = el.getAttribute("id");
+              if (!id) continue;
+              const polyEl = el.getElementsByTagNameNS
+                ? el.getElementsByTagNameNS("*", "PolyStyle")[0]
+                : el.getElementsByTagName("PolyStyle")[0];
+              const lineEl = el.getElementsByTagNameNS
+                ? el.getElementsByTagNameNS("*", "LineStyle")[0]
+                : el.getElementsByTagName("LineStyle")[0];
+              const polyCol = polyEl
+                ? polyEl.getElementsByTagNameNS
+                  ? polyEl.getElementsByTagNameNS("*", "color")[0]
+                  : polyEl.getElementsByTagName("color")[0]
+                : null;
+              const lineCol = lineEl
+                ? lineEl.getElementsByTagNameNS
+                  ? lineEl.getElementsByTagNameNS("*", "color")[0]
+                  : lineEl.getElementsByTagName("color")[0]
+                : null;
+              styles[id] = {
+                polyColor: polyCol ? polyCol.textContent.trim() : null,
+                lineColor: lineCol ? lineCol.textContent.trim() : null,
+              };
+            }
+
+            const mapEls = xmlDoc.getElementsByTagNameNS
+              ? xmlDoc.getElementsByTagNameNS("*", "StyleMap")
+              : xmlDoc.getElementsByTagName("StyleMap");
+            for (let i = 0; i < mapEls.length; i++) {
+              const el = mapEls[i];
+              const id = el.getAttribute("id");
+              if (!id) continue;
+              const pairs = el.getElementsByTagNameNS
+                ? el.getElementsByTagNameNS("*", "Pair")
+                : el.getElementsByTagName("Pair");
+              for (let p = 0; p < pairs.length; p++) {
+                const pair = pairs[p];
+                const keyEl = pair.getElementsByTagNameNS
+                  ? pair.getElementsByTagNameNS("*", "key")[0]
+                  : pair.getElementsByTagName("key")[0];
+                const urlEl = pair.getElementsByTagNameNS
+                  ? pair.getElementsByTagNameNS("*", "styleUrl")[0]
+                  : pair.getElementsByTagName("styleUrl")[0];
+                if (keyEl && keyEl.textContent.trim() === "normal" && urlEl) {
+                  styleMaps[id] = urlEl.textContent.trim().replace(/^#/, "");
+                  break;
+                }
+              }
+            }
+          }
+
+          function getStyleColorHex(styleUrl, isLine = false) {
+            if (!styleUrl) return isLine ? "#0f6a57" : "#148266";
+            let clean = styleUrl.replace(/^#/, "");
+            if (styleMaps[clean]) clean = styleMaps[clean];
+            const st = styles[clean];
+            if (!st) return isLine ? "#0f6a57" : "#148266";
+            const raw = isLine ? st.lineColor : st.polyColor;
+            return parseKmlColorToHex(raw, isLine ? "#0f6a57" : "#148266");
+          }
+
+          // B. Procesamiento DOM Universal de Placemarks
+          if (xmlDoc) {
+            function walkKmlDom(node, folderPath = []) {
+              if (!node || node.nodeType !== 1) return;
+              const tag = getNodeTag(node);
+
+              if (tag === "placemark") {
+                const children = getChildren(node);
+                const nameEl = children.find((c) => getNodeTag(c) === "name");
+                const pmName = nameEl ? nameEl.textContent.trim() : "";
+
+                const descEl = children.find(
+                  (c) => getNodeTag(c) === "description",
+                );
+                const descHtml = descEl ? descEl.textContent.trim() : "";
+
+                const styleUrlEl = children.find(
+                  (c) => getNodeTag(c) === "styleurl",
+                );
+                const styleUrl = styleUrlEl
+                  ? styleUrlEl.textContent.trim()
+                  : "";
+                const hexColor = getStyleColorHex(styleUrl, false);
+
+                let imageUrl = null;
+                if (descHtml) {
+                  const imgMatch = descHtml.match(
+                    /src=["']([^"']+\.(?:png|jpg|jpeg|webp))["']/i,
+                  );
+                  if (imgMatch) {
+                    const rawImg = imgMatch[1];
+                    for (const [fName, bUrl] of Object.entries(imageBlobs)) {
+                      if (rawImg.includes(fName) || fName.includes(rawImg)) {
+                        imageUrl = bUrl;
+                        break;
+                      }
+                    }
+                  }
+                }
+
+                // 1. Polígonos (incluso dentro de MultiGeometry)
+                const polyEls = node.getElementsByTagNameNS
+                  ? node.getElementsByTagNameNS("*", "Polygon")
+                  : node.getElementsByTagName("Polygon");
+                for (let p = 0; p < polyEls.length; p++) {
+                  const poly = polyEls[p];
+                  const outer = poly.getElementsByTagNameNS
+                    ? poly.getElementsByTagNameNS("*", "outerBoundaryIs")[0]
+                    : poly.getElementsByTagName("outerBoundaryIs")[0];
+                  const targetOuter = outer || poly;
+                  const coordEl = targetOuter.getElementsByTagNameNS
+                    ? targetOuter.getElementsByTagNameNS("*", "coordinates")[0]
+                    : targetOuter.getElementsByTagName("coordinates")[0];
+                  if (!coordEl) continue;
+
+                  const pts = parseCoordinatesString(coordEl.textContent);
+                  if (pts.length < 3) continue;
+
+                  const smart = smartAgronomicIdentity(
+                    {
+                      name: pmName,
+                      folderPath,
+                      geomType: "Polygon",
+                    },
+                    counterMap,
+                  );
+
+                  const areaHa = computePolygonAreaHa(pts);
+                  const leafletLatLngs = pts.map((pt) => [pt[1], pt[0]]);
+
+                  features.push({
+                    id: features.length + 1,
+                    rawName: pmName,
+                    name: smart.nombre,
+                    shortCode: smart.codigo,
+                    badge: smart.badge,
+                    tipo: smart.tipo,
+                    categoria: smart.categoria,
+                    sector: smart.sector,
+                    modulo: smart.modulo,
+                    turno: smart.turno,
+                    valvula: smart.valvula,
+                    variety: smart.variety,
+                    areaHa,
+                    coordinates: pts,
+                    latLngs: leafletLatLngs,
+                    geomType: "Polygon",
+                    description: descHtml,
+                    imageUrl,
+                    folderPath,
+                    hexColor,
+                  });
+                }
+
+                // 2. Líneas
+                const lineEls = node.getElementsByTagNameNS
+                  ? node.getElementsByTagNameNS("*", "LineString")
+                  : node.getElementsByTagName("LineString");
+                for (let l = 0; l < lineEls.length; l++) {
+                  const line = lineEls[l];
+                  const coordEl = line.getElementsByTagNameNS
+                    ? line.getElementsByTagNameNS("*", "coordinates")[0]
+                    : line.getElementsByTagName("coordinates")[0];
+                  if (!coordEl) continue;
+
+                  const pts = parseCoordinatesString(coordEl.textContent);
+                  if (pts.length < 2) continue;
+
+                  const smart = smartAgronomicIdentity(
+                    {
+                      name: pmName,
+                      folderPath,
+                      geomType: "LineString",
+                    },
+                    counterMap,
+                  );
+
+                  const leafletLatLngs = pts.map((pt) => [pt[1], pt[0]]);
+                  const lineHex = getStyleColorHex(styleUrl, true);
+
+                  features.push({
+                    id: features.length + 1,
+                    rawName: pmName,
+                    name: smart.nombre,
+                    shortCode: smart.codigo,
+                    badge: smart.badge,
+                    tipo: smart.tipo,
+                    categoria: smart.categoria,
+                    sector: smart.sector,
+                    modulo: smart.modulo,
+                    turno: smart.turno,
+                    valvula: smart.valvula,
+                    variety: smart.variety,
+                    areaHa: 0,
+                    coordinates: pts,
+                    latLngs: leafletLatLngs,
+                    geomType: "LineString",
+                    description: descHtml,
+                    imageUrl,
+                    folderPath,
+                    hexColor: lineHex,
+                  });
+                }
+
+                // 3. Puntos (Placemarks tipo Marcador)
+                const pointEls = node.getElementsByTagNameNS
+                  ? node.getElementsByTagNameNS("*", "Point")
+                  : node.getElementsByTagName("Point");
+                for (let ptIdx = 0; ptIdx < pointEls.length; ptIdx++) {
+                  const ptEl = pointEls[ptIdx];
+                  const coordEl = ptEl.getElementsByTagNameNS
+                    ? ptEl.getElementsByTagNameNS("*", "coordinates")[0]
+                    : ptEl.getElementsByTagName("coordinates")[0];
+                  if (!coordEl) continue;
+
+                  const pts = parseCoordinatesString(coordEl.textContent);
+                  if (pts.length < 1) continue;
+
+                  const smart = smartAgronomicIdentity(
+                    {
+                      name: pmName,
+                      folderPath,
+                      geomType: "Point",
+                    },
+                    counterMap,
+                  );
+
+                  features.push({
+                    id: features.length + 1,
+                    rawName: pmName,
+                    name: smart.nombre,
+                    shortCode: smart.codigo,
+                    badge: smart.badge,
+                    tipo: smart.tipo,
+                    categoria: smart.categoria,
+                    sector: smart.sector,
+                    modulo: smart.modulo,
+                    turno: smart.turno,
+                    valvula: smart.valvula,
+                    variety: smart.variety,
+                    areaHa: 0,
+                    coordinates: pts,
+                    latLngs: [[pts[0][1], pts[0][0]]],
+                    geomType: "Point",
+                    description: descHtml,
+                    imageUrl,
+                    folderPath,
+                    hexColor: "#063b32",
+                  });
+                }
+
+                return;
+              }
+
+              // Contenedor: Folder, Document, etc.
+              let nextPath = folderPath;
+              if (tag === "folder" || tag === "document") {
+                const children = getChildren(node);
+                const nameEl = children.find((c) => getNodeTag(c) === "name");
+                const fName = nameEl ? nameEl.textContent.trim() : "";
+                if (fName) nextPath = [...folderPath, fName];
+              }
+
+              const children = getChildren(node);
+              for (let i = 0; i < children.length; i++) {
+                walkKmlDom(children[i], nextPath);
+              }
+            }
+
+            try {
+              const root = xmlDoc.documentElement || xmlDoc;
+              walkKmlDom(root);
+            } catch (errDom) {
+              console.warn("DOM traversal falló:", errDom);
+            }
+          }
+
+          // C. Fallback Regex si el DOM no produjo elementos
+          if (!features.length) {
+            console.info("Ejecutando respaldo regex universal...");
+            const pmRe = /<Placemark\b[^>]*>([\s\S]*?)<\/Placemark>/gi;
+            let pmM;
+            while ((pmM = pmRe.exec(kmlString)) !== null) {
+              const block = pmM[1];
+              const nameM = block.match(/<name>(.*?)<\/name>/s);
+              const pmName = nameM ? nameM[1].trim() : "";
+
+              const descM = block.match(
+                /<description>([\s\S]*?)<\/description>/s,
+              );
+              const descHtml = descM ? descM[1].trim() : "";
+
+              const styleM = block.match(/<styleUrl>([\s\S]*?)<\/styleUrl>/s);
+              const styleUrl = styleM ? styleM[1].trim() : "";
+              const hexColor = getStyleColorHex(styleUrl, false);
+
+              const textBefore = kmlString.slice(0, pmM.index);
+              const openFolders = [];
+              const fRe = /<(\/)?Folder\b([^>]*)>/gi;
+              let fM;
+              while ((fM = fRe.exec(textBefore)) !== null) {
+                if (fM[1] === "/") openFolders.pop();
+                else {
+                  const rest = kmlString.slice(fM.index, fM.index + 400);
+                  const fnM = rest.match(/<name>(.*?)<\/name>/s);
+                  openFolders.push(fnM ? fnM[1].trim() : "");
+                }
+              }
+              const folderPath = openFolders.filter(Boolean);
+
+              // Coordenadas
+              const coordMatches =
+                block.match(/<coordinates>([\s\S]*?)<\/coordinates>/gi) || [];
+              for (const cm of coordMatches) {
+                const inner = cm.match(
+                  /<coordinates>([\s\S]*?)<\/coordinates>/i,
+                );
+                if (!inner) continue;
+                const pts = parseCoordinatesString(inner[1]);
+                if (pts.length >= 3) {
+                  const smart = smartAgronomicIdentity(
+                    { name: pmName, folderPath, geomType: "Polygon" },
+                    counterMap,
+                  );
+                  const areaHa = computePolygonAreaHa(pts);
+                  const leafletLatLngs = pts.map((p) => [p[1], p[0]]);
+                  features.push({
+                    id: features.length + 1,
+                    rawName: pmName,
+                    name: smart.nombre,
+                    shortCode: smart.codigo,
+                    badge: smart.badge,
+                    tipo: smart.tipo,
+                    categoria: smart.categoria,
+                    sector: smart.sector,
+                    modulo: smart.modulo,
+                    turno: smart.turno,
+                    valvula: smart.valvula,
+                    variety: smart.variety,
+                    areaHa,
+                    coordinates: pts,
+                    latLngs: leafletLatLngs,
+                    geomType: "Polygon",
+                    description: descHtml,
+                    imageUrl: null,
+                    folderPath,
+                    hexColor,
+                  });
+                  break;
+                } else if (pts.length >= 2) {
+                  const smart = smartAgronomicIdentity(
+                    { name: pmName, folderPath, geomType: "LineString" },
+                    counterMap,
+                  );
+                  const leafletLatLngs = pts.map((p) => [p[1], p[0]]);
+                  features.push({
+                    id: features.length + 1,
+                    rawName: pmName,
+                    name: smart.nombre,
+                    shortCode: smart.codigo,
+                    badge: smart.badge,
+                    tipo: smart.tipo,
+                    categoria: smart.categoria,
+                    sector: smart.sector,
+                    modulo: smart.modulo,
+                    turno: smart.turno,
+                    valvula: smart.valvula,
+                    variety: smart.variety,
+                    areaHa: 0,
+                    coordinates: pts,
+                    latLngs: leafletLatLngs,
+                    geomType: "LineString",
+                    description: descHtml,
+                    imageUrl: null,
+                    folderPath,
+                    hexColor: getStyleColorHex(styleUrl, true),
+                  });
+                  break;
+                }
+              }
+            }
+          }
+
+          return features;
+        } // ==============================================================================
+        // 5. SINCRONIZACIÓN CON EL PRESUPUESTO ACP
+        // ==============================================================================
+
+        const escapeHtml = (s) =>
+          String(s ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+
+        let budgetByModule = new Map();
+
+        async function loadBudgetSync() {
+          try {
+            if (typeof BigStore !== "undefined" && BigStore.ready) {
+              await BigStore.ready;
+            }
+            const raw =
+              (typeof BigStore !== "undefined" &&
+                BigStore.getItem("acp_dashboard_budget_v1")) ||
+              localStorage.getItem("acp_dashboard_budget_v1");
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            const allRows = parsed?.payload?.data?.rows || [];
+            if (!allRows.length) return;
+
+            const camps = Array.from(
+              new Set(allRows.map((r) => String(r.campaign || "").trim()).filter(Boolean)),
+            ).sort((a, b) => parseInt(a.slice(0, 2), 10) - parseInt(b.slice(0, 2), 10));
+            const targetCamp = camps.length ? camps[camps.length - 1] : "";
+            const rows = targetCamp
+              ? allRows.filter((r) => String(r.campaign || "").trim() === targetCamp)
+              : allRows;
+
+            budgetByModule = new Map();
+            rows.forEach((r) => {
+              const mKey = String(r.module || "")
+                .trim()
+                .toLowerCase();
+              if (!mKey) return;
+              if (!budgetByModule.has(mKey)) budgetByModule.set(mKey, []);
+              budgetByModule.get(mKey).push(r);
+            });
+          } catch (e) {}
+        }
+
+        function getBudgetMetricsForFeature(f) {
+          if (!f.modulo || !budgetByModule.has(f.modulo.toLowerCase())) {
+            return {
+              variety: f.variety || "Convencional",
+              kilos: "--",
+              yieldTonHa: "--",
+              podaWeek: "--",
+              cosecha: "--",
+            };
+          }
+
+          const rows = budgetByModule.get(f.modulo.toLowerCase());
+          let totalKg = 0;
+          let totalHa = 0;
+          const podaSet = new Set();
+          const activeWeeks = new Set();
+          let varName = f.variety || "";
+
+          rows.forEach((r) => {
+            totalKg += Number(r.kilos_programados ?? r.kg ?? 0) || 0;
+            totalHa += Number(r.ha_prod ?? r.area ?? r.ha ?? 0) || 0;
+            const podaW = r.base_prune ?? r.poda_semana;
+            if (podaW != null && podaW !== "") podaSet.add(podaW);
+            if (!varName && r.variety) varName = r.variety;
+            if (Array.isArray(r.weekly)) {
+              r.weekly.forEach((kgW, idx) => {
+                if (Number(kgW) > 0) activeWeeks.add(idx + 1);
+              });
+            }
+          });
+
+          const tha =
+            totalHa > 0 ? (totalKg / totalHa / 1000).toFixed(1) : "--";
+          const wkList = Array.from(activeWeeks).sort((a, b) => a - b);
+          const cosechaTxt = wkList.length
+            ? `Sem ${wkList[0]} - Sem ${wkList[wkList.length - 1]}`
+            : "--";
+          return {
+            variety: varName || "Arándano ACP",
+            kilos:
+              totalKg > 0
+                ? (totalKg / 1000).toLocaleString("es-PE", {
+                    maximumFractionDigits: 1,
+                  }) + " k"
+                : "--",
+            yieldTonHa: tha !== "--" ? `${tha} Ton/ha` : "--",
+            podaWeek:
+              podaSet.size > 0
+                ? `Sem ${Array.from(podaSet).join(", ")}`
+                : "--",
+            cosecha: cosechaTxt,
+          };
+        }
+
+        // ==============================================================================
+        // 6. MAPA LEAFLET Y CAPAS GEOESPACIALES
+        // ==============================================================================
+
+        let map = null;
+        let baseLayers = {};
+        let currentBaseLayer = null;
+        let geojsonLayerGroup = null;
+        let allFeatures = [];
+        let selectedFeatureId = null;
+
+        const VARIETY_COLORS = {
+          Rocío: "#8b5cf6",
+          Malibú: "#0284c7",
+          Manila: "#d97706",
+          Biloxi: "#059669",
+          Eureka: "#db2777",
+          "Sekoya Pop": "#4f46e5",
+          "Sekoya Beauty": "#7c3aed",
+          Matías: "#0d9488",
+          Atlas: "#ea580c",
+        };
+
+        const SECTOR_COLORS = [
+          "#059669",
+          "#2563eb",
+          "#d97706",
+          "#db2777",
+          "#7c3aed",
+          "#0891b2",
+          "#0d9488",
+          "#ea580c",
+          "#65a30d",
+          "#9333ea",
+        ];
+
+        function initLeafletMap() {
+          // Centro en Chepén, Cerro Prieto
+          map = L.map("leafletMap", {
+            center: [-7.112, -79.599],
+            zoom: 13,
+            zoomControl: false,
+          });
+
+          // Controles de zoom abajo a la derecha
+          L.control.zoom({ position: "bottomright" }).addTo(map);
+
+          // Capas Base
+          baseLayers = {
+            satellite: L.tileLayer(
+              "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+              {
+                attribution: "Esri World Imagery &middot; Chepén, La Libertad",
+                maxZoom: 19,
+              },
+            ),
+            canvas: L.tileLayer(
+              "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+              {
+                attribution: "Esri Light Gray Base &middot; Cartografía Limpia",
+                maxZoom: 19,
+              },
+            ),
+            osm: L.tileLayer(
+              "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+              {
+                attribution: "&copy; OpenStreetMap contributors",
+                maxZoom: 19,
+              },
+            ),
+            none: L.tileLayer("", { maxZoom: 19 }),
+          };
+
+          // Activar capa inicial Satélite Real sin marcas de agua
+          currentBaseLayer = baseLayers.satellite;
+          currentBaseLayer.addTo(map);
+
+          geojsonLayerGroup = L.featureGroup().addTo(map);
+
+          // Actualizar HUD de coordenadas al mover el ratón
+          map.on("mousemove", (e) => {
+            document.getElementById("hudLat").textContent =
+              e.latlng.lat.toFixed(6);
+            document.getElementById("hudLng").textContent =
+              e.latlng.lng.toFixed(6);
+          });
+
+          map.on("zoomend", () => {
+            document.getElementById("hudZoom").textContent = map.getZoom();
+          });
+        }
+
+        function switchBaseMap(type) {
+          if (!map || !baseLayers[type]) return;
+          if (currentBaseLayer) map.removeLayer(currentBaseLayer);
+          if (type !== "none") {
+            currentBaseLayer = baseLayers[type];
+            currentBaseLayer.addTo(map);
+            currentBaseLayer.bringToBack();
+          } else {
+            currentBaseLayer = null;
+          }
+        }
+
+        function getFeatureColor(f, mode) {
+          if (mode === "kml") return f.hexColor;
+
+          if (mode === "variety") {
+            if (f.variety && VARIETY_COLORS[f.variety])
+              return VARIETY_COLORS[f.variety];
+            if (f.tipo === "infra") return "#94a3b8";
+            if (f.tipo === "vias") return "#64748b";
+            return "#148266";
+          }
+
+          if (mode === "sector") {
+            if (f.sector) {
+              const idx = (parseInt(f.sector, 10) - 1) % SECTOR_COLORS.length;
+              return SECTOR_COLORS[Math.max(0, idx)];
+            }
+            return "#94a3b8";
+          }
+
+          if (mode === "module") {
+            if (f.modulo) {
+              const idx =
+                (Math.round(parseFloat(f.modulo)) * 3) % SECTOR_COLORS.length;
+              return SECTOR_COLORS[idx];
+            }
+            return "#94a3b8";
+          }
+
+          if (mode === "yield") {
+            const metrics = getBudgetMetricsForFeature(f);
+            const yVal = parseFloat(metrics.yieldTonHa);
+            if (isNaN(yVal)) return "#94a3b8";
+            if (yVal > 25) return "#dc2626";
+            if (yVal > 18) return "#d97706";
+            if (yVal > 12) return "#16a34a";
+            return "#0284c7";
+          }
+
+          return f.hexColor;
+        }
+
+        function renderLeafletLayers() {
+          if (!geojsonLayerGroup) return;
+          geojsonLayerGroup.clearLayers();
+
+          const activeFilter =
+            document
+              .querySelector(".filter-pill.active")
+              ?.getAttribute("data-filter") || "all";
+          const sectorVal = document.getElementById("selSector").value;
+          const colorMode = document.getElementById("selColorMode").value;
+          const searchVal = document
+            .getElementById("inputSearch")
+            .value.trim()
+            .toLowerCase();
+          const fillOpacityVal =
+            parseInt(document.getElementById("rangeOpacity").value, 10) / 100;
+
+          const filtered = allFeatures.filter((f) => {
+            if (activeFilter !== "all" && f.tipo !== activeFilter) return false;
+            if (sectorVal && String(f.sector) !== String(sectorVal))
+              return false;
+            if (searchVal) {
+              const m1 = f.name.toLowerCase().includes(searchVal);
+              const m2 = f.shortCode.toLowerCase().includes(searchVal);
+              const m3 = (f.variety || "").toLowerCase().includes(searchVal);
+              if (!m1 && !m2 && !m3) return false;
+            }
+            return true;
+          });
+
+          filtered.forEach((f) => {
+            const color = getFeatureColor(f, colorMode);
+            const isSelected = f.id === selectedFeatureId;
+
+            let layer;
+            if (f.geomType === "Polygon") {
+              layer = L.polygon(f.latLngs, {
+                color: isSelected ? "#063b32" : color,
+                weight: isSelected ? 3 : 1.2, // Trazos delgados y nítidos
+                opacity: 0.9,
+                fillColor: color,
+                fillOpacity: isSelected ? 0.85 : fillOpacityVal,
+                smoothFactor: 1,
+              });
+            } else if (f.geomType === "LineString") {
+              layer = L.polyline(f.latLngs, {
+                color: isSelected
+                  ? "#063b32"
+                  : f.tipo === "vias"
+                    ? "#475569"
+                    : color,
+                weight: isSelected ? 3.5 : f.tipo === "vias" ? 1.6 : 1.2,
+                opacity: 0.9,
+                dashArray: f.tipo === "vias" ? "4, 4" : null,
+                smoothFactor: 1,
+              });
+            } else if (f.geomType === "Point" && f.latLngs.length > 0) {
+              layer = L.circleMarker(f.latLngs[0], {
+                radius: isSelected ? 8 : 5,
+                color: isSelected ? "#063b32" : "#0f6a57",
+                weight: 1.5,
+                fillColor: color,
+                fillOpacity: 0.9,
+              });
+            }
+
+            if (layer) {
+              // Tooltip Minimalista (Estilo Tarjeta Blanca — sanitizado contra XSS)
+              const ttContent = `
+              <div class="tt-header">${escapeHtml(f.name)}</div>
+              <div class="tt-sub">${escapeHtml(f.shortCode)} &middot; ${escapeHtml(f.categoria)}</div>
+              ${f.areaHa > 0 ? `<div class="tt-area">${f.areaHa.toFixed(2)} ha (${escapeHtml(f.badge)})</div>` : ""}
+            `;
+              layer.bindTooltip(ttContent, {
+                className: "acp-tooltip",
+                sticky: true,
+                direction: "top",
+              });
+
+              // Evento Clic para abrir Inspector
+              layer.on("click", () => {
+                openInspector(f);
+              });
+
+              geojsonLayerGroup.addLayer(layer);
+            }
+          });
+        }
+
+        function zoomToExtents() {
+          if (!map || !geojsonLayerGroup) return;
+          const bounds = geojsonLayerGroup.getBounds();
+          if (bounds.isValid()) {
+            // Encuadre completo de todo el valle con holgura (reducido panorámico)
+            map.fitBounds(bounds, {
+              padding: [40, 40],
+              maxZoom: 16,
+              animate: true,
+            });
+          }
+        }
+
+        // ==============================================================================
+        // 7. INSPECTOR Y DETALLES DE ELEMENTO
+        // ==============================================================================
+
+        function openInspector(feature) {
+          if (!feature) return;
+          selectedFeatureId = feature.id;
+
+          const panel = document.getElementById("inspectorPanel");
+          panel.classList.remove("collapsed");
+
+          document.getElementById("inspBadge").textContent = feature.badge;
+          document.getElementById("inspTitle").textContent = feature.name;
+          document.getElementById("inspSubtitle").textContent =
+            `Código: ${feature.shortCode} · ${feature.categoria}`;
+
+          document.getElementById("statAreaHa").textContent =
+            feature.areaHa > 0 ? feature.areaHa.toFixed(2) : "--";
+          document.getElementById("statAreaM2").textContent =
+            feature.areaHa > 0
+              ? (feature.areaHa * 10000).toLocaleString("es-PE", {
+                  maximumFractionDigits: 0,
+                })
+              : "--";
+          document.getElementById("statSector").textContent = feature.sector
+            ? `Sector ${feature.sector}`
+            : "--";
+          document.getElementById("statModulo").textContent = feature.modulo
+            ? `Módulo ${feature.modulo}`
+            : "--";
+
+          document.getElementById("statVariedad").textContent =
+            feature.variety || "Arándano Convencional";
+          document.getElementById("statTurno").textContent = feature.turno
+            ? `Turno ${feature.turno}`
+            : "--";
+          document.getElementById("statValvula").textContent = feature.valvula
+            ? `Válvula ${feature.valvula}`
+            : "--";
+          document.getElementById("statCarpeta").textContent =
+            feature.folderPath.join(" > ") || "(Raíz)";
+
+          const b = getBudgetMetricsForFeature(feature);
+          document.getElementById("statKilos").textContent = b.kilos;
+          document.getElementById("statRendimiento").textContent = b.yieldTonHa;
+          document.getElementById("statPoda").textContent = b.podaWeek;
+          document.getElementById("statCosecha").textContent = b.cosecha;
+
+          const schemeBox = document.getElementById("schemeBox");
+          const schemeImg = document.getElementById("schemeImg");
+          if (feature.imageUrl) {
+            schemeBox.style.display = "block";
+            schemeImg.src = feature.imageUrl;
+            schemeImg.setAttribute("data-full", feature.imageUrl);
+            schemeImg.setAttribute(
+              "data-title",
+              `${feature.shortCode} · Esquema Técnico`,
+            );
+          } else {
+            schemeBox.style.display = "none";
+          }
+
+          renderLeafletLayers();
+        }
+
+        function closeInspector() {
+          selectedFeatureId = null;
+          document.getElementById("inspectorPanel").classList.add("collapsed");
+          renderLeafletLayers();
+        }
+
+        function updateLayerCounts() {
+          document.getElementById("countAll").textContent = allFeatures.length;
+          document.getElementById("countVariedad").textContent =
+            allFeatures.filter((f) => f.tipo === "variedad").length;
+          document.getElementById("countValvula").textContent =
+            allFeatures.filter((f) => f.tipo === "valvula").length;
+          document.getElementById("countModulo").textContent =
+            allFeatures.filter((f) => f.tipo === "modulo").length;
+          document.getElementById("countInfra").textContent =
+            allFeatures.filter((f) => f.tipo === "infra").length;
+          document.getElementById("countVias").textContent = allFeatures.filter(
+            (f) => f.tipo === "vias",
+          ).length;
+        }
+
+        // ==============================================================================
+        // 8. PROCESAMIENTO DE ARCHIVO KMZ / KML
+        // ==============================================================================
+
+        async function processKmzArrayBuffer(
+          arrayBuffer,
+          sourceName = "MAPA_ACP.kmz",
+        ) {
+          const subStatus = document.getElementById("subStatus");
+          subStatus.textContent = "Procesando archivo (" + sourceName + ")...";
+
+          try {
+            const bytes = new Uint8Array(arrayBuffer);
+            let features = [];
+            const isZip =
+              bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b;
+
+            if (isZip) {
+              // 1. Archivo KMZ (Comprimido ZIP)
+              subStatus.textContent = "Descomprimiendo archivo KMZ...";
+              const files = await extractZipEntries(arrayBuffer);
+
+              // Búsqueda insensible a mayúsculas/minúsculas de cualquier archivo .kml
+              const kmlKey =
+                Object.keys(files).find((k) =>
+                  k.toLowerCase().endsWith(".kml"),
+                ) ||
+                Object.keys(files).find((k) =>
+                  k.toLowerCase().endsWith(".xml"),
+                );
+
+              if (!kmlKey || !files[kmlKey]) {
+                throw new Error(
+                  "El archivo KMZ no contiene ningún archivo .kml o .xml válido.",
+                );
+              }
+
+              // Extraer imágenes
+              const imageBlobs = {};
+              for (const [fName, data] of Object.entries(files)) {
+                if (
+                  /\.(png|jpe?g|gif|webp)$/i.test(fName) &&
+                  data instanceof Uint8Array
+                ) {
+                  const mime = fName.toLowerCase().endsWith(".png")
+                    ? "image/png"
+                    : "image/jpeg";
+                  const blob = new Blob([data], { type: mime });
+                  imageBlobs[fName] = URL.createObjectURL(blob);
+                }
+              }
+
+              subStatus.textContent = "Analizando geometrías y capas KML...";
+              features = parseKmlFeatures(files[kmlKey], imageBlobs);
+            } else {
+              // 2. Archivo KML plano o GeoJSON
+              const textDecoder = new TextDecoder("utf-8");
+              const textContent = textDecoder.decode(bytes).trim();
+
+              if (textContent.startsWith("{")) {
+                // GeoJSON
+                subStatus.textContent = "Procesando formato GeoJSON...";
+                const geoJson = JSON.parse(textContent);
+                const feats =
+                  geoJson.features ||
+                  (geoJson.type === "Feature" ? [geoJson] : []);
+
+                features = feats.map((gf, idx) => {
+                  const props = gf.properties || {};
+                  const geom = gf.geometry || {};
+                  const type = geom.type || "Polygon";
+                  let latLngs = [];
+
+                  if (
+                    type === "Polygon" &&
+                    geom.coordinates &&
+                    geom.coordinates[0]
+                  ) {
+                    latLngs = geom.coordinates[0].map((pt) => [pt[1], pt[0]]);
+                  } else if (type === "LineString" && geom.coordinates) {
+                    latLngs = geom.coordinates.map((pt) => [pt[1], pt[0]]);
+                  } else if (type === "Point" && geom.coordinates) {
+                    latLngs = [[geom.coordinates[1], geom.coordinates[0]]];
+                  }
+
+                  const pts = latLngs.map((ll) => [ll[1], ll[0]]);
+                  const areaHa =
+                    type === "Polygon" ? computePolygonAreaHa(pts) : 0;
+
+                  return {
+                    id: idx + 1,
+                    rawName: props.name || props.id || "Lote " + (idx + 1),
+                    name: props.name || "Lote Agrícola " + (idx + 1),
+                    shortCode: props.code || "L-" + (idx + 1),
+                    badge:
+                      props.badge || (type === "Polygon" ? "Parcela" : "Vía"),
+                    tipo: type === "Polygon" ? "valvula" : "vias",
+                    categoria: props.category || "Producción Agrícola",
+                    sector: props.sector ? String(props.sector) : "",
+                    modulo: props.module ? String(props.module) : "",
+                    turno: props.turno ? String(props.turno) : "",
+                    valvula: props.valve ? String(props.valve) : "",
+                    variety: props.variety || "",
+                    areaHa,
+                    coordinates: pts,
+                    latLngs,
+                    geomType: type,
+                    description: props.description || "",
+                    imageUrl: null,
+                    folderPath: props.folder ? [props.folder] : [],
+                    hexColor: props.color || "#148266",
+                  };
+                });
+              } else {
+                // KML plano
+                subStatus.textContent = "Procesando archivo KML de texto...";
+                features = parseKmlFeatures(textContent, {});
+              }
+            }
+
+            if (!features.length) {
+              throw new Error(
+                "No se detectaron parcelas, líneas ni marcadores en el archivo.",
+              );
+            }
+
+            allFeatures = features;
+
+            // Actualizar selectores dinámicos (Sectores encontrados en el archivo)
+            updateDynamicSectors();
+
+            // Métricas
+            const totalHa = allFeatures.reduce(
+              (acc, f) => acc + (f.areaHa || 0),
+              0,
+            );
+            subStatus.textContent =
+              sourceName +
+              " · " +
+              allFeatures.length +
+              " elementos · " +
+              totalHa.toFixed(1) +
+              " ha";
+
+            updateLayerCounts();
+            renderLeafletLayers();
+            zoomToExtents();
+          } catch (err) {
+            console.error(err);
+            subStatus.textContent = "Aviso: " + err.message;
+          }
+        }
+
+        // Actualizar selector de sectores según los datos reales del archivo
+        function updateDynamicSectors() {
+          const selSector = document.getElementById("selSector");
+          if (!selSector) return;
+
+          const sectorsFound = new Set();
+          allFeatures.forEach((f) => {
+            if (f.sector) sectorsFound.add(String(f.sector));
+          });
+
+          const currentVal = selSector.value;
+          selSector.innerHTML = '<option value="">Todos los Sectores</option>';
+
+          const sortedSectors = Array.from(sectorsFound).sort((a, b) => {
+            const na = parseInt(a, 10),
+              nb = parseInt(b, 10);
+            if (!isNaN(na) && !isNaN(nb)) return na - nb;
+            return a.localeCompare(b);
+          });
+
+          sortedSectors.forEach((s) => {
+            const opt = document.createElement("option");
+            opt.value = s;
+            opt.textContent = "Sector " + (s.length === 1 ? "0" + s : s);
+            selSector.appendChild(opt);
+          });
+
+          if (sectorsFound.has(currentVal)) {
+            selSector.value = currentVal;
+          }
+        }
+
+        async function loadDefaultAcpKmz() {
+          const subStatus = document.getElementById("subStatus");
+          subStatus.textContent = "Cargando MAPA_ACP.kmz...";
+
+          const paths = [
+            "MAPA_ACP.kmz",
+            "archivados/MAPA_ACP.kmz",
+            "../archivados/MAPA_ACP.kmz",
+          ];
+          for (const p of paths) {
+            try {
+              const resp = await fetch(p);
+              if (resp.ok) {
+                const buf = await resp.arrayBuffer();
+                await processKmzArrayBuffer(buf, "MAPA_ACP.kmz (Fundo)");
+                return;
+              }
+            } catch (e) {}
+          }
+
+          subStatus.textContent =
+            "MAPA_ACP.kmz listo. Utilice «Subir Archivo» para examinar el mapa.";
+        }
+
+        function exportToGeoJson() {
+          if (!allFeatures.length) return;
+          const geoJson = {
+            type: "FeatureCollection",
+            name: "ACP_Evergreen_Mapa_Agronomico",
+            crs: {
+              type: "name",
+              properties: { name: "urn:ogc:def:crs:OGC:1.3:CRS84" },
+            },
+            features: allFeatures.map((f) => ({
+              type: "Feature",
+              properties: {
+                id: f.id,
+                name: f.name,
+                code: f.shortCode,
+                type: f.tipo,
+                category: f.categoria,
+                sector: f.sector,
+                module: f.modulo,
+                turno: f.turno,
+                valve: f.valvula,
+                variety: f.variety,
+                areaHa: f.areaHa,
+              },
+              geometry: {
+                type: f.geomType,
+                coordinates:
+                  f.geomType === "Polygon" ? [f.coordinates] : f.coordinates,
+              },
+            })),
+          };
+
+          const blob = new Blob([JSON.stringify(geoJson, null, 2)], {
+            type: "application/geo+json",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "ACP_Mapa_Agronomico.geojson";
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+
+        // ==============================================================================
+        // 9. EVENTOS DE INTERACCIÓN
+        // ==============================================================================
+
+        function setupEventHandlers() {
+          // Toggle Sidebar (escritorio: side-off; tablet/móvil <= 900px: cajón deslizable)
+          const mobileMq = window.matchMedia("(max-width: 900px)");
+          const sideToggle = document.getElementById("sideToggle");
+          const backdrop = document.getElementById("sidebarBackdrop");
+          const setMobileSide = (open) => {
+            document.documentElement.classList.toggle("mobile-side-open", open);
+            if (sideToggle && mobileMq.matches) {
+              sideToggle.setAttribute("aria-expanded", open ? "true" : "false");
+              sideToggle.setAttribute(
+                "aria-label",
+                open ? "Ocultar el menú lateral" : "Mostrar el menú lateral",
+              );
+            }
+          };
+          if (sideToggle) {
+            if (mobileMq.matches) sideToggle.setAttribute("aria-expanded", "false");
+            sideToggle.addEventListener("click", () => {
+              if (mobileMq.matches) {
+                setMobileSide(
+                  !document.documentElement.classList.contains(
+                    "mobile-side-open",
+                  ),
+                );
+                return;
+              }
+              const isOff =
+                document.documentElement.classList.toggle("side-off");
+              sideToggle.setAttribute(
+                "aria-expanded",
+                isOff ? "false" : "true",
+              );
+              try {
+                localStorage.setItem(
+                  "acp_dashboard_sidebar_v1",
+                  isOff ? "off" : "on",
+                );
+              } catch (e) {}
+              setTimeout(() => {
+                if (map) map.invalidateSize();
+              }, 250);
+            });
+          }
+          if (backdrop) {
+            backdrop.addEventListener("click", () => setMobileSide(false));
+          }
+          document.addEventListener("keydown", (e) => {
+            if (
+              e.key === "Escape" &&
+              document.documentElement.classList.contains("mobile-side-open")
+            ) {
+              setMobileSide(false);
+            }
+          });
+          const syncResponsivePanels = () => {
+            const panel = document.getElementById("inspectorPanel");
+            if (mobileMq.matches) {
+              setMobileSide(false);
+              if (panel && !selectedFeatureId) panel.classList.add("collapsed");
+            }
+            setTimeout(() => {
+              if (map) map.invalidateSize();
+            }, 250);
+          };
+          mobileMq.addEventListener?.("change", syncResponsivePanels);
+          syncResponsivePanels();
+          let _mapResizeTimer = null;
+          window.addEventListener("resize", () => {
+            clearTimeout(_mapResizeTimer);
+            _mapResizeTimer = setTimeout(() => {
+              if (map) map.invalidateSize();
+            }, 150);
+          });
+
+          // Filtro de Capas (Pills)
+          document.querySelectorAll(".filter-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              document
+                .querySelectorAll(".filter-pill")
+                .forEach((b) => b.classList.remove("active"));
+              btn.classList.add("active");
+              renderLeafletLayers();
+            });
+          });
+
+          // Controles de Selectores
+          document
+            .getElementById("selBaseMap")
+            .addEventListener("change", (e) => {
+              switchBaseMap(e.target.value);
+            });
+
+          document
+            .getElementById("selColorMode")
+            .addEventListener("change", renderLeafletLayers);
+          document
+            .getElementById("selSector")
+            .addEventListener("change", renderLeafletLayers);
+          document
+            .getElementById("rangeOpacity")
+            .addEventListener("input", renderLeafletLayers);
+
+          // Búsqueda
+          const searchInput = document.getElementById("inputSearch");
+          searchInput.addEventListener("input", () => {
+            renderLeafletLayers();
+            // Si encuentra exactamente una o pocas, acercar
+            const val = searchInput.value.trim().toLowerCase();
+            if (val.length >= 2) {
+              const match = allFeatures.find(
+                (f) =>
+                  f.shortCode.toLowerCase().includes(val) ||
+                  f.name.toLowerCase().includes(val),
+              );
+              if (match && match.latLngs.length > 0) {
+                const bounds = L.latLngBounds(match.latLngs);
+                map.fitBounds(bounds, { maxZoom: 17, animate: true });
+              }
+            }
+          });
+
+          document
+            .getElementById("btnSearchClear")
+            .addEventListener("click", () => {
+              searchInput.value = "";
+              renderLeafletLayers();
+              zoomToExtents();
+            });
+
+          // Botón Zoom Fit
+          document
+            .getElementById("btnZoomFit")
+            .addEventListener("click", zoomToExtents);
+
+          // Inspector
+          document
+            .getElementById("btnCloseInspector")
+            .addEventListener("click", closeInspector);
+
+          // Carga de Archivos
+          const fileInput = document.getElementById("fileInput");
+          document
+            .getElementById("btnUpload")
+            .addEventListener("click", () => fileInput.click());
+
+          fileInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (evt) => {
+              await processKmzArrayBuffer(evt.target.result, file.name);
+            };
+            reader.readAsArrayBuffer(file);
+          });
+
+          document
+            .getElementById("btnLoadAcpKmz")
+            .addEventListener("click", loadDefaultAcpKmz);
+          document
+            .getElementById("btnExportGeoJson")
+            .addEventListener("click", exportToGeoJson);
+
+          // Drag & Drop
+          const dropOverlay = document.getElementById("dropOverlay");
+          window.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            dropOverlay.classList.add("dragover");
+          });
+
+          window.addEventListener("dragleave", (e) => {
+            if (e.clientX <= 0 || e.clientY <= 0) {
+              dropOverlay.classList.remove("dragover");
+            }
+          });
+
+          window.addEventListener("drop", (e) => {
+            e.preventDefault();
+            dropOverlay.classList.remove("dragover");
+            if (e.dataTransfer.files.length > 0) {
+              const file = e.dataTransfer.files[0];
+              const reader = new FileReader();
+              reader.onload = async (evt) => {
+                await processKmzArrayBuffer(evt.target.result, file.name);
+              };
+              reader.readAsArrayBuffer(file);
+            }
+          });
+
+          // Modal de Esquema
+          const modal = document.getElementById("imageModal");
+          document
+            .getElementById("schemePreviewBtn")
+            .addEventListener("click", () => {
+              const img = document.getElementById("schemeImg");
+              if (img.src) {
+                document.getElementById("modalImg").src = img.src;
+                document.getElementById("modalTitle").textContent =
+                  img.getAttribute("data-title") || "Esquema de Válvula";
+                modal.classList.add("active");
+              }
+            });
+
+          document
+            .getElementById("btnCloseModal")
+            .addEventListener("click", () => {
+              modal.classList.remove("active");
+            });
+
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.remove("active");
+          });
+        }
+
+        // Inicialización
+        window.addEventListener("DOMContentLoaded", async () => {
+          await loadBudgetSync();
+          initLeafletMap();
+          setupEventHandlers();
+          loadDefaultAcpKmz();
+        });
+      })();
+    </script>
+  </body>
+</html>

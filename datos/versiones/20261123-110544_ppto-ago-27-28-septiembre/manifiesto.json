@@ -1,0 +1,43 @@
+{
+ "id": "20261123-110544_ppto-ago-27-28-septiembre",
+ "nombre": "Corte Agosto · 27/28",
+ "tipo": "con_nombre",
+ "creada": "2026-11-23T11:05:44.348145",
+ "motivo": "Guardada a mano",
+ "esquema": 8,
+ "kg": {
+  "25/26": 25478714,
+  "26/27": 18727481,
+  "27/28": 39426876,
+  "28/29": 47208376,
+  "29/30": 59376062,
+  "30/31": 61726648,
+  "31/32": 71266713,
+  "32/33": 78621466,
+  "33/34": 86539650
+ },
+ "filas": {
+  "programacion": 355,
+  "curva_proyectada": 6303,
+  "tiempos": 220,
+  "fechas_siembra": 45,
+  "matriz_poda": 300,
+  "detalle_excel": 247,
+  "poda_real": 301,
+  "curvas_ejecucion": 4131,
+  "wish_list": 4524,
+  "cosecha_semana": 8385,
+  "cosecha_productividad": 229
+ },
+ "huella": "1fd50a51c4cbf2ef6b44bce4d3030b7123038ac96f01e327b777e9b921ce1a03",
+ "origen": {
+  "formato": "Formato estándar v1 (16/10/2026)",
+  "matriz_origen": "8.- F-PYA.001 Proyección Mensual Cosecha Global Cultivo Arándano (18,727 t)_(26.09.30) ACP + QALI_Setiembre.xlsx",
+  "detalle_origen": "8.- F-PYA.001 Proyección Mensual Cosecha Global Cultivo Arándano (18,727 t)_(26.09.30) ACP + QALI_Setiembre.xlsx",
+  "bi": "BI_Cosecha4.db",
+  "podas": "new_historico_podas.parquet"
+ },
+ "trabajo": {
+  "escenario_base": null
+ }
+}

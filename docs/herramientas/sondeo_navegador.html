@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>probe</title><body><pre id="out">running</pre>
+<script>
+const T = (p, ms=3000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+(async () => {
+  const r = new Proxy({}, { set(t, k, v) { t[k] = v; document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(t); return true; } });
+  r.ua = navigator.userAgent.match(/(Edg|Chrome)\/[\d.]+/g);
+  r.protocol = location.protocol; r.origin = location.origin; r.isSecureContext = window.isSecureContext;
+  r.showOpenFilePicker = typeof window.showOpenFilePicker; r.showSaveFilePicker = typeof window.showSaveFilePicker; r.showDirectoryPicker = typeof window.showDirectoryPicker;
+  r.crossOriginIsolated = window.crossOriginIsolated; r.sab = typeof SharedArrayBuffer; r.subtle = !!(window.crypto && crypto.subtle);
+  try { localStorage.setItem('p', '1'); r.localStorage = localStorage.getItem('p'); localStorage.removeItem('p'); } catch (e) { r.localStorage = 'ERR ' + e.name; }
+  try { const db = await T(new Promise((res, rej) => { const q = indexedDB.open('probe_acp', 1); q.onupgradeneeded = () => q.result.createObjectStore('s'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); q.onblocked = () => rej(new Error('blocked')); })); const tx = db.transaction('s', 'readwrite'); tx.objectStore('s').put(new Uint8Array(5e6), 'big'); await T(new Promise(res => tx.oncomplete = res)); r.indexedDB = 'ok (5 MB blob)'; db.close(); indexedDB.deleteDatabase('probe_acp'); } catch (e) { r.indexedDB = 'ERR ' + e.name + ' ' + e.message.slice(0, 60); }
+  try { const root = await T(navigator.storage.getDirectory()); const fh = await T(root.getFileHandle('p.bin', { create: true })); r.opfs = 'ok'; await root.removeEntry('p.bin'); } catch (e) { r.opfs = 'ERR ' + e.name + ' ' + String(e.message).slice(0, 60); }
+  try { const est = await T(navigator.storage.estimate()); r.quotaMB = Math.round(est.quota / 1e6); } catch (e) { r.quota = 'ERR'; }
+  // wasm: minimal module exporting add(a,b) from inline bytes (what an embedded sql-wasm would do)
+  try { const b = Uint8Array.from(atob('AGFzbQEAAAABBwFgAn9/AX8DAgEABwcBA2FkZAAACgkBBwAgACABags='), c => c.charCodeAt(0)); const m = await WebAssembly.instantiate(b); r.wasmInline = 'ok add(2,3)=' + m.instance.exports.add(2, 3); } catch (e) { r.wasmInline = 'ERR ' + e.message.slice(0, 80); }
+  try { const resp = await T(fetch('probe.html')); r.fetchFile = 'ok ' + resp.status; } catch (e) { r.fetchFile = 'ERR ' + e.name + ' ' + e.message.slice(0, 50); }
+  try { const x = new XMLHttpRequest(); x.open('GET', 'probe.html', false); x.send(); r.xhrFile = 'status ' + x.status; } catch (e) { r.xhrFile = 'ERR ' + e.name; }
+  try { const w = new Worker(URL.createObjectURL(new Blob(['postMessage(1)']))); r.blobWorker = await new Promise(res => { w.onmessage = () => res('ok'); w.onerror = () => res('ERR'); setTimeout(() => res('timeout'), 2000); }); } catch (e) { r.blobWorker = 'ERR ' + e.name; }
+  try { const ds = new DecompressionStream('gzip'); r.decompressionStream = 'ok'; } catch (e) { r.decompressionStream = 'ERR'; }
+  document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(r);
+})();
+</script>

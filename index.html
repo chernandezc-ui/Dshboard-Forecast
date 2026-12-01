@@ -1,0 +1,3350 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#063b32" />
+    <title>Simulador Agronómico de Escenarios · Arándano</title>
+    <link rel="icon" href="logo.png" />
+    <script>
+      /* Siempre se abre al principio de la página: el navegador no restaura el scroll al recargar. */ try {
+        history.scrollRestoration = "manual";
+      } catch (e) {
+        /* noop */
+      }
+    </script>
+    <script>
+      /* Menú lateral oculto: se recuerda y se aplica antes de pintar (sin parpadeo). */ try {
+        if (localStorage.getItem("acp_dashboard_sidebar_v1") === "off")
+          document.documentElement.classList.add("side-off");
+      } catch (e) {
+        /* sin almacenamiento: queda visible */
+      }
+    </script>
+    <script>
+      /* Presentación: los textos descriptivos largos van ocultos; con ?textos al final de la dirección se muestran (desarrollo). */ if (
+        /[?&]textos/.test(location.search)
+      )
+        document.documentElement.classList.add("show-help");
+    </script>
+    <link rel="stylesheet" href="styles.css?v=202" />
+    <link rel="stylesheet" href="tabulator.min.css" />
+    <link rel="stylesheet" href="versiones.css?v=5" />
+    <link rel="preload" href="app.js?v=210" as="script" />
+    <link rel="preload" href="forecastBD.js?v=8" as="script" />
+    <link rel="preload" href="forecastMotor.js?v=8" as="script" />
+    <link rel="preload" href="forecastSimulador.js?v=8" as="script" />
+    <link rel="preload" href="forecast.js?v=17" as="script" />
+    <link rel="preload" href="forecastPuente.js?v=11" as="script" />
+    <link rel="preload" href="historicoVista.js?v=8" as="script" />
+    <link rel="preload" href="historicoBD.js?v=6" as="script" />
+    <link rel="preload" href="datosBD.js?v=7" as="script" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+    <!-- Iconos del dashboard: trazo fino, color heredado (currentColor). Se usan con <svg class="ico"><use href="#i-..."/></svg> -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path
+            d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+          />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24">
+          <polyline points="9 14 4 9 9 4" />
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+        </symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24">
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          <path d="M10 11v6M14 11v6" />
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+        </symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24">
+          <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </symbol>
+        <symbol id="i-line" viewBox="0 0 24 24">
+          <polyline points="3 17 9 10 13 14 21 5" />
+        </symbol>
+        <symbol id="i-diff" viewBox="0 0 24 24">
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <rect x="5" y="5" width="3" height="7" />
+          <rect x="11" y="12" width="3" height="7" />
+          <rect x="17" y="8" width="3" height="4" />
+        </symbol>
+        <symbol id="i-stack" viewBox="0 0 24 24">
+          <polygon points="12 3 3 8 12 13 21 8 12 3" />
+          <polyline points="3 12.5 12 17.5 21 12.5" />
+          <polyline points="3 17 12 22 21 17" />
+        </symbol>
+        <symbol id="i-fill" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="7" height="16" />
+          <line x1="4" y1="13" x2="11" y2="13" />
+          <rect x="13" y="8" width="7" height="12" />
+          <line x1="13" y1="8" x2="20" y2="8" />
+        </symbol>
+        <symbol id="i-hbars" viewBox="0 0 24 24">
+          <line x1="4" y1="6" x2="17" y2="6" />
+          <line x1="4" y1="12" x2="21" y2="12" />
+          <line x1="4" y1="18" x2="11" y2="18" />
+        </symbol>
+        <symbol id="i-usd" viewBox="0 0 24 24">
+          <line x1="12" y1="2" x2="12" y2="22" />
+          <path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </symbol>
+        <symbol id="i-month" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="17" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </symbol>
+        <symbol id="i-sidebar" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="9" y1="4" x2="9" y2="20" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <circle cx="9" cy="6" r="2.2" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <circle cx="15" cy="12" r="2.2" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+          <circle cx="10" cy="18" r="2.2" />
+        </symbol>
+        <symbol id="i-panel-right" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="15" y1="4" x2="15" y2="20" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </symbol>
+        <symbol id="i-compare" viewBox="0 0 24 24">
+          <line x1="12" y1="3" x2="12" y2="20" />
+          <line x1="7" y1="21" x2="17" y2="21" />
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <path d="M4 7l-2.5 6a2.5 2.5 0 0 0 5 0z" />
+          <path d="M20 7l-2.5 6a2.5 2.5 0 0 0 5 0z" />
+        </symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </symbol>
+        <symbol id="i-trend" viewBox="0 0 24 24">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+          <polyline points="16 7 22 7 22 13" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="brand">
+          <img
+            src="logo.png"
+            alt="ACP Agrícola Cerro Prieto"
+            width="163"
+            height="53"
+            fetchpriority="high"
+          />
+        </div>
+
+        <nav class="nav-stack">
+          <button
+            class="nav-item visual-only"
+            type="button"
+            data-toast="Resumen Ejecutivo"
+          >
+            <span class="nav-ico">⌂</span>Resumen Ejecutivo
+          </button>
+          <div class="nav-label">ANÁLISIS</div>
+          <button class="nav-item tab active" type="button" data-page="sim">
+            <span class="nav-ico">≋</span
+            ><span>Escenarios y<br />Wish List</span>
+          </button>
+          <button class="nav-item tab" type="button" data-page="forecast">
+            <span class="nav-ico"
+              ><svg class="ico" aria-hidden="true">
+                <use href="#i-trend" /></svg></span
+            ><span>Forecast<br />Arándano</span>
+          </button>
+          <!-- Oculto por ahora: se trabaja con el Gantt de la pestaña «Gantt de poda» dentro de Escenarios. Para volver a mostrar esta pantalla, quitar `hidden`. -->
+          <!-- Oculto por ahora: al mostrarlo, app.js descarga ganttPantalla.js la primera vez que se entra (loadGanttPantalla). -->
+          <button class="nav-item tab" type="button" data-page="gantt" hidden>
+            <span class="nav-ico">▦</span>Gantt de Poda
+          </button>
+          <button class="nav-item tab" type="button" data-page="history">
+            <span class="nav-ico">≋</span
+            ><span>Histórico &<br />Productividad</span>
+          </button>
+          <button class="nav-item tab" type="button" data-page="curves">
+            <span class="nav-ico">⌁</span>Matriz y Curvas
+          </button>
+          <button
+            class="nav-item visual-only"
+            type="button"
+            data-toast="Presupuesto Detallado"
+          >
+            <span class="nav-ico">▣</span>Presupuesto Detallado
+          </button>
+          <button class="nav-item" id="openDataDrawer" type="button">
+            <span class="nav-ico">⇧</span>Carga de Datos
+          </button>
+          <a
+            class="nav-item"
+            href="mapa.html"
+            target="_blank"
+            title="Abrir Visor Geoespacial de Válvulas y Lotes (KMZ)"
+            style="text-decoration: none"
+          >
+            <span class="nav-ico">🗺️</span
+            ><span>Mapa Predial<br />& Válvulas (GIS)</span>
+          </a>
+          <button
+            class="nav-item visual-only"
+            type="button"
+            data-toast="Configuraciones"
+          >
+            <span class="nav-ico">⚙</span>Configuraciones
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="scenario-status">
+            <span class="green-dot"></span><small>Escenario activo</small
+            ><strong id="sbScenario">Presupuesto</strong>
+          </div>
+          <div class="side-info">
+            <small>Campaña objetivo</small
+            ><strong id="sbCampaign">Todas</strong>
+          </div>
+          <div class="side-info">
+            <small>Última actualización</small
+            ><strong id="sbUpdated">Sin datos</strong>
+          </div>
+          <button
+            class="logout visual-only"
+            type="button"
+            data-toast="Cerrar sesión"
+          >
+            <span>⇥</span>Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="page-title-area">
+            <button
+              type="button"
+              id="sideToggle"
+              class="side-toggle"
+              aria-controls="appSidebar"
+              aria-expanded="true"
+              aria-label="Ocultar el menú lateral"
+              title="Ocultar el menú lateral para ganar espacio"
+            >
+              <svg class="ico" aria-hidden="true">
+                <use href="#i-sidebar" />
+              </svg>
+            </button>
+            <div class="page-icon">▣</div>
+            <div class="page-title">
+              <h1 id="dynamicTitle">Escenarios y Wish List</h1>
+              <p id="dynamicSubtitle">
+                Presupuesto de arándano · ajustes interactivos, comparación de
+                escenarios y demanda comercial (Wish List) con su ingreso
+              </p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button
+              class="help-btn visual-only"
+              data-toast="Guía de uso"
+              type="button"
+            >
+              <span>?</span> ¿Cómo usar?
+            </button>
+            <button
+              class="help-btn big-text-btn"
+              id="bigTextBtn"
+              type="button"
+              aria-pressed="false"
+              title="Agranda todos los textos de la página"
+            >
+              <span>A+</span> Letra grande
+            </button>
+            <div class="notif-wrap">
+              <button
+                type="button"
+                id="notifBell"
+                class="notif-bell"
+                title="Notificaciones"
+                aria-label="Notificaciones"
+              >
+                <svg class="ico" aria-hidden="true">
+                  <use href="#i-bell" />
+                </svg
+                ><span id="notifBadge" class="notif-badge" style="display: none"
+                  >0</span
+                >
+              </button>
+              <div id="notifPanel" class="notif-panel" hidden>
+                <div class="notif-panel-head">
+                  <span>Notificaciones</span>
+                  <button type="button" id="notifClear">Limpiar</button>
+                </div>
+                <div id="notifList" class="notif-list"></div>
+              </div>
+            </div>
+            <div
+              class="user-pill visual-only"
+              data-toast="Perfil de usuario"
+              role="button"
+              tabindex="0"
+            >
+              <span class="avatar">OM</span>
+              <div>
+                <strong>Oliver Malqui</strong><small>Analista Agronómico</small>
+              </div>
+              <b>⌄</b>
+            </div>
+          </div>
+        </header>
+        <main class="content" id="mainContent">
+          <section id="page-sim" class="page active">
+            <div class="sim-filterbar">
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Campaña</label>
+                  <div id="campaign"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Empresa</label>
+                  <div id="company"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▦</span>
+                <div>
+                  <label>Sector</label>
+                  <div id="sector"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Módulo</label>
+                  <div id="module"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">✣</span>
+                <div>
+                  <label>Variedad</label>
+                  <div id="variety"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Condición</label>
+                  <div id="condition"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Breeder</label>
+                  <div id="licenciatario"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Ingeniero</label>
+                  <div id="engineer"></div>
+                </div>
+              </div>
+            </div>
+            <div class="fstrip" id="fstripSim"></div>
+            <div class="kpis">
+              <div class="card kpi">
+                <small
+                  ><span
+                    id="kBaseDot"
+                    class="gedit-dot"
+                    style="width: 9px; height: 9px; margin: 0 6px 0 0"
+                  ></span
+                  >Presupuesto</small
+                ><strong id="kBase">—</strong
+                ><span id="kBaseSub" class="sub">kg</span>
+              </div>
+              <div class="card kpi">
+                <small id="kScenName">Escenario</small
+                ><strong id="kScen">—</strong
+                ><span id="kDelta" class="sub">—</span>
+              </div>
+              <div class="card kpi">
+                <small>Ha productivas</small><strong id="kHa">—</strong
+                ><span id="kHaSub" class="sub">ha</span>
+              </div>
+              <div class="card kpi">
+                <small>Productividad</small><strong id="kTHa">—</strong
+                ><span id="kTHaSub" class="sub">t/ha</span>
+              </div>
+              <!-- Tarjetas del Wish List: se muestran solo si el presupuesto trae la hoja Wish List o hay precios (wishRenderKpis). -->
+              <div class="kpi-grp" id="wishKpis" hidden>
+                <div class="card kpi kpi-wish">
+                  <small>Wish List</small><strong id="wkWish">—</strong
+                  ><span id="wkWishSub" class="sub">kg · deseo comercial</span>
+                </div>
+                <div class="card kpi kpi-wish">
+                  <small>Cobertura del wish</small
+                  ><strong id="wkCover">—</strong
+                  ><span id="wkCoverSub" class="sub">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="sim-layout-bar">
+              <span class="slb-lbl" hidden>Vista</span>
+              <div
+                class="view-seg"
+                role="group"
+                aria-label="Disposición de los módulos"
+                hidden
+              >
+                <button
+                  type="button"
+                  class="seg-btn"
+                  data-simlayout="stack"
+                  aria-pressed="false"
+                  title="Apilada: el gráfico arriba y los módulos debajo, en pestañas"
+                >
+                  Apilada
+                </button>
+                <button
+                  type="button"
+                  class="seg-btn on"
+                  data-simlayout="sbs"
+                  aria-pressed="true"
+                  title="Lado a lado: el gráfico queda fijo a la izquierda y los módulos (Escenarios, Editor, Gantt, Brecha, Precios, Consolidado) se desplazan a su derecha"
+                >
+                  Lado a lado
+                </button>
+              </div>
+              <div id="simRailNav" class="rail-nav" hidden>
+                <span id="simRailTabs" class="rail-tabs"></span>
+                <button
+                  type="button"
+                  class="ibtn sm"
+                  id="simRailPrev"
+                  title="Módulo anterior"
+                  aria-label="Módulo anterior"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  class="ibtn sm"
+                  id="simRailNext"
+                  title="Módulo siguiente"
+                  aria-label="Módulo siguiente"
+                >
+                  ›
+                </button>
+              </div>
+            </div>
+            <div class="sim-rail" id="simRail">
+              <div class="sim-top" id="zoomSim">
+                <div class="card panel sim-curve">
+                  <div class="head">
+                    <h2>Curva semanal · Escenarios y Wish List</h2>
+                    <span id="filterTag" class="tag">Todos</span
+                    ><span
+                      id="axisTag"
+                      class="tag axis-tag"
+                      title="Semanas que abarca la cosecha: desde donde empieza hasta donde termina (cruza el cambio de año)"
+                    ></span
+                    ><span
+                      id="highlightTag"
+                      class="tag hl-tag"
+                      data-hl="__current__"
+                      style="display: none"
+                    ></span
+                    ><span class="info-wrap" id="simNotesWrap" hidden
+                      ><button
+                        type="button"
+                        id="simNotesBtn"
+                        class="info-btn"
+                        data-info="simNotes"
+                        aria-expanded="false"
+                        aria-label="Avisos"
+                        title="Avisos"
+                      >
+                        <span class="info-i">i</span
+                        ><span id="simNotesCount" class="info-count"></span>
+                      </button>
+                      <div id="simNotes" class="info-pop" hidden>
+                        <div id="simNotesTitle" class="info-pop-title">
+                          Avisos
+                        </div>
+                        <div
+                          id="podaCoverageNote"
+                          class="note"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="missingDataNote"
+                          class="note"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="sustitutoDataNote"
+                          class="note"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="lejanaDataNote"
+                          class="note"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="edicionPodaDataNote"
+                          class="note"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="podaEffectNote"
+                          class="note info"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="executionCurveNote"
+                          class="note"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div
+                          id="multiCampaignNote"
+                          class="note info"
+                          style="margin-bottom: 8px; display: none"
+                        ></div>
+                        <div id="wishNotes"></div></div></span
+                    ><button
+                      type="button"
+                      class="matrix-icon-btn zoom-btn"
+                      data-zoom="sim"
+                      title="Ver en una ventana grande"
+                      aria-label="Ver en una ventana grande"
+                    >
+                      ⛶
+                    </button>
+                  </div>
+                  <div
+                    id="curveApplied"
+                    class="status warn"
+                    style="margin-bottom: 8px"
+                  >
+                    Usando curva base del presupuesto.
+                  </div>
+                  <div class="wish-chips-row" style="margin: 0 0 6px">
+                    <div
+                      class="view-seg"
+                      role="group"
+                      aria-label="Gráficos de kilos"
+                    >
+                      <button
+                        type="button"
+                        class="ibtn sm on"
+                        data-simview="line"
+                        data-simtitle="Línea semanal"
+                        title="Línea semanal"
+                        aria-label="Línea semanal"
+                        aria-pressed="true"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-line" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="ibtn sm"
+                        data-simview="stack"
+                        data-simtitle="Apilado por breeder, condición, variedad o módulo"
+                        title="Apilado por breeder, condición, variedad o módulo"
+                        aria-label="Apilado por breeder, condición, variedad o módulo"
+                        aria-pressed="false"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-stack" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="ibtn sm"
+                        data-simview="month"
+                        data-simtitle="Kg por mes"
+                        title="Kg por mes"
+                        aria-label="Kg por mes"
+                        aria-pressed="false"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-month" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div
+                      class="view-seg"
+                      role="group"
+                      aria-label="Gráficos contra el Wish List"
+                    >
+                      <button
+                        type="button"
+                        class="ibtn sm"
+                        data-simview="fill"
+                        data-simtitle="Cubierto, faltante y exceso del Wish List"
+                        title="Cubierto, faltante y exceso del Wish List"
+                        aria-label="Cubierto, faltante y exceso del Wish List"
+                        aria-pressed="false"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-fill" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="ibtn sm"
+                        data-simview="group"
+                        data-simtitle="Cubierto, faltante y exceso del Wish List por breeder o condición"
+                        title="Cubierto, faltante y exceso del Wish List por breeder o condición"
+                        aria-label="Cubierto, faltante y exceso del Wish List por breeder o condición"
+                        aria-pressed="false"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-hbars" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="ibtn sm"
+                        data-simview="compare"
+                        data-simtitle="Comparar escenarios: kilos, precio medio e ingreso"
+                        title="Comparar escenarios: kilos, precio medio e ingreso"
+                        aria-label="Comparar escenarios: kilos, precio medio e ingreso"
+                        aria-pressed="false"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-compare" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        class="ibtn sm"
+                        data-simview="diff"
+                        data-simtitle="Diferencia contra el presupuesto: escenarios (kilos) o precio (ingreso)"
+                        title="Diferencia contra el presupuesto: escenarios (kilos) o precio (ingreso)"
+                        aria-label="Diferencia contra el presupuesto: escenarios (kilos) o precio (ingreso)"
+                        aria-pressed="false"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-diff" />
+                        </svg>
+                      </button>
+                    </div>
+                    <span class="info-wrap"
+                      ><button
+                        type="button"
+                        id="simViewHelpBtn"
+                        class="info-btn"
+                        data-info="simViewHelp"
+                        aria-expanded="false"
+                        aria-label="Qué muestra esta vista"
+                        title="Qué muestra esta vista"
+                      >
+                        <span class="info-i">i</span>
+                      </button>
+                      <div id="simViewHelp" class="info-pop" hidden></div
+                    ></span>
+                    <label
+                      class="wish-check sim-raw sim-opt"
+                      hidden
+                      id="wishShowPriceBox"
+                      title="Agrega el precio (USD/kg) de cada condición sobre el eje derecho"
+                      ><input type="checkbox" id="wishShowPrice" /> Precio
+                      (USD/kg)</label
+                    >
+                    <button
+                      id="simExport"
+                      class="btn ghost"
+                      type="button"
+                      title="Exporta a Excel los escenarios: resumen, curva semanal con gráficos, detalle por bloque y aporte por módulo"
+                    >
+                      ⇩ Escenarios
+                    </button>
+                    <button
+                      id="simExportDatos"
+                      class="btn ghost"
+                      type="button"
+                      title="Exporta a Excel los datos por módulo y variedad: el presupuesto y cada escenario guardado en año neutral y en año caliente (curva semanal, tiempos de la cosecha, kg/planta, factor de la matriz de poda y plantas)"
+                    >
+                      ⇩ Datos
+                    </button>
+                    <button
+                      id="wishExport"
+                      class="btn ghost"
+                      type="button"
+                      title="Exporta a Excel el Wish List: resumen y comparación de escenarios (kilos, precio medio e ingreso), semana a semana con gráficos, cobertura por grupo y precios"
+                    >
+                      ⇩ Wish List
+                    </button>
+                  </div>
+                  <div
+                    class="cmp-pick sim-cmp-pick"
+                    id="simCmpBar"
+                    aria-label="Qué escenarios se ven en el gráfico"
+                  >
+                    <div class="cmp-pick-row">
+                      <span class="cmp-pick-inline" data-ctl="chips"
+                        ><label
+                          title="Marca los escenarios que quieres ver en el gráfico. «solo» deja únicamente ese y el presupuesto. Para ponerle el foco a uno, haz clic en su nombre (línea, barra o leyenda)"
+                          >Comparar</label
+                        >
+                        <div class="cmp-chips"></div
+                      ></span>
+                      <span
+                        class="cmp-pick-inline ver-ctl"
+                        data-ctl="cortes"
+                        id="verCortesCtl"
+                        hidden
+                        ><label
+                          for="verCortesBtn"
+                          title="Selecciona los cortes guardados de la base que quieres comparar en el gráfico (p. ej. Corte Agosto vs Corte Noviembre)"
+                          >Cortes</label
+                        >
+                        <div class="ver-dd" id="verCortesDd">
+                          <button
+                            type="button"
+                            id="verCortesBtn"
+                            class="cmp-dd-btn ver-dd-btn"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                          >
+                            <span class="cmp-dd-dots" id="verCortesDots"></span>
+                            <span class="cmp-dd-txt" id="verCortesTxt"
+                              >Elegir cortes</span
+                            >
+                            <span class="cmp-dd-n" id="verCortesCount" hidden
+                              >0</span
+                            >
+                            <span class="ver-dd-chev" aria-hidden="true">▾</span>
+                          </button>
+                          <div
+                            class="ver-dd-pop"
+                            id="verCortesPop"
+                            hidden
+                            role="dialog"
+                            aria-label="Seleccionar cortes a comparar"
+                          ></div></div
+                      ></span>
+                      <label
+                        class="ver-solo-toggle"
+                        data-ctl="soloCortes"
+                        id="verSoloCortesCtl"
+                        hidden
+                        title="Oculta los escenarios guardados y ajustes del editor para ver únicamente los cortes seleccionados"
+                        ><input
+                          type="checkbox"
+                          id="verSoloCortes"
+                          role="switch"
+                        /><span class="ver-switch-track" aria-hidden="true"
+                          ><span class="ver-switch-thumb"></span></span
+                        ><span class="ver-switch-lbl"
+                          >Solo estos cortes</span
+                        ></label
+                      >
+                      <span class="cmp-pick-inline" data-ctl="base"
+                        ><label
+                          title="Contra qué escenario se miden las diferencias (vista «Diferencia», «Comparar escenarios», Consolidado, Aporte y tabla de comparación). Elige entre los que están marcados"
+                          >Base de la comparación</label
+                        ><select
+                          class="cmp-sel cmp-ref"
+                          aria-label="Escenario base de la comparación"
+                        ></select
+                      ></span>
+                      <span class="cmp-pick-inline" data-ctl="focus"
+                        ><label
+                          for="simFocusSel"
+                          title="El escenario del que se dibuja esta vista (apilado, cubierto/faltante/exceso y cobertura por grupo). Es lo mismo que hacer clic en su nombre en la lista o en el gráfico"
+                          >Escenario en vista</label
+                        ><select
+                          id="simFocusSel"
+                          class="cmp-sel sim-focus-sel"
+                          aria-label="Escenario en vista"
+                        ></select
+                      ></span>
+                      <span class="cmp-pick-inline" data-ctl="year"
+                        ><label
+                          for="simYearSel"
+                          title="En qué tipo de año se dibujan las líneas. «Según el Editor» respeta el tipo de año rotulado en cada campaña; las demás opciones recalculan el presupuesto, el escenario actual y los guardados en año neutral, en año caliente o en los dos (el caliente, punteado). El presupuesto está hecho con año neutral; el caliente cambia los kg con la matriz de poda"
+                          >Tipo de año</label
+                        ><select
+                          id="simYearSel"
+                          class="cmp-sel"
+                          aria-label="Tipo de año de las líneas"
+                        >
+                          <option value="editor">Según el Editor</option>
+                          <option value="neutral">Neutral</option>
+                          <option value="caliente">Caliente</option>
+                          <option value="ambos">Neutral y caliente</option>
+                        </select></span
+                      >
+                      <label
+                        class="wish-check sim-opt"
+                        data-ctl="peak"
+                        title="Muestra u oculta el círculo y el rótulo «Pico» del punto más alto de la curva (del presupuesto y del escenario en vista)"
+                        ><input type="checkbox" class="sim-peak-box" checked />
+                        Pico</label
+                      >
+                    </div>
+                  </div>
+                  <div
+                    class="filter-box group-by"
+                    id="simGroupBy"
+                    title="Cómo se agrupan el apilado, la cobertura por grupo y el «Aporte por…» de abajo"
+                  >
+                    <span class="filter-icon">▤</span>
+                    <div>
+                      <label for="simStackBy">Agrupar por</label
+                      ><select id="simStackBy">
+                        <option value="licenciatario">Breeder</option>
+                        <option value="condition">Condición</option>
+                        <option value="licCond">Breeder y condición</option>
+                        <option value="variety">Variedad</option>
+                        <option value="module">Módulo</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div id="simDiffBar" class="diff-bar" hidden>
+                    <div
+                      class="diff-mode"
+                      role="group"
+                      aria-label="Qué comparar"
+                    >
+                      <button
+                        type="button"
+                        class="diff-mode-btn on"
+                        data-diffmode="kg"
+                        aria-pressed="true"
+                      >
+                        Escenarios · kilos
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-diffmode="usd"
+                        aria-pressed="false"
+                      >
+                        Precio · ingreso
+                      </button>
+                    </div>
+                    <div id="simDiffKpis" class="diff-kpis"></div>
+                  </div>
+                  <div id="simMonthBar" class="diff-bar" hidden>
+                    <div
+                      class="diff-mode"
+                      role="group"
+                      aria-label="Cómo ver los kilos por mes"
+                    >
+                      <button
+                        type="button"
+                        class="diff-mode-btn on"
+                        data-monthmode="kg"
+                        aria-pressed="true"
+                        title="Los kilos de cada mes"
+                      >
+                        Kilos
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-monthmode="diff"
+                        aria-pressed="false"
+                        title="Cuánto cambia cada escenario contra la base, mes a mes"
+                      >
+                        Diferencia
+                      </button>
+                    </div>
+                    <div id="simMonthKpis" class="diff-kpis"></div>
+                  </div>
+                  <div id="simStackBar" class="diff-bar" hidden>
+                    <div
+                      class="diff-mode"
+                      role="group"
+                      aria-label="Cómo ver el apilado"
+                    >
+                      <button
+                        type="button"
+                        class="diff-mode-btn on"
+                        data-stackmode="kg"
+                        aria-pressed="true"
+                        title="Los kilos de cada semana, apilados por grupo"
+                      >
+                        Kilos
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-stackmode="wish"
+                        data-title="Cuánto cosecha cada grupo de más (arriba) o de menos (abajo) de lo que pide el Wish List, semana a semana"
+                        title="Cuánto cosecha cada grupo de más (arriba) o de menos (abajo) de lo que pide el Wish List, semana a semana"
+                        aria-pressed="false"
+                      >
+                        Diferencia vs Wish
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-stackmode="scen"
+                        data-title="Cuánto cosecha cada grupo de más (arriba) o de menos (abajo) que en la base de la comparación: el escenario en vista contra el presupuesto (o contra el escenario que elijas como base), semana a semana"
+                        title="Cuánto cosecha cada grupo de más (arriba) o de menos (abajo) que en la base de la comparación: el escenario en vista contra el presupuesto (o contra el escenario que elijas como base), semana a semana"
+                        aria-pressed="false"
+                      >
+                        Diferencia vs escenario
+                      </button>
+                    </div>
+                  </div>
+                  <div id="mainChart" class="chart chart-hero"></div>
+                  <div id="campSummary" style="display: none; margin-top: 12px">
+                    <h2
+                      style="
+                        margin: 0 0 8px;
+                        font-size: calc(14px * var(--fs, 1));
+                        color: #123a30;
+                      "
+                    >
+                      Resumen por campaña
+                    </h2>
+                    <div class="tablewrap">
+                      <table>
+                        <thead id="campSummaryHead"></thead>
+                        <tbody id="campSummaryBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <aside
+                  class="card scen-panel"
+                  id="scenPanel"
+                  aria-label="Escenarios"
+                >
+                  <div class="scen-panel-in">
+                    <button
+                      type="button"
+                      id="scenBaseBtn"
+                      class="scen-base-line"
+                      title="Contra qué se compara todo (tarjeta Presupuesto, Δ %, línea amarilla, Wish List) y desde dónde arranca el escenario actual. Clic para cambiarlo"
+                    >
+                      <span class="sbl-k">Presupuesto</span
+                      ><span
+                        id="scenBaseDot"
+                        class="gedit-dot"
+                        style="margin: 0 0 0 2px"
+                      ></span
+                      ><b id="scenBaseName">Presupuesto</b
+                      ><span class="sbl-chg">Cambiar</span>
+                    </button>
+                    <label
+                      class="scen-base-pick"
+                      id="scenBasePick"
+                      hidden
+                      title="Contra qué se compara todo (tarjeta Presupuesto, Δ %, línea amarilla, Wish List) y desde dónde arranca el escenario actual"
+                    >
+                      <span>Presupuesto</span>
+                      <select id="baseScenarioSelect" aria-label="Presupuesto">
+                        <option value="">Presupuesto</option>
+                      </select>
+                    </label>
+                    <div class="scen-now">
+                      <div class="scen-now-head">
+                        <span class="scenario-dot-wrap scen-now-dotwrap"
+                          ><span id="scenNowDot" class="gedit-dot"></span
+                          ><input
+                            type="color"
+                            id="scenNowColor"
+                            class="scenario-color-input"
+                            value="#2f6fed"
+                            title="Cambiar el color de este escenario"
+                            aria-label="Color del escenario"
+                        /></span>
+                        <div class="scen-now-title">
+                          <b id="scenNowName">Escenario actual</b
+                          ><span id="scenNowState" class="scen-now-sub"
+                            >sin cambios</span
+                          >
+                        </div>
+                        <button
+                          type="button"
+                          id="cancelEditScenario"
+                          class="ibtn sm"
+                          data-cancel-edit
+                          hidden
+                          title="Dejar de modificar este escenario"
+                          aria-label="Dejar de modificar este escenario"
+                        >
+                          <svg class="ico" aria-hidden="true">
+                            <use href="#i-x" />
+                          </svg>
+                        </button>
+                      </div>
+                      <input
+                        id="scenarioName"
+                        type="text"
+                        placeholder="Nombre del escenario"
+                        aria-label="Nombre del escenario"
+                      />
+                      <input
+                        id="scenarioDescription"
+                        type="text"
+                        placeholder="Descripción (opcional)"
+                        aria-label="Descripción del escenario"
+                      />
+                      <div class="scen-actions">
+                        <button
+                          id="saveScenario"
+                          class="ibtn primary"
+                          type="button"
+                          title="Guardar escenario"
+                          aria-label="Guardar escenario"
+                          disabled
+                        >
+                          <svg class="ico" aria-hidden="true">
+                            <use href="#i-save" />
+                          </svg>
+                        </button>
+                        <button
+                          id="saveAsCopyScenario"
+                          class="ibtn"
+                          type="button"
+                          title="Guardar como copia nueva"
+                          aria-label="Guardar como copia nueva"
+                          style="display: none"
+                          disabled
+                        >
+                          <svg class="ico" aria-hidden="true">
+                            <use href="#i-copy" />
+                          </svg>
+                        </button>
+                        <button
+                          id="scenUndo"
+                          class="ibtn"
+                          type="button"
+                          title="Deshacer último cambio"
+                          aria-label="Deshacer último cambio"
+                          disabled
+                        >
+                          <svg class="ico" aria-hidden="true">
+                            <use href="#i-undo" />
+                          </svg>
+                        </button>
+                        <button
+                          id="scenDiscard"
+                          class="ibtn danger"
+                          type="button"
+                          title="Descartar todos los cambios sin guardar"
+                          aria-label="Descartar todos los cambios sin guardar"
+                          disabled
+                        >
+                          <svg class="ico" aria-hidden="true">
+                            <use href="#i-reset" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="scen-list-head">
+                      <span>Guardados</span>
+                      <button
+                        type="button"
+                        id="scenImportBtn"
+                        class="btn ghost scen-import-btn"
+                        title="Importar un escenario guardado como archivo .json"
+                        aria-label="Importar un escenario"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-upload" />
+                        </svg>
+                        Importar
+                      </button>
+                      <input
+                        id="scenarioImportFile"
+                        type="file"
+                        accept=".json,application/json"
+                        style="
+                          position: absolute;
+                          width: 1px;
+                          height: 1px;
+                          opacity: 0;
+                          pointer-events: none;
+                        "
+                        tabindex="-1"
+                      />
+                    </div>
+                    <div
+                      id="scenarioToolbar"
+                      class="scenario-toolbar"
+                      style="display: none"
+                    >
+                      <input
+                        id="scenarioSearch"
+                        type="text"
+                        placeholder="Buscar…"
+                        aria-label="Buscar escenario"
+                      />
+                      <select id="scenarioSort" aria-label="Ordenar escenarios">
+                        <option value="recent">Recientes</option>
+                        <option value="name">A-Z</option>
+                        <option value="impact">Impacto</option>
+                      </select>
+                    </div>
+                    <div id="scenarioList" class="scen-list"></div>
+                  </div>
+                </aside>
+              </div>
+              <div
+                class="sim-split"
+                id="simSplit"
+                role="separator"
+                aria-orientation="vertical"
+                tabindex="0"
+                title="Arrastra para ensanchar o angostar el gráfico (doble clic: tamaño original · flechas del teclado)"
+                aria-label="Ancho del gráfico"
+              ></div>
+              <div
+                class="sim-right"
+                id="simRight"
+                aria-label="Escenarios y módulos"
+              ></div>
+              <div
+                class="card panel sim-modules"
+                id="simModules"
+                style="margin-top: 14px"
+              >
+                <div
+                  id="weekDetailPick"
+                  class="week-detail-pick"
+                  style="display: none"
+                >
+                  <label for="weekDetailCamp"
+                    >Campaña que se detalla (consolidado y brecha del Wish
+                    List):</label
+                  >
+                  <select id="weekDetailCamp"></select>
+                </div>
+                <div class="sim-tabs" role="tablist">
+                  <button
+                    type="button"
+                    class="sim-tab active"
+                    data-simtab="edit"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Editor de Ajustes
+                  </button>
+                  <button
+                    type="button"
+                    class="sim-tab"
+                    data-simtab="gantt"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Gantt de poda
+                  </button>
+                  <button
+                    type="button"
+                    class="sim-tab"
+                    data-simtab="wish"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Brecha y comparación
+                  </button>
+                  <button
+                    type="button"
+                    class="sim-tab"
+                    data-simtab="prices"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Precios
+                  </button>
+                  <button
+                    type="button"
+                    class="sim-tab"
+                    data-simtab="week"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Consolidado
+                  </button>
+                </div>
+
+                <div id="simTabEdit" class="sim-tab-panel active">
+                  <div
+                    id="gridViewBanner"
+                    class="grid-view-banner"
+                    hidden
+                  ></div>
+                  <div class="head">
+                    <h2>
+                      Editor de Ajustes por Módulo y Variedad, por campaña
+                      <small
+                        id="editGridCount"
+                        style="text-transform: none; font-weight: 400"
+                        >0 combinaciones · 0 modificadas</small
+                      >
+                    </h2>
+                    <span class="info-wrap"
+                      ><button
+                        type="button"
+                        class="info-btn"
+                        data-info="infoEdit"
+                        aria-expanded="false"
+                        aria-label="Cómo editar el cuadro"
+                        title="Cómo editar el cuadro"
+                      >
+                        <span class="info-i">i</span>
+                      </button>
+                      <div id="infoEdit" class="info-pop" hidden>
+                        <div class="info-pop-title">Cómo editar</div>
+                        <p class="info-p">
+                          <b
+                            >Elige un filtro arriba
+                            (Campaña/Empresa/Módulo/etc.) para poder editar.</b
+                          >
+                          Sin filtro, la tabla es solo de lectura. Al filtrar,
+                          las filas que coinciden quedan resaltadas y editables
+                          — el resto se sigue viendo, atenuado, como referencia.
+                        </p>
+                        <p class="info-p">
+                          <b>Doble clic</b> sobre una celda <b>«Poda»</b> o
+                          <b>«kg/plt digitado»</b> de la campaña que quieras
+                          para cambiarla. El digitado manda tal cual (kg =
+                          digitado × plantas) y vacío = sin ajuste.
+                          <b>«kg/plt calc.»</b> es el del presupuesto llevado a
+                          la semana de poda que eligieras (cambia al mover la
+                          poda; su globo dice cuánto sería en la semana óptima),
+                          <b>«kg/plt ppto»</b> el del presupuesto y
+                          <b>«kg»</b> el resultado del escenario; esos tres no
+                          se editan. Un solo clic solo la selecciona (sirve para
+                          copiar y pegar). Las filas que coinciden con el filtro
+                          van arriba. El color de las celdas de cada campaña
+                          dice la condición:
+                          <span class="cond-key conv">Convencional</span>
+                          <span class="cond-key org">Orgánico</span>; las que se
+                          pueden editar llevan un borde ámbar. Desplázate de
+                          costado para ver las demás campañas.
+                        </p>
+                        <p class="info-p">
+                          Para editar 'Poda' o 'kg/planta digitado': doble clic
+                          sobre la celda (o un clic y empezar a escribir
+                          directo). Un solo clic solo la selecciona (para
+                          copiar/pegar como en Excel). El cambio se aplica al
+                          instante como ajuste y la celda se resalta cuando
+                          difiere del valor real. Si no ves el cambio reflejado
+                          en el gráfico, revisa que el filtro de Campaña incluya
+                          la campaña de la fila que editaste.
+                        </p>
+                      </div></span
+                    >
+                    <span class="head-btns">
+                      <button
+                        type="button"
+                        class="matrix-icon-btn zoom-btn"
+                        data-zoom="edit"
+                        title="Ver en una ventana grande"
+                        aria-label="Ver en una ventana grande"
+                      >
+                        ⛶
+                      </button>
+                      <button
+                        id="editGridUndo"
+                        class="btn ghost"
+                        type="button"
+                        disabled
+                        title="Deshacer el último cambio (de a uno por clic)"
+                      >
+                        ↶ Deshacer
+                      </button>
+                      <button
+                        id="editGridResetAll"
+                        class="btn ghost"
+                        type="button"
+                      >
+                        Restablecer todo
+                      </button>
+                    </span>
+                  </div>
+                  <div id="editGridTable"></div>
+                  <div
+                    class="unsaved-note"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                    title="Si abres otro escenario o recargas la página, estos ajustes se pierden"
+                  >
+                    <span class="un-dot" aria-hidden="true"></span
+                    ><span class="un-text">Cambios sin guardar</span>
+                    <button type="button" class="un-save">Guardar</button
+                    ><button type="button" class="un-discard">Descartar</button>
+                  </div>
+                </div>
+
+                <div id="simTabGantt" class="sim-tab-panel">
+                  <div class="zoom-row">
+                    <button
+                      type="button"
+                      class="matrix-icon-btn zoom-btn"
+                      data-zoom="gantt"
+                      title="Ver en una ventana grande"
+                      aria-label="Ver en una ventana grande"
+                    >
+                      ⛶
+                    </button>
+                  </div>
+                  <label
+                    class="g-toggle"
+                    title="Dibuja todos los bloques de la campaña y la empresa elegidas, en el mismo orden: los que no cumplen el resto de filtros van en gris oscuro (solo para comparar) y los filtrados siguen en color. El calendario de poda también suma todos esos bloques."
+                    ><input type="checkbox" id="gEditShowAll" /><span
+                      >Ver todo</span
+                    ></label
+                  >
+                  <label
+                    class="g-toggle"
+                    title="Muestra una fila por módulo y variedad (cada bloque por separado) en vez de una fila por módulo."
+                    ><input type="checkbox" id="gEditShowVar" /><span
+                      >Ver variedad</span
+                    ></label
+                  >
+                  <label
+                    class="g-toggle"
+                    title="Dibuja en azul la poda real del histórico de podas (archivo .parquet): en los bloques ya podados va en su propia fila, en lugar de la barra amarilla del presupuesto, y las campañas anteriores salen como filas propias. Apagada, vuelve la barra del presupuesto. Solo lectura."
+                    ><input type="checkbox" id="gEditShowReal" /><span
+                      >Poda real</span
+                    ></label
+                  >
+                  <div id="gEditScenPick" class="gscen-pick"></div>
+                  <div id="gEditLegend" class="gantt-legend"></div>
+                  <div id="gEditHint" class="gedit-hint"></div>
+                  <div class="gedit-scroll">
+                    <div id="gEditChart" class="gantt-chart"></div>
+                  </div>
+                  <div
+                    id="gEditChartEmpty"
+                    class="status warn"
+                    style="display: none"
+                  >
+                    No hay bloques para esta selección. Cambia los filtros de
+                    arriba.
+                  </div>
+                  <div id="gEditCard" class="gedit-card"></div>
+                  <div id="gEditCal" class="gpc"></div>
+                  <div
+                    class="unsaved-note"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                    title="Si abres otro escenario o recargas la página, estos ajustes se pierden"
+                  >
+                    <span class="un-dot" aria-hidden="true"></span
+                    ><span class="un-text">Cambios sin guardar</span>
+                    <button type="button" class="un-save">Guardar</button
+                    ><button type="button" class="un-discard">Descartar</button>
+                  </div>
+                </div>
+
+                <div id="simTabWeek" class="sim-tab-panel">
+                  <div class="split-item">
+                    <h2>
+                      Aporte por <span id="moduleByLabel">módulo</span>
+                      <small style="text-transform: none; font-weight: 400"
+                        >(se cambia en «Agrupar por»)</small
+                      >
+                      <button
+                        type="button"
+                        class="matrix-icon-btn zoom-btn"
+                        data-zoom="aporte"
+                        title="Ver en una ventana grande"
+                        aria-label="Ver en una ventana grande"
+                      >
+                        ⛶
+                      </button>
+                    </h2>
+                    <div class="tablewrap cons-wrap" style="margin-top: 10px">
+                      <table class="cons-table" id="aporteTable"></table>
+                    </div>
+                  </div>
+                  <div style="margin-top: 16px">
+                    <div class="head">
+                      <h2>Consolidado semana a semana</h2>
+                      <button
+                        type="button"
+                        class="matrix-icon-btn zoom-btn"
+                        data-zoom="consol"
+                        title="Ver en una ventana grande"
+                        aria-label="Ver en una ventana grande"
+                      >
+                        ⛶
+                      </button>
+                    </div>
+                    <div class="cmp-pick">
+                      <div class="cmp-pick-row">
+                        <span class="cmp-pick-lbl">Comparar</span>
+                        <div class="cmp-chips"></div>
+                      </div>
+                      <div class="cmp-pick-row">
+                        <label class="cmp-pick-lbl">Diferencias contra</label
+                        ><select class="cmp-sel cmp-ref"></select
+                        ><span id="consNote" class="cmp-note"></span>
+                      </div>
+                    </div>
+                    <div class="tablewrap cons-wrap">
+                      <table class="cons-table">
+                        <thead id="weekHead"></thead>
+                        <tbody id="weekBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div style="margin-top: 16px">
+                    <div id="moduleChart" class="chart-sm"></div>
+                  </div>
+                </div>
+
+                <div id="simTabWish" class="sim-tab-panel">
+                  <div class="head">
+                    <h2>Comparación de escenarios</h2>
+                    <span class="info-wrap"
+                      ><button
+                        type="button"
+                        class="info-btn"
+                        data-info="infoCompare"
+                        aria-expanded="false"
+                        aria-label="Cómo leer la comparación"
+                        title="Cómo leer la comparación"
+                      >
+                        <span class="info-i">i</span>
+                      </button>
+                      <div id="infoCompare" class="info-pop" hidden>
+                        <div class="info-pop-title">
+                          Cómo leer la comparación
+                        </div>
+                        <p class="info-p">
+                          Se comparan el Wish List, el presupuesto base, el
+                          escenario actual y los guardados que marcaste en la
+                          lista de la derecha. Cobertura = parte del deseo
+                          semanal que cubre cada curva (suma de lo cubierto cada
+                          semana ÷ total del wish). Faltante/Exceso = kg que
+                          faltan o sobran frente al wish, semana a semana.
+                          <b>Ingreso = precio × cantidad</b>: los kg de cada
+                          semana (ya con el efecto de la poda) por el precio de
+                          esa semana y condición, de la pestaña «Precios».
+                          Precio medio = ingreso ÷ kg que tienen precio.
+                        </p>
+                      </div></span
+                    >
+                  </div>
+                  <div class="cmp-pick">
+                    <div class="cmp-pick-row">
+                      <span class="cmp-pick-lbl">Comparar</span>
+                      <div class="cmp-chips"></div>
+                    </div>
+                    <div class="cmp-pick-row">
+                      <label class="cmp-pick-lbl" for="cmpRef"
+                        >Diferencias contra</label
+                      ><select id="cmpRef" class="cmp-sel cmp-ref"></select>
+                    </div>
+                  </div>
+                  <div class="wish-table-wrap">
+                    <table class="wish-table" id="wishCompareTable">
+                      <thead>
+                        <tr>
+                          <th>Curva</th>
+                          <th>Total kg</th>
+                          <th id="cmpThDk">Δ vs presupuesto</th>
+                          <th title="Ingreso ÷ kg que tienen precio">
+                            Precio medio USD/kg
+                          </th>
+                          <th id="cmpThDp">Δ precio medio</th>
+                          <th>Ingreso (P × Q)</th>
+                          <th id="cmpThDu">Δ ingreso vs presupuesto</th>
+                        </tr>
+                      </thead>
+                      <tbody id="wishCompareBody"></tbody>
+                    </table>
+                  </div>
+                  <div id="cmpDiff" class="cmp-diff"></div>
+                  <div>
+                    <div class="head" style="margin-top: 18px">
+                      <h2>Brecha por semana</h2>
+                      <span id="wishGapTag" class="tag"
+                        >Escenario actual − Wish (kg)</span
+                      ><label class="cmp-gapvs"
+                        >Brecha contra
+                        <select id="wishGapVs" class="cmp-sel"></select></label
+                      ><span class="info-wrap"
+                        ><button
+                          type="button"
+                          class="info-btn"
+                          data-info="infoGap"
+                          aria-expanded="false"
+                          aria-label="Cómo leer la brecha"
+                          title="Cómo leer la brecha"
+                        >
+                          <span class="info-i">i</span>
+                        </button>
+                        <div id="infoGap" class="info-pop" hidden>
+                          <div class="info-pop-title">Cómo leer la brecha</div>
+                          <p class="info-p">
+                            Verde: el escenario cosecha más de lo que pide el
+                            wish esa semana. Rojo: cosecha menos.
+                          </p>
+                        </div></span
+                      >
+                    </div>
+                    <div class="sim-source" data-src="gap" hidden></div>
+                    <div id="wishGapChart" class="chart chart-sm"></div>
+                  </div>
+                </div>
+
+                <div id="simTabPrices" class="sim-tab-panel">
+                  <div class="head">
+                    <h2>Precios (USD/kg)</h2>
+                    <span class="tag">Se guardan en este navegador</span
+                    ><span class="info-wrap"
+                      ><button
+                        type="button"
+                        class="info-btn"
+                        data-info="infoPrices"
+                        aria-expanded="false"
+                        aria-label="Cómo usar los precios"
+                        title="Cómo usar los precios"
+                      >
+                        <span class="info-i">i</span>
+                      </button>
+                      <div id="infoPrices" class="info-pop" hidden>
+                        <div class="info-pop-title">Cómo usar los precios</div>
+                        <p class="info-p">
+                          Escribe el precio por semana y condición (doble clic
+                          en la celda, o pega desde Excel). Una celda vacía
+                          significa "sin precio" — no se toma como 0. El mismo
+                          precio se usa para todas las campañas. Como los datos
+                          del navegador pueden borrarse, usa "Descargar" para
+                          guardar una copia y "Importar" para recuperarla.
+                        </p>
+                      </div></span
+                    >
+                  </div>
+                  <div class="wish-fill-row">
+                    <div>
+                      <label for="wishFillCond">Condición</label>
+                      <select id="wishFillCond">
+                        <option value="ambas">Ambas</option>
+                        <option value="convencional">Convencional</option>
+                        <option value="organico">Orgánico</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="wishFillFrom">Desde semana</label
+                      ><input
+                        id="wishFillFrom"
+                        type="number"
+                        min="1"
+                        max="52"
+                        value="1"
+                      />
+                    </div>
+                    <div>
+                      <label for="wishFillTo">Hasta semana</label
+                      ><input
+                        id="wishFillTo"
+                        type="number"
+                        min="1"
+                        max="52"
+                        value="52"
+                      />
+                    </div>
+                    <div>
+                      <label for="wishFillPrice">Precio USD/kg</label
+                      ><input
+                        id="wishFillPrice"
+                        type="text"
+                        inputmode="decimal"
+                        placeholder="Ej. 5.50"
+                      />
+                    </div>
+                    <button
+                      id="wishFillApply"
+                      class="btn primary"
+                      type="button"
+                    >
+                      Rellenar
+                    </button>
+                    <button
+                      id="wishPricesClear"
+                      class="btn danger"
+                      type="button"
+                    >
+                      Limpiar precios
+                    </button>
+                    <button
+                      id="wishPricesDownload"
+                      class="btn ghost"
+                      type="button"
+                    >
+                      ⇩ Descargar
+                    </button>
+                    <label
+                      class="btn ghost"
+                      for="wishPricesImport"
+                      style="cursor: pointer; margin: 0"
+                      >⇧ Importar</label
+                    >
+                    <input
+                      id="wishPricesImport"
+                      type="file"
+                      accept=".json,application/json"
+                      style="display: none"
+                    />
+                  </div>
+                  <div id="wishPriceTable"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="page-gantt" class="page">
+            <div
+              id="ganttEmpty"
+              class="status warn"
+              style="display: none"
+            ></div>
+            <div id="ganttMain">
+              <div class="gantt-filterbar">
+                <div class="filter-box">
+                  <span class="filter-icon">▤</span>
+                  <div>
+                    <label>Campaña</label>
+                    <div id="gCampaign"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">▤</span>
+                  <div>
+                    <label>Empresa</label>
+                    <div id="gCompany"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">▦</span>
+                  <div>
+                    <label>Sector</label>
+                    <div id="gSector"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">▤</span>
+                  <div>
+                    <label>Módulo</label>
+                    <div id="gModule"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">✣</span>
+                  <div>
+                    <label>Variedad</label>
+                    <div id="gVariety"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">▤</span>
+                  <div>
+                    <label>Condición</label>
+                    <div id="gCondition"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">▤</span>
+                  <div>
+                    <label>Breeder</label>
+                    <div id="gLicenciatario"></div>
+                  </div>
+                </div>
+                <div class="filter-box">
+                  <span class="filter-icon">▤</span>
+                  <div>
+                    <label>Ingeniero</label>
+                    <div id="gEngineer"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="fstrip" id="fstripGantt"></div>
+              <div class="card panel">
+                <div class="head">
+                  <h2>Calendario de poda · por módulo y variedad</h2>
+                  <span id="ganttTag" class="tag">—</span>
+                  <div class="gantt-tools">
+                    <div class="gantt-seg" role="group" aria-label="Vista">
+                      <button type="button" id="ganttViewChart" class="on">
+                        Gráfico
+                      </button>
+                      <button type="button" id="ganttViewTable">Tabla</button>
+                      <button type="button" id="ganttViewCal">
+                        Calendario
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      id="ganttExport"
+                      class="btn ghost"
+                      title="Descarga todas las filas como imagen"
+                    >
+                      ⇩ Imagen PNG
+                    </button>
+                  </div>
+                </div>
+                <div id="ganttNotes" style="margin-top: 8px"></div>
+                <div class="wish-chips-row">
+                  <span class="note" style="padding: 5px 8px"
+                    >Escenarios guardados:</span
+                  >
+                  <div id="ganttChips"></div>
+                </div>
+                <div id="ganttLegend" class="gantt-legend"></div>
+                <div id="ganttChart" class="gantt-chart"></div>
+                <div
+                  id="ganttChartEmpty"
+                  class="status warn"
+                  style="display: none"
+                >
+                  No hay bloques para esta selección. Cambia los filtros de
+                  arriba.
+                </div>
+                <div
+                  id="ganttTableWrap"
+                  class="gantt-wrap"
+                  style="display: none"
+                >
+                  <table class="gantt-table">
+                    <thead id="ganttHead"></thead>
+                    <tbody id="ganttBody"></tbody>
+                  </table>
+                </div>
+                <div id="ganttCal" class="gcal" style="display: none">
+                  <div class="gcal-bar">
+                    <div class="gcal-field">
+                      <label for="gcalCampaign">Campaña</label
+                      ><select id="gcalCampaign"></select>
+                    </div>
+                    <div class="gcal-field">
+                      <label for="gcalScenario">Mostrar</label
+                      ><select id="gcalScenario"></select>
+                    </div>
+                  </div>
+                  <div id="gcalNow" class="gcal-now"></div>
+                  <div id="gcalNotes"></div>
+                  <div class="gcal-wrap">
+                    <table class="gcal-table">
+                      <thead id="gcalHead"></thead>
+                      <tbody id="gcalBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="note" style="margin-top: 10px">
+                  Cada celda de color es la semana de poda de esa campaña
+                  (semanas 41-52 son del año anterior al de la campaña); si la
+                  poda abarca varias semanas, la barra cubre todas. Pasa el
+                  mouse sobre una celda para ver la semana y el mes. En la vista
+                  "Gráfico" usa la rueda del mouse (o la barra de la derecha)
+                  para desplazarte por las filas. Las filas "↳" muestran la poda
+                  de un escenario (el actual, o los guardados que marques
+                  arriba). La vista "Calendario" lista semana por semana qué se
+                  poda y cuántas ha van, según la programación (no es avance
+                  real de campo). Solo lectura: la poda se mueve en "Escenarios"
+                  y aquí se refleja.
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="page-curves" class="page">
+            <div class="sim-tabs" role="tablist" aria-label="Matriz y curvas">
+              <button
+                type="button"
+                class="sim-tab active"
+                data-mctab="real"
+                role="tab"
+                aria-selected="true"
+              >
+                Curva real
+              </button>
+              <button
+                type="button"
+                class="sim-tab"
+                data-mctab="matrix"
+                role="tab"
+                aria-selected="false"
+              >
+                Matriz de poda
+              </button>
+              <button
+                type="button"
+                class="sim-tab"
+                data-mctab="trans"
+                role="tab"
+                aria-selected="false"
+              >
+                Semanas de transición
+              </button>
+              <button
+                type="button"
+                class="sim-tab"
+                data-mctab="own"
+                role="tab"
+                aria-selected="false"
+              >
+                Curvas propias
+              </button>
+            </div>
+            <div id="mcReal" class="sim-tab-panel active">
+              <div class="curve-hero">
+                <div class="curve-hero-top">
+                  <div class="curve-hero-title">
+                    <span class="curve-hero-icon">⌁</span>
+                    <div>
+                      <h2>Curva real de cosecha</h2>
+                      <p>
+                        Extraída directo del Excel de presupuesto (hojas
+                        "Curva_Proyectada" + "Tiempos") — no es una curva subida
+                        a mano.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="curve-hero-picks">
+                    <div>
+                      <label for="curveExpFundo">Fundo</label
+                      ><select id="curveExpFundo"></select>
+                    </div>
+                    <div>
+                      <label for="curveExpVariety">Variedad</label
+                      ><select id="curveExpVariety"></select>
+                    </div>
+                    <div>
+                      <label for="curveExpPoda">Semana de poda</label
+                      ><select id="curveExpPoda"></select>
+                    </div>
+                  </div>
+                </div>
+                <div id="curveExplorer" class="chart curve-hero-chart"></div>
+                <div id="curveExpStats" class="curve-hero-stats"></div>
+                <div class="curve-hero-pool-wrap">
+                  <small>Otras variedades de este fundo</small>
+                  <div id="curveExpPool" class="curve-hero-pool"></div>
+                </div>
+              </div>
+              <div
+                class="card panel"
+                id="curveFactorBox"
+                style="margin-top: 14px"
+              >
+                <div class="head">
+                  <h2>Rendimiento por semana de poda (matriz)</h2>
+                  <span class="tag">el año neutral es el de partida</span>
+                </div>
+                <div id="curveFactorChart" class="chart chart-sm"></div>
+                <div
+                  id="curveFactorNote"
+                  class="note"
+                  style="margin-top: 8px"
+                ></div>
+              </div>
+            </div>
+            <div id="mcMatrix" class="sim-tab-panel">
+              <div id="mxEmpty" class="card panel" style="display: none">
+                <div class="head">
+                  <h2>Matriz de semanas óptimas de poda</h2>
+                </div>
+                <div class="note" style="margin: 8px 0">
+                  Aún no hay matriz cargada. Se lee de la base del servidor:
+                  pulsa «Recargar» en «Carga de Datos» y aquí podrás verla y
+                  modificarla.
+                </div>
+              </div>
+              <div id="mxMain">
+                <div class="card panel">
+                  <div class="head">
+                    <h2>Matriz de semanas óptimas de poda</h2>
+                    <span id="mxInfo" class="tag"></span>
+                  </div>
+                  <div class="note" style="margin: 8px 0">
+                    Cada número es el factor de rendimiento de podar esa
+                    variedad esa semana (1,00 = la semana óptima).
+                    <b>Doble clic</b> en una celda para cambiarla, o pega desde
+                    Excel. Escenarios y Wish List usan la columna
+                    <b>Año neutral ★</b> (como el Excel del presupuesto) y se
+                    actualizan al instante. Lo editado se guarda en este
+                    navegador y se marca; puedes restablecerlo a lo de la base.
+                  </div>
+                  <div class="mc-toolbar">
+                    <div>
+                      <label for="mxVariety">Variedad</label
+                      ><select id="mxVariety"></select>
+                    </div>
+                    <div class="mc-add">
+                      <label for="mxAddWeek">Añadir semana</label
+                      ><span
+                        ><input
+                          id="mxAddWeek"
+                          type="number"
+                          min="1"
+                          max="52"
+                          placeholder="1–52"
+                        /><button
+                          id="mxAddWeekBtn"
+                          class="btn ghost"
+                          type="button"
+                        >
+                          Añadir
+                        </button></span
+                      >
+                    </div>
+                    <div id="mxAddVarBox" class="mc-add">
+                      <label for="mxNewVar"
+                        >Añadir variedad del presupuesto</label
+                      ><span
+                        ><select id="mxNewVar"></select
+                        ><select
+                          id="mxCopyFrom"
+                          aria-label="Copiar los valores de"
+                        ></select
+                        ><button
+                          id="mxAddVarBtn"
+                          class="btn ghost"
+                          type="button"
+                          title="Añade la variedad con las semanas y valores de la otra, para que los ajustes"
+                        >
+                          Añadir copiando
+                        </button></span
+                      >
+                    </div>
+                    <button id="mxResetVar" class="btn ghost" type="button">
+                      Restablecer variedad
+                    </button>
+                    <button id="mxResetAll" class="btn ghost" type="button">
+                      Restablecer todo
+                    </button>
+                    <button
+                      id="mxDownload"
+                      class="btn ghost"
+                      type="button"
+                      title="Exporta a Excel: la matriz, un resumen por variedad y el gráfico de la variedad elegida"
+                    >
+                      ⇩ Exportar a Excel
+                    </button>
+                  </div>
+                  <div class="mc-split">
+                    <div id="mxTable"></div>
+                    <div>
+                      <div id="mxChart" class="chart"></div>
+                      <div
+                        id="mxChartNote"
+                        class="note"
+                        style="margin-top: 8px"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="mcTrans" class="sim-tab-panel">
+              <div class="card panel">
+                <div class="head">
+                  <h2>Semanas de transición por variedad y semana de poda</h2>
+                  <span id="trInfo" class="tag"></span>
+                </div>
+                <div class="note" style="margin: 8px 0">
+                  La <b>transición</b> (o formación) son las semanas que pasan
+                  entre la poda y el inicio de la cosecha:
+                  <b>inicio de cosecha = semana de poda + transición</b>. Esta
+                  tabla sale de la hoja «Tiempos» del presupuesto (solo
+                  lectura). Un bloque puede traer su propia «Transición» en la
+                  hoja Programacion; esa manda sobre esta tabla y se ve abajo,
+                  en «Transición por bloque».
+                </div>
+                <div class="mc-toolbar">
+                  <div>
+                    <label for="trFundo">Fundo</label
+                    ><select id="trFundo"></select>
+                  </div>
+                  <div>
+                    <label>Qué se ve</label>
+                    <div class="diff-mode" role="group" aria-label="Qué se ve">
+                      <button
+                        type="button"
+                        class="diff-mode-btn on"
+                        data-trmetric="tf"
+                        aria-pressed="true"
+                      >
+                        Semanas de transición
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-trmetric="cos"
+                        aria-pressed="false"
+                      >
+                        Semanas de cosecha
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div id="trTable"></div>
+              </div>
+              <div class="card panel" style="margin-top: 14px">
+                <div class="head">
+                  <h2>Transición por bloque</h2>
+                  <span id="trBlockInfo" class="tag"></span>
+                </div>
+                <div class="note" style="margin: 8px 0">
+                  Lo que usa cada bloque del presupuesto en la campaña elegida:
+                  su semana de poda, las semanas de transición y el inicio de
+                  cosecha que resulta. «Fuente» dice de dónde sale la
+                  transición.
+                </div>
+                <div class="mc-toolbar">
+                  <div>
+                    <label for="trCamp">Campaña</label
+                    ><select id="trCamp"></select>
+                  </div>
+                </div>
+                <div id="trBlockTable"></div>
+              </div>
+            </div>
+            <div id="mcOwn" class="sim-tab-panel">
+              <div class="card panel" id="ocCard">
+                <div class="head">
+                  <h2>Editor de curva propia</h2>
+                  <select
+                    id="ocSel"
+                    style="max-width: 440px"
+                    aria-label="Curva a editar"
+                  ></select>
+                </div>
+                <div class="note" style="margin: 8px 0">
+                  Una curva propia reparte la cosecha de una variedad (y, si
+                  quieres, de una empresa o un módulo) por semana en los
+                  <b>Escenarios</b>, en vez de la curva del Excel; el
+                  Presupuesto no cambia. Los porcentajes se normalizan a 100 %
+                  al guardar. Puedes partir de la curva real del Excel y
+                  retocarla. Con varias curvas, gana la más específica (empresa
+                  + módulo, luego empresa, luego solo variedad).
+                </div>
+                <div class="mc-toolbar">
+                  <div>
+                    <label for="ocVariety">Variedad</label
+                    ><select id="ocVariety"></select>
+                  </div>
+                  <div>
+                    <label for="ocCompany">Empresa</label
+                    ><select id="ocCompany"></select>
+                  </div>
+                  <div>
+                    <label for="ocModule">Módulo</label
+                    ><select id="ocModule"></select>
+                  </div>
+                  <div>
+                    <label for="ocMode">Las semanas se cuentan</label
+                    ><select id="ocMode">
+                      <option value="relative">
+                        desde la poda (mueve con la poda)
+                      </option>
+                      <option value="absolute">
+                        en semana de campaña (fija)
+                      </option>
+                    </select>
+                  </div>
+                  <label class="wish-check" style="margin: 0 0 6px"
+                    ><input type="checkbox" id="ocEnabled" checked />
+                    Activa</label
+                  >
+                </div>
+                <div class="mc-toolbar">
+                  <div>
+                    <label for="ocRealPoda"
+                      >Comparar con la curva real del Excel</label
+                    ><select id="ocRealPoda"></select>
+                  </div>
+                  <button
+                    id="ocUseReal"
+                    class="btn ghost"
+                    type="button"
+                    disabled
+                  >
+                    Partir de esa curva
+                  </button>
+                  <button id="ocAddRow" class="btn ghost" type="button">
+                    ＋ Fila
+                  </button>
+                  <button
+                    id="ocDelRow"
+                    class="btn ghost"
+                    type="button"
+                    title="Quita las filas seleccionadas (clic en la fila) o la última"
+                  >
+                    Quitar fila
+                  </button>
+                  <button id="ocNormalize" class="btn ghost" type="button">
+                    Normalizar a 100 %
+                  </button>
+                  <span id="ocSum" class="tag"></span>
+                </div>
+                <div class="mc-split">
+                  <div id="ocTable"></div>
+                  <div id="ocChart" class="chart"></div>
+                </div>
+                <div class="mc-actions">
+                  <button id="ocSave" class="btn primary" type="button">
+                    Guardar curva
+                  </button>
+                  <button
+                    id="ocDelete"
+                    class="btn danger"
+                    type="button"
+                    disabled
+                  >
+                    Eliminar
+                  </button>
+                  <span
+                    id="ocStatus"
+                    class="note"
+                    style="flex: 1 1 320px"
+                  ></span>
+                </div>
+              </div>
+              <div class="uploadgrid" style="margin-top: 14px">
+                <div class="card upload">
+                  <div class="head">
+                    <h2>Curva externa (avanzado)</h2>
+                    <button type="button" id="tplCurve" class="btn ghost">
+                      Descargar plantilla CSV
+                    </button>
+                  </div>
+                  <div class="note" style="margin-bottom: 10px">
+                    Solo para probar un escenario con una forma de curva
+                    distinta a la real del Excel. No hace falta para ver la
+                    curva del presupuesto — eso ya está arriba.
+                  </div>
+                  <div class="drop">
+                    <strong>Sube .xlsx o .csv</strong><br /><span class="sub"
+                      >La curva se normaliza automáticamente a 100%.</span
+                    >
+                    <input
+                      id="curveFile"
+                      type="file"
+                      accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    />
+                  </div>
+                  <div class="schema">
+                    Formato recomendado: <code>Empresa</code>,
+                    <code>Modulo</code> (opcional), <code>Variedad</code>,
+                    <code>Semana_Relativa</code>, <code>Porcentaje</code>. La
+                    semana relativa es el número de semanas desde la poda
+                    (0,1,2...). También se admite <code>Semana</code> absoluta.
+                  </div>
+                  <label for="curveMode">Interpretación de semana</label>
+                  <select id="curveMode">
+                    <option value="auto">Automático</option>
+                    <option value="relative">Relativa a poda</option>
+                    <option value="absolute">Semana de campaña</option>
+                  </select>
+                  <div id="curveStatus" class="status warn">
+                    Aún no se ha cargado una curva externa.
+                  </div>
+                </div>
+                <div class="card upload">
+                  <h2>Biblioteca de curvas</h2>
+                  <div class="note">
+                    Prioridad de aplicación: Empresa + Módulo + Variedad →
+                    Empresa + Variedad → Variedad. Si no existe una curva
+                    compatible, se conserva la curva original del presupuesto.
+                  </div>
+                  <div
+                    id="curveLibrary"
+                    class="curve-list"
+                    style="margin-top: 10px"
+                  ></div>
+                </div>
+              </div>
+              <div class="card panel" style="margin-top: 14px">
+                <div class="head">
+                  <h2>Vista previa de la curva seleccionada</h2>
+                  <select
+                    id="curvePreviewSelect"
+                    style="max-width: 440px"
+                  ></select>
+                </div>
+                <div id="curvePreview" class="chart"></div>
+              </div>
+            </div>
+          </section>
+          <section id="page-history" class="page hx">
+            <div class="hx-head">
+              <div class="hx-titles">
+                <span class="hx-eyebrow">Rendimiento y seguimiento</span>
+                <h2 class="hx-page-title">Histórico y Productividad</h2>
+                <p>
+                  Evolución de campañas, productividad normalizada y avance
+                  frente al presupuesto
+                </p>
+              </div>
+              <div class="hx-actions">
+                <span
+                  class="hx-source"
+                  id="hxSource"
+                  title="De dónde salen los datos de esta pantalla"
+                  >Sin datos cargados</span
+                >
+                <button
+                  class="action-export"
+                  id="exportHistory"
+                  type="button"
+                  title="Exporta a Excel: la tabla como se ve, un resumen por campaña con gráficos y los datos en filas"
+                >
+                  <span>⇩</span> Exportar a Excel
+                </button>
+                <button
+                  type="button"
+                  class="hx-primary"
+                  id="hxLoad"
+                  title="Abre «Carga de Datos»"
+                >
+                  <span>⇧</span> Cargar datos
+                </button>
+              </div>
+            </div>
+            <div class="sim-filterbar">
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Campaña</label>
+                  <div id="hCampaign"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Empresa</label>
+                  <div id="hCompany"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▦</span>
+                <div>
+                  <label>Sector</label>
+                  <div id="hSector"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Módulo</label>
+                  <div id="hModule"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">✣</span>
+                <div>
+                  <label>Variedad</label>
+                  <div id="hVariety"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Condición</label>
+                  <div id="hCondition"></div>
+                </div>
+              </div>
+              <div class="filter-box">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label>Breeder</label>
+                  <div id="hLicenciatario"></div>
+                </div>
+              </div>
+              <div class="filter-box hx-scope">
+                <span class="filter-icon">▤</span>
+                <div>
+                  <label for="hKpiCampaign">Indicadores de</label
+                  ><select id="hKpiCampaign"></select>
+                </div>
+              </div>
+            </div>
+            <div class="fstrip" id="fstripHist"></div>
+            <div class="history-kpis hx-kpis">
+              <div class="metric-card hx-kpi">
+                <span class="hx-kpi-label">Producción</span>
+                <div class="metric-copy">
+                  <strong id="hkTotal">—</strong
+                  ><small class="hx-unit">kg</small>
+                </div>
+                <span class="hx-kpi-cap" id="hkTotalCap"
+                  >Cosechado y proyectado</span
+                >
+                <div
+                  id="hkTotalSpark"
+                  class="kpi-spark"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="metric-card hx-kpi">
+                <span class="hx-kpi-label">Productividad por hectárea</span>
+                <div class="metric-copy">
+                  <strong
+                    ><span id="hkTHa">—</span>
+                    <small class="hx-unit">t/ha</small></strong
+                  >
+                </div>
+                <span class="hx-kpi-cap">Total ÷ hectáreas</span>
+                <div id="hkTHaSpark" class="kpi-spark" aria-hidden="true"></div>
+              </div>
+              <div class="metric-card hx-kpi">
+                <span class="hx-kpi-label">Productividad por planta</span>
+                <div class="metric-copy">
+                  <strong
+                    ><span id="hkKgPlt">—</span>
+                    <small class="hx-unit">kg/planta</small></strong
+                  >
+                </div>
+                <span class="hx-kpi-cap">Total ÷ plantas</span>
+                <div
+                  id="hkKgPltSpark"
+                  class="kpi-spark"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="metric-card hx-kpi variation-card">
+                <span class="hx-kpi-label"
+                  ><span class="variation-label" id="hkVarLabel"
+                    >Variación vs campaña anterior</span
+                  ></span
+                >
+                <div class="metric-copy"><strong id="hkVar">—</strong></div>
+                <span class="hx-kpi-cap" id="hkVarCap"
+                  >Kilos de la campaña</span
+                >
+                <div id="hkVarSpark" class="kpi-spark" aria-hidden="true"></div>
+              </div>
+              <div class="metric-card hx-kpi">
+                <span class="hx-kpi-label">Superficie productiva</span>
+                <div class="metric-copy">
+                  <strong
+                    ><span id="hkHa">—</span>
+                    <small class="hx-unit">ha</small></strong
+                  >
+                </div>
+                <span class="hx-kpi-cap" id="hkHaCap"
+                  >Hectáreas con producción</span
+                >
+              </div>
+              <div class="metric-card hx-kpi">
+                <span class="hx-kpi-label">Plantas productivas</span>
+                <div class="metric-copy"><strong id="hkPlants">—</strong></div>
+                <span class="hx-kpi-cap" id="hkPlantsCap"
+                  >Plantas con producción</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="hx-tabs"
+              role="tablist"
+              aria-label="Vistas de Histórico y Productividad"
+            >
+              <button
+                type="button"
+                role="tab"
+                class="hx-tab on"
+                data-hxtab="expl"
+                aria-selected="true"
+              >
+                Explorador detallado
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="hx-tab"
+                data-hxtab="vision"
+                aria-selected="false"
+              >
+                Visión ejecutiva
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="hx-tab"
+                data-hxtab="diag"
+                aria-selected="false"
+              >
+                Diagnóstico semanal
+              </button>
+              <span class="hx-tabs-note" id="hxTabNote"></span>
+            </div>
+
+            <div class="hx-pane" data-hxpane="vision">
+              <div class="hx-grid hx-g-main">
+                <div class="analytics-card curves-card hx-card">
+                  <div class="analytics-head">
+                    <div>
+                      <h3>¿Cómo se cosechó cada campaña?</h3>
+                      <p class="card-help" id="histTimeHelp">
+                        Cada línea es una campaña. Cuanto más alta está la
+                        línea, más kilos se cosecharon esa semana.
+                      </p>
+                    </div>
+                    <div class="week-control">
+                      <small>Meses que se muestran</small
+                      ><strong id="histWeekRange">—</strong>
+                    </div>
+                  </div>
+                  <div
+                    class="hg-seg"
+                    data-hgseg="time"
+                    role="group"
+                    aria-label="Forma de ver la cosecha"
+                  >
+                    <button type="button" data-v="week" aria-pressed="true">
+                      Semana a semana
+                    </button>
+                    <button type="button" data-v="accum" aria-pressed="false">
+                      Avance de la campaña
+                    </button>
+                    <button type="button" data-v="timing" aria-pressed="false">
+                      ¿Cuándo se cosecha?
+                    </button>
+                  </div>
+                  <div class="chart-tools">
+                    <span id="histUnitLabel"
+                      >Kilos cosechados por semana (kg)</span
+                    >
+                  </div>
+                  <div id="campaignChips" class="campaign-legend"></div>
+                  <p id="campaignChipsHelp" class="card-help"></p>
+                  <div id="histChart" class="chart history-chart"></div>
+                  <p id="histReading" class="reading" style="display: none"></p>
+                </div>
+
+                <div class="hx-card hx-findings">
+                  <div class="hx-card-head">
+                    <div>
+                      <h3>Hallazgos verificables</h3>
+                      <p class="hx-sub">
+                        Reglas sobre producción, presupuesto y superficie
+                      </p>
+                    </div>
+                  </div>
+                  <ul class="hx-find-list" id="hxFindings"></ul>
+                </div>
+              </div>
+              <div class="hx-grid hx-g-two">
+                <div class="hx-card">
+                  <div class="hx-card-head">
+                    <div>
+                      <h3>Productividad normalizada por módulo</h3>
+                      <p class="hx-sub" id="hxModuleSub">
+                        Ranking por t/ha, no por tamaño del módulo
+                      </p>
+                    </div>
+                    <span class="hx-unit-tag">t/ha</span>
+                  </div>
+                  <div id="hxModuleChart" class="hx-chart"></div>
+                </div>
+                <div class="card panel hist-perf hx-card">
+                  <div class="head">
+                    <div>
+                      <h2>Desempeño por campaña</h2>
+                      <p class="hx-sub">
+                        Kilos, kg por planta o t/ha de cada campaña: cosechadas,
+                        en curso y proyectadas del presupuesto
+                      </p>
+                    </div>
+                    <div
+                      class="diff-mode"
+                      role="group"
+                      aria-label="Qué medir por campaña"
+                    >
+                      <button
+                        type="button"
+                        class="diff-mode-btn on"
+                        data-histperf="kg"
+                        aria-pressed="true"
+                      >
+                        Kg
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-histperf="kgplt"
+                        aria-pressed="false"
+                      >
+                        Kg por planta
+                      </button>
+                      <button
+                        type="button"
+                        class="diff-mode-btn"
+                        data-histperf="tha"
+                        aria-pressed="false"
+                      >
+                        t/ha
+                      </button>
+                    </div>
+                  </div>
+                  <div class="perf-legend" aria-hidden="true">
+                    <span><i style="background: #8fbcae"></i>Cosechada</span
+                    ><span><i style="background: #0b5a4b"></i>En curso</span
+                    ><span
+                      ><i style="background: #f2b36b"></i>Proyección
+                      (presupuesto)</span
+                    ><span class="perf-note"
+                      >Todas las campañas, anteriores y posteriores (el filtro
+                      de Campaña no se aplica; los demás sí). Total ÷ plantas y
+                      total ÷ ha, como el acumulado de la matriz.</span
+                    >
+                  </div>
+                  <div id="histPerfChart" class="chart"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hx-pane" data-hxpane="diag">
+              <div class="hx-grid hx-g-two">
+                <div class="analytics-card donut-card hx-card">
+                  <div class="analytics-head">
+                    <div>
+                      <h3>¿Cuántos kilos se cosecharon en cada campaña?</h3>
+                      <p class="card-help" id="histKgHelp">
+                        Cada columna es una campaña. Arriba van los kilos y
+                        cuánto cambió frente a la campaña anterior.
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="hg-seg"
+                    data-hgseg="kg"
+                    role="group"
+                    aria-label="Forma de ver los kilos"
+                  >
+                    <button type="button" data-v="total" aria-pressed="true">
+                      Total
+                    </button>
+                    <button type="button" data-v="variety" aria-pressed="false">
+                      Por variedad
+                    </button>
+                  </div>
+                  <div id="campaignBars" class="chart-bars"></div>
+                  <p
+                    id="campaignBarsNote"
+                    class="reading"
+                    style="display: none"
+                  ></p>
+                </div>
+
+                <div class="analytics-card productivity-card hx-card">
+                  <div class="analytics-head">
+                    <div>
+                      <h3>¿Cuánto rinde cada hectárea?</h3>
+                      <p class="card-help">
+                        Columnas: hectáreas que se cosecharon. Línea: toneladas
+                        por hectárea (t/ha), cuántas toneladas da cada hectárea
+                        en la campaña.
+                      </p>
+                    </div>
+                  </div>
+                  <div id="productivitySummary" class="summary-stack"></div>
+                  <div id="histRendChart" class="chart-bars"></div>
+                  <p
+                    id="histRendNote"
+                    class="reading"
+                    style="display: none"
+                  ></p>
+                </div>
+
+                <div class="analytics-card hx-card">
+                  <div class="analytics-head">
+                    <div>
+                      <h3>¿Qué variedad rinde más?</h3>
+                      <p class="card-help">
+                        Toneladas por hectárea de cada variedad en la campaña
+                        que elijas. La línea marca el promedio de esa campaña.
+                      </p>
+                    </div>
+                    <div class="hg-pick">
+                      <label for="histVarCamp">Campaña</label
+                      ><select id="histVarCamp"></select>
+                    </div>
+                  </div>
+                  <div id="histVarChart" class="chart-bars"></div>
+                  <p id="histVarNote" class="reading" style="display: none"></p>
+                </div>
+
+                <div class="analytics-card hx-card">
+                  <div class="analytics-head">
+                    <div>
+                      <h3>¿Qué tan fuerte es el pico de la cosecha?</h3>
+                      <p class="card-help">
+                        Kilos de la semana más alta de cada campaña: es lo que
+                        más exige a la cosecha, el empaque y el transporte en
+                        una sola semana.
+                      </p>
+                    </div>
+                  </div>
+                  <div id="histPeakChart" class="chart-bars"></div>
+                  <p
+                    id="histPeakNote"
+                    class="reading"
+                    style="display: none"
+                  ></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hx-pane on" data-hxpane="expl">
+              <div class="matrix-card">
+                <div class="matrix-card-head">
+                  <div class="matrix-title-wrap">
+                    <span class="matrix-title-icon">⌘</span>
+                    <h2 id="prodTitle">
+                      Histórico de productividad por módulo y variedad
+                    </h2>
+                    <span class="source-badge"
+                      >Incluye datos de "Histórico Cosecha" + cargas
+                      adicionales</span
+                    >
+                  </div>
+                  <div class="matrix-actions">
+                    <button
+                      type="button"
+                      id="prodExpandAll"
+                      class="matrix-icon-btn"
+                      title="Desglosar o contraer todas las campañas: Poda, Sem. de campaña y Condición, como en el Excel de presupuesto"
+                      aria-label="Desglosar todas las campañas"
+                    >
+                      + Desglose
+                    </button>
+                    <button
+                      type="button"
+                      class="matrix-icon-btn zoom-btn"
+                      data-zoom="matrix"
+                      title="Ver en una ventana grande"
+                      aria-label="Ver en una ventana grande"
+                    >
+                      ⛶
+                    </button>
+                  </div>
+                </div>
+
+                <div id="prodMatrixBody" class="prod-matrix-body">
+                  <div id="prodExcelNote" class="prod-excel-note" hidden></div>
+                  <div id="prodOtrosNote" class="prod-cond-legend" hidden></div>
+                  <div id="prodCondLegend" class="prod-cond-legend" hidden>
+                    <b>Bloques que cambian de condición:</b>
+                    <span class="cchip conv">Convencional</span>
+                    <span class="cchip org">Orgánico</span>
+                    la columna Condición dice en qué campañas fue cada una y el
+                    borde de color de cada campaña (kg, t/ha, kg/Plt y Edad) lo
+                    marca.
+                  </div>
+                  <div class="prod-matrix-wrap">
+                    <table class="prod-matrix" id="prodMatrix">
+                      <colgroup id="prodCols"></colgroup>
+                      <thead id="prodHead"></thead>
+                      <tbody id="prodBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="hx-foot">
+              <span
+                >Referencias · Histórico y Productividad · Unidad base:
+                kilogramos (t/ha = toneladas ÷ hectáreas)</span
+              ><span
+                >Histórico: cosecha real por semana · Campañas posteriores:
+                presupuesto cargado</span
+              >
+            </p>
+          </section>
+
+          <section id="page-forecast" class="page fc" aria-label="Forecast Arándano">
+            <div class="card panel fc-toolbar">
+              <div class="fc-toolbar-meta">
+                <span id="fcSourceBadge" class="tag fc-source-badge"
+                  >Parquet · Forecast Arándano</span
+                >
+                <span id="fcHorizonTag" class="tag fc-horizon-tag"
+                  >Comercial · 25/26 a 33/34 (9 campañas)</span
+                >
+              </div>
+              <div class="fc-toolbar-actions">
+                <button
+                  type="button"
+                  id="fcHorizonBtn"
+                  class="btn ghost fc-toggle-btn"
+                  aria-pressed="false"
+                  title="Expandir o contraer el horizonte de campañas (33/34 vs 39/40)"
+                >
+                  Ver hasta 39/40 (15 camp.)
+                </button>
+                <button
+                  type="button"
+                  id="fcQaliToggle"
+                  class="btn ghost fc-toggle-btn active"
+                  aria-pressed="true"
+                  title="Incluir o excluir el proyecto opcional Qali (187 ha)"
+                >
+                  Qali (187 ha): Incluido
+                </button>
+                <button
+                  type="button"
+                  id="fcClearFilters"
+                  class="btn ghost"
+                  title="Restablecer todos los filtros del Forecast"
+                >
+                  Limpiar filtros
+                </button>
+                <button
+                  type="button"
+                  id="fcExportBtn"
+                  class="btn primary"
+                  title="Exportar resumen, matriz, parámetros ENOS y alertas a Excel (.xlsx)"
+                >
+                  <svg class="ico" aria-hidden="true">
+                    <use href="#i-download" />
+                  </svg>
+                  Exportar Excel
+                </button>
+              </div>
+            </div>
+
+            <div class="card panel fc-filters" role="region" aria-label="Filtros de Forecast Arándano">
+              <div class="fc-field">
+                <label for="fcFundo">Fundo</label>
+                <select id="fcFundo">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+              <div class="fc-field">
+                <label for="fcCondicion">Condición</label>
+                <select id="fcCondicion">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+              <div class="fc-field">
+                <label for="fcVariedad">Variedad</label>
+                <select id="fcVariedad">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+              <div class="fc-field">
+                <label for="fcLicenciatario">Licenciatario</label>
+                <select id="fcLicenciatario">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+              <div class="fc-field">
+                <label for="fcModulo">Módulo</label>
+                <select id="fcModulo">
+                  <option value="">Todos</option>
+                </select>
+              </div>
+              <div class="fc-field">
+                <label for="fcEnos">Fase ENOS</label>
+                <select id="fcEnos">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="fcSimBanner" class="fcs-sim-banner" hidden role="status" aria-live="polite"></div>
+
+            <div class="kpis fc-kpis" role="region" aria-label="Indicadores clave de Forecast">
+              <div class="card kpi fc-kpi">
+                <small>Volumen acumulado</small>
+                <strong id="fcKpiTotalT">—</strong>
+                <span id="fcKpiTotalSub" class="fc-kpi-sub">Cargando…</span>
+              </div>
+              <div class="card kpi fc-kpi">
+                <small>Pico anual</small>
+                <strong id="fcKpiPeakT">—</strong>
+                <span id="fcKpiPeakSub" class="fc-kpi-sub">—</span>
+              </div>
+              <div class="card kpi fc-kpi">
+                <small>Superficie final</small>
+                <strong id="fcKpiHaFin">—</strong>
+                <span id="fcKpiHaSub" class="fc-kpi-sub">—</span>
+              </div>
+              <div class="card kpi fc-kpi">
+                <small>Rendimiento medio</small>
+                <strong id="fcKpiTha">—</strong>
+                <span id="fcKpiKplSub" class="fc-kpi-sub">—</span>
+              </div>
+              <div class="card kpi fc-kpi">
+                <small>Cobertura Wish List</small>
+                <strong id="fcKpiWlPct">—</strong>
+                <span id="fcKpiWlSub" class="fc-kpi-sub">—</span>
+              </div>
+            </div>
+
+            <div class="fc-nav-row">
+              <div class="fc-subtabs" role="tablist" aria-label="Vistas de Forecast Arándano">
+                <button
+                  type="button"
+                  class="fc-subtab active"
+                  role="tab"
+                  aria-selected="true"
+                  data-fctab="resumen"
+                >
+                  Resumen Plurianual
+                </button>
+                <button
+                  type="button"
+                  class="fc-subtab"
+                  role="tab"
+                  aria-selected="false"
+                  data-fctab="matriz"
+                >
+                  Matriz Forecast
+                </button>
+                <button
+                  type="button"
+                  class="fc-subtab"
+                  role="tab"
+                  aria-selected="false"
+                  data-fctab="rend"
+                >
+                  Rendimientos y Clima (ENOS)
+                </button>
+                <button
+                  type="button"
+                  class="fc-subtab"
+                  role="tab"
+                  aria-selected="false"
+                  data-fctab="semanal"
+                >
+                  Distribución Semanal y Alertas
+                  <span id="fcAlertCount" class="fc-alert-pill" hidden>0</span>
+                </button>
+                <button
+                  type="button"
+                  class="fc-subtab"
+                  role="tab"
+                  aria-selected="false"
+                  data-fctab="generador"
+                  hidden
+                >
+                  Generador Catastral
+                </button>
+                <button
+                  type="button"
+                  class="fc-subtab"
+                  role="tab"
+                  aria-selected="false"
+                  data-fctab="cortes"
+                >
+                  Cortes y Puente
+                </button>
+              </div>
+              <div id="fcSimModeDock" class="fcs-mode-dock"></div>
+            </div>
+
+            <!-- PANE 1: RESUMEN PLURIANUAL -->
+            <div class="fc-pane on" data-fcpane="resumen" role="tabpanel">
+              <div class="fc-charts-grid">
+                <div class="card panel fc-chart-card">
+                  <div class="head">
+                    <h2>Oferta Anual (ACP + Qali) vs Wish List Comercial</h2>
+                    <span class="tag">Sin doble conteo</span>
+                  </div>
+                  <div id="fcChartAnnual" class="fc-chart-box"></div>
+                </div>
+                <div class="card panel fc-chart-card">
+                  <div class="head">
+                    <h2>Evolución de Superficie (ha) por Variedad</h2>
+                    <span class="tag">Recambio varietal</span>
+                  </div>
+                  <div id="fcChartHaVar" class="fc-chart-box"></div>
+                </div>
+              </div>
+              <div class="card panel fc-enos-panel">
+                <div class="head">
+                  <h2>Escenario Climático ENOS y Volumen por Campaña</h2>
+                  <span class="tag">Solo cultivo: Arándano</span>
+                </div>
+                <div id="fcEnosStrip" class="fc-enos-strip"></div>
+              </div>
+            </div>
+
+            <!-- PANE 2: MATRIZ FORECAST -->
+            <div class="fc-pane" data-fcpane="matriz" role="tabpanel">
+              <div class="card panel">
+                <div class="fc-pane-head">
+                  <h2>Matriz Forecast Arándano (HA · T · T/HA · KG/PLT)</h2>
+                  <div class="fc-matrix-tools">
+                    <button
+                      type="button"
+                      id="fcMatrixToggleGroups"
+                      class="btn ghost fc-mini-btn"
+                      title="Contraer o expandir todos los bloques para ver solo subtotales por Fundo y Condición"
+                    >
+                      Solo subtotales
+                    </button>
+                    <label for="fcMatrixSearch" class="sr-only">Buscar en matriz</label>
+                    <input
+                      id="fcMatrixSearch"
+                      type="text"
+                      class="fc-search-input"
+                      placeholder="Buscar fundo, módulo, variedad o licenciatario…"
+                    />
+                    <span id="fcMatrixCount" class="fc-count-lbl"></span>
+                  </div>
+                </div>
+                <div id="fcMatrixTable" class="fc-excel-wrap"></div>
+              </div>
+            </div>
+
+            <!-- PANE 3: RENDIMIENTOS Y CLIMA (ENOS) -->
+            <div class="fc-pane" data-fcpane="rend" role="tabpanel">
+              <div class="card panel" style="margin-bottom: 12px">
+                <div class="fc-pane-head">
+                  <h2>Cuadro de Rendimientos por Bloque y Campaña</h2>
+                  <span class="tag">Formato Excel · KG/PLT · T/HA · TONELADAS · AÑO</span>
+                </div>
+                <div id="fcRendTable" class="fc-excel-wrap"></div>
+              </div>
+
+              <div id="fcHoja4Card" class="card panel">
+                <div class="fc-pane-head" style="margin-bottom: 8px">
+                  <div>
+                    <h2>Parámetros de Maduración y Factores ENOS (Hoja4 · Q:AB + Mix)</h2>
+                    <p class="fcs-h4-note">11 perfiles × 3 años (10 de Hoja4 Q:AB + Mix de Variedades). Las variedades sin fila propia presentes en campaña actual o anteriores usan «Mix de Variedades» (100% / 80% / 70% / 60% / 110%); las futuras (p. ej. Apex ACP) heredan «Nueva Variedad».</p>
+                  </div>
+                  <div class="fcs-h4-actions">
+                    <button type="button" id="fcHoja4EditBtn" class="btn ghost fc-mini-btn" aria-pressed="false" hidden>Editar parámetros Hoja4</button>
+                    <button type="button" id="fcHoja4ResetBtn" class="btn ghost fc-mini-btn fcp-btn-danger" hidden>Restaurar Hoja4</button>
+                  </div>
+                </div>
+                <div class="fc-excel-wrap fc-param-wrap">
+                  <table class="fc-xl-table fc-param-table">
+                    <thead>
+                      <tr>
+                        <th rowspan="2" class="fc-th-left">VARIEDAD</th>
+                        <th rowspan="2" class="fc-th-center">AÑO</th>
+                        <th rowspan="2">PLANTAS/HA</th>
+                        <th colspan="2" class="fc-th-group-conv">CONVENCIONAL</th>
+                        <th colspan="2" class="fc-th-group-org">ORGÁNICO</th>
+                        <th colspan="5" class="fc-th-group-enos">MULTIPLICADORES CLIMÁTICOS ENOS</th>
+                      </tr>
+                      <tr>
+                        <th class="fc-th-sub-conv">KG/PLT</th>
+                        <th class="fc-th-sub-conv">T/HA</th>
+                        <th class="fc-th-sub-org">KG/PLT</th>
+                        <th class="fc-th-sub-org">T/HA</th>
+                        <th class="fc-enos-h-neutro">NEUTRO</th>
+                        <th class="fc-enos-h-nino-mod">NIÑO MOD.</th>
+                        <th class="fc-enos-h-nino-f">NIÑO FUERTE</th>
+                        <th class="fc-enos-h-nino-mf">NIÑO MUY F.</th>
+                        <th class="fc-enos-h-nina">NIÑA FUERTE / MUY F.</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fcParamEnosBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 4: DISTRIBUCIÓN SEMANAL Y ALERTAS -->
+            <div class="fc-pane" data-fcpane="semanal" role="tabpanel">
+              <div class="card panel" style="margin-bottom: 12px">
+                <div class="fc-pane-head">
+                  <div class="fc-sem-left">
+                    <h2>Distribución Semanal de Oferta vs Wish List</h2>
+                    <p id="fcSemWlNote" class="fc-sem-note"></p>
+                  </div>
+                  <div class="fc-sem-ctrl">
+                    <label for="fcSemCamp">Campaña</label>
+                    <select id="fcSemCamp"></select>
+                  </div>
+                </div>
+                <div id="fcChartWeekly" class="fc-chart-box fc-chart-weekly"></div>
+              </div>
+
+              <div class="card panel">
+                <div class="head" style="margin-bottom: 10px">
+                  <h2>Auditoría y Hallazgos del Excel Fuente (para Supervisor)</h2>
+                  <span class="tag">Referencia exacta de hoja / fila / celda</span>
+                </div>
+                <div id="fcAlertsList" class="fc-alerts-list"></div>
+              </div>
+            </div>
+
+            <!-- PANE 5: GENERADOR PLURIANUAL DESDE CATASTRO (oculto temporalmente) -->
+            <div class="fc-pane" data-fcpane="generador" role="tabpanel" hidden>
+              <div id="fcGeneradorRoot"></div>
+            </div>
+
+            <!-- PANE 6: CORTES ACUMULATIVOS Y PUENTE PROCESO -> FORECAST -->
+            <div class="fc-pane" data-fcpane="cortes" role="tabpanel">
+              <div id="fcCortesRoot"></div>
+            </div>
+
+            <p class="hx-foot">
+              <span
+                >Forecast Arándano · 5 Parquets acumulativos fijos (zstd) y SQLite propio · Puente de publicación desde Escenarios</span
+              ><span
+                >Solo cultivo Arándano · Opcional Qali (187 ha) conmutable</span
+              >
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="data-drawer" id="dataDrawer" aria-hidden="true">
+      <div class="drawer-head">
+        <strong>Carga de Datos</strong
+        ><button id="closeDrawer" type="button" aria-label="Cerrar Carga de Datos">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="hist-bd" id="datosBd" hidden>
+          <span class="hist-bd-dot" aria-hidden="true"></span>
+          <span class="hist-bd-txt" id="datosBdTxt"></span>
+          <button
+            type="button"
+            class="btn ghost"
+            id="datosBdBtn"
+            title="Vuelve a leer el presupuesto que el servidor tiene en su base"
+          >
+            Recargar
+          </button>
+        </div>
+        <div class="versiones-bd" id="versionesBd" hidden>
+          <h3>Versiones de la base</h3>
+          <p class="drawer-note">
+            Copias en parquet de lo cargado: se guarda una sola cuando termina
+            cada carga. Vuelve a una versión o elimínala si una carga vino con
+            un error. Tus escenarios y precios no se tocan.
+          </p>
+          <div class="versiones-nueva">
+            <input
+              id="versionNombre"
+              type="text"
+              maxlength="80"
+              placeholder="Nombre, p. ej. Ppto Nov 27/28"
+              aria-label="Nombre de la versión"
+            />
+            <button id="versionGuardar" type="button" class="btn ghost">
+              Guardar versión
+            </button>
+          </div>
+          <p class="versiones-msg" id="versionesMsg" aria-live="polite"></p>
+          <ul class="versiones-lista" id="versionesLista"></ul>
+        </div>
+        <h3 style="margin-top: 18px">Presupuesto</h3>
+        <p class="drawer-note">
+          El presupuesto se lee de la base del servidor: se lee solo al abrir y
+          se vuelve a leer con «Recargar». Los Excel de <code>archivos/</code>
+          solo entran a la base cuando se pide (<code>cargar_datos.py</code>);
+          abrir el servidor no los carga.
+        </p>
+        <button id="restoreBudget" class="btn ghost" type="button">
+          Borrar datos cargados
+        </button>
+        <div id="budgetStatus" class="status err">
+          Sin presupuesto cargado. Se lee de la base del servidor al abrir la
+          página.
+        </div>
+        <div
+          id="budgetSummary"
+          class="note"
+          style="margin-top: 8px; display: none"
+        ></div>
+        <p class="drawer-note">
+          Opcional: agrega una columna "Sector" dentro de la Tabla de
+          "Programacion" para activar el filtro Sector en Escenarios, Gantt e
+          Histórico (sin esa columna el filtro queda vacío).
+        </p>
+
+        <h3 style="margin-top: 18px">Fechas de siembra (edad de la planta)</h3>
+        <p class="sub" style="margin: 0 0 8px">
+          Las fechas se leen de la base del servidor (se cargan solas al abrir y
+          se actualizan con «Recargar»).
+        </p>
+        <div id="sowingStatus" class="status warn">
+          Sin fechas de siembra cargadas.
+        </div>
+        <p class="drawer-note">
+          La <b>Edad</b> del cuadro de Histórico (una por cada campaña) son los
+          años entre la fecha de siembra y el 1 de mayo del año en que empieza
+          esa campaña (toda campaña empieza el 1 de mayo). Se une por Fundo +
+          Módulo + Variedad; sin fecha en la base, o sembrada después del 1 de
+          mayo, muestra «—». Se guarda en este navegador.
+        </p>
+
+        <h3 style="margin-top: 18px">
+          Matriz de semanas óptimas de poda (kg del Wish List)
+        </h3>
+        <p class="sub" style="margin: 0 0 8px">
+          La matriz se lee de la base del servidor (se carga sola al abrir y se
+          actualiza con «Recargar»); se edita en «Matriz y Curvas».
+        </p>
+        <div id="podaMatrixStatus" class="status warn">
+          Sin matriz de poda cargada.
+        </div>
+        <p class="drawer-note">
+          Cada número es el factor de rendimiento de podar esa variedad esa
+          semana (1,00 = la semana óptima; se usa «Año Neutral», como el Excel
+          del presupuesto). Es automático: en «Escenarios y Wish List», al mover
+          una poda, los kg (y con ellos el ingreso) se calculan con el kg/planta
+          del Excel × el factor de la poda nueva (igual que el F-PYA original;
+          sin mover la poda y con año neutral quedan los del Excel). Una
+          variedad o semana que no esté en la matriz no cambia los kg. Se guarda
+          en este navegador.
+        </p>
+
+        <h3 style="margin-top: 18px">Detalle del Excel de presupuesto</h3>
+        <p class="sub" style="margin: 0 0 8px">
+          Se lee de la base del servidor (hoja «Histórico Cosecha» del F-PYA.001
+          de la carpeta «archivos»). Sirve para el desglose «+» de Histórico:
+          muestra Poda, Sem. de campaña y Condición al lado y marca en rojo los
+          kg que no cuadran con los del dashboard. No cambia ningún cálculo.
+        </p>
+
+        <h3 style="margin-top: 18px">Histórico de cosecha</h3>
+        <p class="sub" style="margin: 0 0 8px">
+          El histórico se lee de la base del servidor (se lee solo al abrir y
+          se actualiza con «Recargar»); también se ve en la barra de la pantalla
+          Histórico.
+        </p>
+        <div id="histStatus" class="status warn">
+          Sin histórico de cosecha cargado.
+        </div>
+        <div class="hist-bd" id="histBd" hidden>
+          <span class="hist-bd-dot" aria-hidden="true"></span>
+          <span class="hist-bd-txt" id="histBdTxt"></span>
+          <select
+            id="histBdSel"
+            class="cmp-sel"
+            aria-label="Base de datos del histórico"
+            hidden
+          ></select>
+          <button
+            type="button"
+            class="btn ghost"
+            id="histBdBtn"
+            title="Vuelve a leer la base de la carpeta local"
+          >
+            Recargar
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="fcSimDrawerBackdrop" class="fcs-drawer-backdrop" hidden></div>
+    <aside
+      id="fcSimDrawer"
+      class="fcs-drawer"
+      aria-hidden="true"
+      aria-label="Simulador Estratégico de Forecast"
+    ></aside>
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <div id="versionesDifModal" class="modal-overlay" hidden>
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="vdTitle"
+      >
+        <div class="modal-head">
+          <strong id="vdTitle">Diferencias con la versión</strong>
+        </div>
+        <div class="modal-body">
+          <div id="vdResumen"></div>
+          <div id="vdTabla"></div>
+        </div>
+        <div class="modal-foot">
+          <button id="vdExcel" class="btn ghost" type="button">
+            Exportar a Excel
+          </button>
+          <button id="vdCerrar" class="btn primary" type="button">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="fcSimConfirmModal" class="modal-overlay" hidden>
+      <div
+        class="modal-box fcs-confirm-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fcSimConfirmTitle"
+      >
+        <div class="modal-head">
+          <strong id="fcSimConfirmTitle">Volver a Vista Oficial</strong>
+        </div>
+        <div id="fcSimConfirmBody" class="modal-body"></div>
+        <div id="fcSimConfirmFoot" class="modal-foot fcs-modal-foot">
+          <button id="fcSimConfirmCancel" class="btn ghost" type="button">
+            Seguir simulando
+          </button>
+          <button id="fcSimConfirmOk" class="btn primary" type="button">
+            Descartar y volver a Oficial
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dataQualityModal" class="modal-overlay" hidden>
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dqmTitle"
+      >
+        <div class="modal-head">
+          <strong id="dqmTitle">Revisión de datos del presupuesto</strong>
+        </div>
+        <div id="dqmBody" class="modal-body"></div>
+        <div class="modal-foot">
+          <button id="dqmClose" class="btn primary" type="button">
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ventana de ampliación (matriz del Histórico y gráficos de «Escenarios y Wish List»): el botón ⛶ de cada bloque pasa aquí ESE bloque con
+       sus controles y lo devuelve al cerrar (app.js, openZoom). Los bloques llevan id: prodMatrixBody, zoomSim (con scenPanel al lado), simTabEdit, simTabGantt, simTabWeek. -->
+    <div id="zoomModal" class="modal-overlay" hidden>
+      <div
+        class="modal-box zoom-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="zoomTitle"
+      >
+        <div class="modal-head zoom-head">
+          <div class="zoom-head-main">
+            <strong id="zoomTitle"></strong><small id="zoomFilters"></small>
+          </div>
+          <div id="zoomTabs" class="zoom-tabs" role="tablist"></div>
+          <div id="zoomExtras" class="zoom-extras"></div>
+          <button
+            id="zoomClose"
+            type="button"
+            class="matrix-icon-btn"
+            title="Cerrar (Esc)"
+            aria-label="Cerrar"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="zoomBody" class="zoom-body"></div>
+      </div>
+    </div>
+
+    <script src="almacen.js?v=3"></script>
+    <script src="trabajoBD.js?v=5"></script>
+    <script src="echarts.min.js"></script>
+    <script src="tabulator.min.js"></script>
+    <script src="notificaciones.js?v=4"></script>
+    <script src="filtros.js?v=18"></script>
+    <script src="yieldFallback.js?v=3"></script>
+    <script src="calendario.js?v=10"></script>
+    <script src="escenario.js?v=214"></script>
+    <script src="matrizPoda.js?v=27"></script>
+    <script src="matrizCurvas.js?v=17"></script>
+    <script src="exportarExcel.js?v=7"></script>
+    <script src="exportaciones.js?v=47"></script>
+    <script src="wishlist.js?v=61"></script>
+    <script src="compactar.js?v=4"></script>
+    <script src="podasReal.js?v=4"></script>
+    <script src="gantt.js?v=79"></script>
+    <script src="forecastBD.js?v=8"></script>
+    <script src="forecastMotor.js?v=8"></script>
+    <script src="forecastEscenario.js?v=7"></script>
+    <script src="forecastSimulador.js?v=8"></script>
+    <script src="forecastGenerador.js?v=2"></script>
+    <script src="forecast.js?v=18"></script>
+    <script src="forecastPuente.js?v=11"></script>
+    <script>
+      /* app.js arranca cuando el almacén (IndexedDB) ya leyó los datos guardados y, con servidor, escenarios y precios ya se pusieron de acuerdo con la base (trabajoBD.js).
+         Los 4 módulos se precargan en paralelo desde <head>; tras historicoVista.js, historicoBD y datosBD arrancan en paralelo. */
+      function _loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var el = document.createElement("script");
+          el.src = src;
+          el.onload = resolve;
+          el.onerror = reject;
+          document.body.appendChild(el);
+        });
+      }
+      BigStore.ready
+        .then(function () {
+          return TrabajoBD.sincronizar().catch(function () {});
+        })
+        .then(function () {
+          return _loadScript("app.js?v=211");
+        })
+        .then(function () {
+          return _loadScript("historicoVista.js?v=8");
+        })
+        .then(function () {
+          return Promise.all([
+            _loadScript("historicoBD.js?v=6"),
+            _loadScript("datosBD.js?v=7"),
+            _loadScript("versionesBD.js?v=9"),
+          ]);
+        });
+    </script>
+  </body>
+</html>

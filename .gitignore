@@ -1,0 +1,28 @@
+# Entorno Python embebido y cachés
+python_portable/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos Excel fuente, respaldos locales y temporales SQLite
+archivos/
+datos/*.xlsx
+datos/respaldo/
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Herramientas locales / skills / telemetría de linting
+SKILLS/
+.aislop/
+
+# Variables de entorno y temporales del sistema
+.env
+.env.*
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
