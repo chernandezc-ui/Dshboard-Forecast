@@ -613,6 +613,21 @@ class DevHTTPRequestHandler(SimpleHTTPRequestHandler):
                     return responder_json(self, 404, {'error': 'No hay archivos Parquet de Forecast Arándano en datos/forecast/. Ejecuta forecast_arandano.py --excel <archivo>.'})
                 return responder_json(self, 200, datos)
 
+            # GET /api/forecast/exportar-xlsx[?corte_id=...]
+            if metodo == 'GET' and partes == ['exportar-xlsx']:
+                if forecast_cortes is None:
+                    return responder_json(self, 501, {'error': 'Falta pyarrow para exportar cortes Parquet.'})
+                corte_id = qs.get('corte_id', [None])[0]
+                contenido, nombre_xlsx = forecast_cortes.exportar_corte_xlsx(corte_id=corte_id)
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                self.send_header('Content-Disposition', f'attachment; filename="{nombre_xlsx}"')
+                self.send_header('Content-Length', str(len(contenido)))
+                self.send_header('Cache-Control', 'no-store')
+                self.end_headers()
+                self.wfile.write(contenido)
+                return
+
             # Escenarios estratégicos de Forecast (Fase 2 · sin dependencia de pyarrow)
             if partes and partes[0] == 'escenarios':
                 if metodo == 'GET' and len(partes) == 1:
@@ -690,6 +705,27 @@ class DevHTTPRequestHandler(SimpleHTTPRequestHandler):
                         res = forecast_cortes.aplicar_generador(cuerpo)
                     return responder_json(self, 200, res)
                 return responder_json(self, 404, {'error': 'Ruta desconocida de Catastro / Generador.'})
+
+            # Editor Directo de Datos (100% navegador -> nuevo corte Parquet + SQLite sin Excel)
+            if partes == ['editor', 'guardar'] and metodo == 'POST':
+                if forecast_cortes is None:
+                    return responder_json(self, 501, {'error': 'Falta pyarrow para guardar cortes Parquet.'})
+                if self.rechaza_escritura():
+                    return
+                lim_ed = 4 * 1024 * 1024
+                try:
+                    raw_cl = self.headers.get('Content-Length')
+                    largo_ed = int(raw_cl) if raw_cl is not None and raw_cl != '' else 0
+                except ValueError:
+                    return responder_json(self, 400, {'error': 'Content-Length inválido.'})
+                if largo_ed < 0:
+                    return responder_json(self, 400, {'error': 'Content-Length inválido.'})
+                if largo_ed > lim_ed:
+                    return responder_json(self, 413, {'error': 'El paquete de ediciones excede el límite permitido (4 MB).'})
+                cuerpo_ed = self.leer_json(limite=lim_ed)
+                with forecast_cortes.operacion():
+                    res = forecast_cortes.aplicar_editor_directo(cuerpo_ed)
+                return responder_json(self, 200, res)
 
             if forecast_cortes is None:
                 return responder_json(self, 501, {'error': 'Falta pyarrow para gestionar cortes Parquet de Forecast Arándano (pip install pyarrow).'})

@@ -219,27 +219,23 @@ function ganttBase(r) {
   return r.base_prune != null ? normalizeWeek(r.base_prune) : null;
 }
 
-// Contexto de cortes en modo «Solo estos cortes» para el Gantt de poda (versionesBD.js).
-function ganttCampsFiltro() {
-  const sel = typeof getFilterValue === "function" ? getFilterValue("campaign") : null;
-  if (sel && sel.size) return [...sel];
-  return typeof viewCamps === "function" ? viewCamps() : [];
-}
-function ganttCorteCtx() {
-  if (typeof Versiones === "undefined" || !Versiones.contextoCortes) return null;
-  const ctx = Versiones.contextoCortes(ganttCampsFiltro());
-  return ctx && ctx.solo ? ctx : null;
-}
-
-// Presupuesto del Gantt editable: el del Excel, el corte de referencia en modo «Solo estos cortes», o el escenario elegido como presupuesto (estrella).
+// Color base del Gantt editable: si el usuario ocultó «Presupuesto» en «Comparar», usa el color del escenario activo/actual
+// para que el Gantt coincida con el escenario que está viendo y editando en Escenarios.
 const ganttBaseColor = () => {
-  const vc = ganttCorteCtx();
-  if (vc) return vc.ref.color || PPTO_COLOR;
+  if (
+    typeof WISH_UI !== "undefined" &&
+    WISH_UI?.cmpHide?.has("base") &&
+    typeof currentScenarioColor === "function"
+  ) {
+    const hi = state.highlightScenario
+      ? state.scenarios.find((s) => s.id === state.highlightScenario)
+      : null;
+    return (hi && hi.color) || currentScenarioColor();
+  }
   const b = typeof baseScenario === "function" ? baseScenario() : null;
   return b ? b.color || PPTO_COLOR : PPTO_COLOR;
 };
 const ganttBaseOv = () => {
-  if (ganttCorteCtx()) return null;
   const b = typeof baseScenario === "function" ? baseScenario() : null;
   return b ? b.overrides || {} : null;
 };
@@ -329,15 +325,6 @@ function ganttMatrixTip(r, week, vsWeek) {
 // En el Gantt editable (edit) los guardados que se dibujan los elige el propio Gantt (GANTT_EDIT_UI.scen; sin elegir, los mismos del gráfico) y, con
 // el actual también entra cuando solo tiene ajustes de kg/planta, y cada escenario dibuja una fila «↳ +0» en los bloques que no mueve.
 function ganttSeries(edit = false) {
-  const vc = ganttCorteCtx();
-  if (vc) {
-    return vc.comparados.map((ct) => ({
-      id: `__corte__:${ct.id}`,
-      name: ct.nombre,
-      color: ct.color,
-      overrides: ct.overrides,
-    }));
-  }
   const out = [];
   const ed = state.editingScenarioId
     ? state.scenarios.find((s) => s.id === state.editingScenarioId)
@@ -395,11 +382,6 @@ function ganttSeries(edit = false) {
       years: PodasReal.anios(),
       yearsEnd: PodasReal.aniosFin(),
     }); // la poda ejecutada, para comparar con el presupuesto
-  if (typeof Versiones !== "undefined" && Versiones.seriesGanttOverlay) {
-    Versiones.seriesGanttOverlay(ganttCampsFiltro()).forEach((sr) =>
-      out.push(sr),
-    );
-  }
   return out;
 }
 
@@ -1394,7 +1376,8 @@ function ganttDrawCtx(model, ctx) {
 // [fila, columna, color, texto, tooltip, columna final, ¿se puede mover?]
 function ganttCellData(items, edit) {
   const cellData = [];
-  const sinPpto = WISH_UI.cmpHide.has("base"); // casilla «Presupuesto» de «Comparar» sin marcar: no se dibuja la poda del presupuesto (la poda real sí)
+  // En el Gantt editable las barras SIEMPRE se dibujan para poder mover podas (si «Presupuesto» está oculto en Comparar, toman el color del escenario).
+  const sinPpto = !edit && typeof WISH_UI !== "undefined" && !!WISH_UI?.cmpHide?.has("base");
   items.forEach((it, i) => {
     const ed = edit && it.editable ? 1 : 0;
     if (it.kind === "base") {
@@ -1648,25 +1631,9 @@ function ganttRenderGroupLabels(c) {
       Math.min(api.coord([0, endOf[i]])[1] + h / 2, api.getHeight() - 8) - top; // lo que se ve del grupo
     const fullH = (endOf[i] - ownerIdx[i] + 1) * h; // el grupo entero: de él sale el tamaño, para que no se encoja al desplazar
     const small = 11 * z * lay.fz;
-    const fit = (str, avail) =>
-      avail / (Math.max(String(str).length, 2) * 0.78); // tamaño con el que el texto cabe en su columna sin pasar a la de al lado
-    const size = (ratio, cap, str, avail) =>
-      Math.max(
-        small,
-        Math.min(fullH * ratio, cap * z, fit(str, avail), visH * 0.85),
-      );
-    const mod = size(
-      0.4,
-      28,
-      owner.module,
-      lay.x.variety - lay.x.module - 6 * z,
-    );
-    const co = size(
-      0.26,
-      16,
-      owner.company,
-      lay.x.module - lay.x.company - 4 * z,
-    );
+    // Tipografía uniforme para empresa y módulo (desactivado el escalado gigante de módulos en grupos altos)
+    const mod = small;
+    const co = small;
     const grey = owner.dim ? "#8b96a1" : null; // gris solo en las filas de poda real ya hecha
     const y = top + visH / 2;
     return {
@@ -1676,7 +1643,7 @@ function ganttRenderGroupLabels(c) {
           String(owner.company),
           lay.x.company,
           co,
-          co > small * 1.15 ? 600 : 400,
+          400,
           grey || "#51645c",
           y,
         ),
@@ -1684,7 +1651,7 @@ function ganttRenderGroupLabels(c) {
           String(owner.module),
           lay.x.module,
           mod,
-          mod > small * 1.15 ? 700 : 400,
+          600,
           grey || "#17332b",
           y,
         ),
@@ -2210,23 +2177,21 @@ function ganttEditResetUndo() {
 // El Gantt editable tal como se ve en pantalla: { model, rowsView, canEdit }. Lo usan la pantalla (renderGanttEdit) y la exportación a Excel (exportaciones.js).
 function ganttEditModel() {
   const ui = GANTT_EDIT_UI;
-  const vc = ganttCorteCtx();
-  const srcRows = vc ? vc.ref.rows : rows;
-  const canEdit = vc ? false : editGridIsFilterActive();
-  const fr = vc ? filterRows(srcRows, ESCENARIO_FILTER_FIELDS) : filteredRows();
+  const canEdit = editGridIsFilterActive();
+  const fr = filteredRows();
   // «Ver todo»: se dibujan todos los bloques de la(s) campaña(s) y empresa(s) seleccionadas (no las demás), en el mismo orden; los que no
   // cumplen el resto de filtros van en gris oscuro y los filtrados siguen en color. Sin campaña elegida, las de los bloques filtrados.
-  let allRows = srcRows;
+  let allRows = rows;
   if (ui.showAll) {
     const sel = getFilterValue("campaign");
     const camps = sel.size ? sel : new Set(fr.map((r) => r.campaign));
     const cos = getFilterValue("company"); // la empresa elegida (ACP, Qali) también se respeta; sin empresa elegida, todas
-    allRows = srcRows.filter(
+    allRows = rows.filter(
       (r) => camps.has(r.campaign) && (!cos.size || cos.has(r.company)),
     );
   }
   // Poda real: los bloques del histórico que el presupuesto no tiene en esa campaña; con «Ver todo», los de las mismas campañas y empresa (los que no cumplen el filtro, en gris).
-  const real = !vc && ganttRealOn() ? PodasReal.filas() : [];
+  const real = ganttRealOn() ? PodasReal.filas() : [];
   const realFiltradas = filterRows(real, ESCENARIO_FILTER_FIELDS);
   const campsVistas = new Set(allRows.map((r) => r.campaign));
   const realVistas = ui.showAll
@@ -2265,36 +2230,13 @@ function renderGanttEdit() {
 function ganttEditRenderScenPick(model) {
   const box = $("gEditScenPick");
   if (!box) return;
-  const vc = ganttCorteCtx();
+  // «Mostrar +0» solo tiene sentido si hay con qué comparar la poda: algún escenario guardado o ajustes en curso.
   const real = $("gEditShowReal");
   if (real && real.closest("label"))
     real.closest("label").style.display =
-      !vc && typeof PodasReal !== "undefined" && PodasReal.S.filas.length
+      typeof PodasReal !== "undefined" && PodasReal.S.filas.length
         ? ""
-        : "none"; // sin histórico de podas o en modo solo cortes no se muestra
-  if (vc) {
-    const key = (color, text) =>
-      `<span class="g-key"><span class="g-swatch" style="background:${color}"></span>${escapeHtml(text)}</span>`;
-    const refKey = key(vc.ref.color, `${vc.ref.nombre} (poda ref.)`);
-    const cmpKeys = vc.comparados
-      .map((ct) => {
-        const n = model && model.movedBy ? model.movedBy[`__corte__:${ct.id}`] : null;
-        return `<span class="g-key"><span class="g-swatch" style="background:${ct.color}"></span>${escapeHtml(ct.nombre)}${n != null ? `<span class="gscen-n" title="Filas con cambio de semana de poda">${n}</span>` : ""}</span>`;
-      })
-      .join("");
-    const difTarget = vc.todos.find((x) => !x.esActual);
-    box.hidden = false;
-    box.innerHTML =
-      refKey +
-      cmpKeys +
-      `<span class="gscen-note">Solo cortes (solo lectura)</span>` +
-      `<span class="gscen-acts">` +
-      (difTarget
-        ? `<button type="button" class="btn ghost" data-ver-dif="${escapeHtml(difTarget.id)}">Ver diferencias</button>`
-        : "") +
-      `<button type="button" class="btn ghost" data-ver-salir>Volver a escenarios</button></span>`;
-    return;
-  }
+        : "none"; // sin histórico de podas no hay qué mostrar
   const ed = state.editingScenarioId
     ? state.scenarios.find((s) => s.id === state.editingScenarioId)
     : null;
@@ -2309,12 +2251,14 @@ function ganttEditRenderScenPick(model) {
     `<span class="g-key"><span class="g-swatch" style="background:${color}"></span>${escapeHtml(text)}</span>`;
   const keys = !model
     ? ""
-    : (model.camps.length && !WISH_UI.cmpHide.has("base")
+    : (model.camps.length
         ? key(
             ganttBaseColor(),
-            baseScenario()
-              ? `Poda base: ${baseScenario().name}`
-              : "Poda del presupuesto",
+            typeof WISH_UI !== "undefined" && WISH_UI?.cmpHide?.has("base")
+              ? "Poda del escenario (se puede mover)"
+              : baseScenario()
+                ? `Poda base: ${baseScenario().name}`
+                : "Poda del presupuesto",
           )
         : "") +
       (model.items.some(
@@ -2615,7 +2559,7 @@ function ganttEditShowGhost(chart, ctx, d) {
       {},
       {},
       { data: zone },
-      { data: [[d.row, d.col, EVERGREEN_PALETTE[0], String(week)]] },
+      { data: [[d.row, d.col, currentScenarioColor(), String(week)]] },
     ],
   });
   const hint = $("gEditHint");

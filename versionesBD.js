@@ -17,7 +17,6 @@ const Versiones = (() => {
     lista: [],
     seleccionados: [], // ids de cortes seleccionados para comparar
     refId: null, // id del corte elegido como línea amarilla de referencia
-    editorCorteId: null, // id del corte actualmente inspeccionado en el Editor de Ajustes
     soloCortes: false, // toggle «Solo estos cortes»
     abierto: false,
     ocupado: false,
@@ -97,24 +96,19 @@ const Versiones = (() => {
     return COMPARE_COLORS[Math.max(0, idx) % COMPARE_COLORS.length];
   }
 
-  // Asegura que S.refId y S.editorCorteId sean válidos; prioriza «Agosto» cuando está seleccionado (línea amarilla).
+  // Asegura que S.refId sea válido; prioriza «Agosto» cuando está seleccionado (línea amarilla).
   function asegurarRef() {
     if (!S.seleccionados.length) {
       S.refId = null;
-      S.editorCorteId = null;
       S.soloCortes = false;
       return;
     }
-    if (!S.refId || !S.seleccionados.includes(S.refId)) {
-      const ago = S.seleccionados.find((id) => {
-        const v = S.lista.find((x) => x.id === id);
-        return v && normTxt(v.nombre).includes("agosto");
-      });
-      S.refId = ago || S.seleccionados[0];
-    }
-    if (!S.editorCorteId || !S.seleccionados.includes(S.editorCorteId)) {
-      S.editorCorteId = S.refId;
-    }
+    if (S.refId && S.seleccionados.includes(S.refId)) return;
+    const ago = S.seleccionados.find((id) => {
+      const v = S.lista.find((x) => x.id === id);
+      return v && normTxt(v.nombre).includes("agosto");
+    });
+    S.refId = ago || S.seleccionados[0];
   }
 
   function kgTxt(kg) {
@@ -147,8 +141,6 @@ const Versiones = (() => {
   const redibujar = () => {
     if (typeof scheduleRenderSim === "function") scheduleRenderSim();
     else if (typeof simCmpBarSync === "function") simCmpBarSync();
-    if (typeof renderEditGrid === "function") renderEditGrid();
-    if (typeof renderGanttEdit === "function") renderGanttEdit();
   };
 
   // ------------------------------------------------------------------ Drawer «Versiones de la base»
@@ -199,12 +191,7 @@ const Versiones = (() => {
 
   // ------------------------------------------------------------------ Barra «Cortes» + Toggle «Solo estos cortes»
   function nombreCorto(nombre) {
-    return (
-      String(nombre || "")
-        .replace(/^corte\s+/i, "")
-        .replace(/\s*[·(].*$/, "")
-        .trim() || nombre
-    );
+    return String(nombre || "").replace(/^corte\s+/i, "").trim() || nombre;
   }
 
   function encontrarParAgostoNoviembre() {
@@ -316,7 +303,7 @@ const Versiones = (() => {
       </div>
       <div class="ver-dd-list">${filasHtml || '<div class="versiones-vacia" style="padding:8px">Sin cortes guardados.</div>'}</div>
       <div class="ver-dd-foot">
-        ${par ? '<button type="button" class="ver-preset-btn" data-pop="preset-ago-nov">27/28: Agosto vs Noviembre</button>' : "<span></span>"}
+        ${par ? '<button type="button" class="ver-preset-btn" data-pop="preset-ago-nov">Agosto vs Noviembre</button>' : "<span></span>"}
         <button type="button" class="ver-clear-btn" data-pop="limpiar" ${ordenados.length ? "" : "disabled"}>Limpiar</button>
       </div>
       <p class="ver-dd-hint">Marca los cortes que quieras ver y activa <b>Solo estos cortes</b> para ocultar los demás escenarios. El corte marcado con <b>★ Amarilla</b> es la línea de referencia.</p>`;
@@ -475,26 +462,15 @@ const Versiones = (() => {
   async function presetAgostoNoviembre() {
     const par = encontrarParAgostoNoviembre();
     if (!par) return;
-    await operar("Cargando 27/28: Corte Agosto vs Corte Noviembre…", async () => {
+    await operar("Cargando Corte Agosto y Corte Noviembre…", async () => {
       await Promise.all([asegurarDatos(par.ago.id), asegurarDatos(par.nov.id)]);
-      // Cambiar automáticamente el filtro de Campaña a 27/28 para comparar los cortes de 27/28
-      if (typeof getFilterValue === "function") {
-        const sel = getFilterValue("campaign");
-        if (sel && !(sel.size === 1 && sel.has("27/28"))) {
-          sel.clear();
-          sel.add("27/28");
-          if (typeof refreshFilters === "function") refreshFilters();
-        }
-      }
-      S.campVista = "27/28";
       S.seleccionados = [par.ago.id, par.nov.id];
-      S.refId = par.ago.id; // Agosto 27/28 = línea amarilla
-      S.editorCorteId = par.ago.id;
+      S.refId = par.ago.id; // Agosto = línea amarilla
       S.soloCortes = true;
       S.abierto = false;
       redibujar();
       showToast(
-        "Campaña 27/28 · Corte Agosto (línea amarilla) vs Corte Noviembre (solo estos cortes).",
+        "Comparando Corte Agosto (línea amarilla) vs Corte Noviembre (solo estos cortes).",
         "ok",
       );
     });
@@ -686,87 +662,6 @@ const Versiones = (() => {
     return { refName: refItem.nombre, series };
   }
 
-  // Construye un mapa de ajustes de poda (rowKey -> { targetPrune, targetPruneEnd }) desde las filas de un corte, para que gantt.js pinte sus barras nativamente.
-  function overridesGanttDe(corteRows) {
-    const out = {};
-    if (!Array.isArray(corteRows) || typeof rowKey !== "function") return out;
-    corteRows.forEach((r) => {
-      if (r.base_prune != null) {
-        out[rowKey(r)] = {
-          targetPrune: r.base_prune,
-          ...(r._pruneEnd != null ? { targetPruneEnd: r._pruneEnd } : {}),
-        };
-      }
-    });
-    return out;
-  }
-
-  // Contexto unificado de cortes seleccionados para Editor de Ajustes y Gantt de poda.
-  function contextoCortes(camps) {
-    if (!S.seleccionados.length) return null;
-    if (Array.isArray(camps) && camps.length !== 1) return null;
-    const ordenados = [...S.seleccionados]
-      .filter((id) => S.cache.has(id))
-      .sort((a, b) => (a === S.refId ? -1 : b === S.refId ? 1 : 0));
-    if (!ordenados.length) return null;
-    const camp = Array.isArray(camps) && camps.length === 1 ? camps[0] : S.campVista;
-    const actId = actualId();
-    const todos = ordenados.map((id) => {
-      const entry = S.cache.get(id);
-      const v = S.lista.find((x) => x.id === id);
-      const kgCamp = camp && v && v.kg ? v.kg[camp] : null;
-      return {
-        id,
-        nombre: v ? v.nombre : entry.nombre,
-        color: colorDe(id),
-        isRef: id === S.refId,
-        esActual: id === actId,
-        kgCamp,
-        rows: entry.rows,
-        overrides: overridesGanttDe(entry.rows),
-      };
-    });
-    const ref = todos.find((x) => x.isRef) || todos[0];
-    const comparados = todos.filter((x) => x.id !== ref.id);
-    const editorCorte = todos.find((x) => x.id === S.editorCorteId) || ref;
-    return {
-      solo: soloCortesActivo(camps),
-      camp,
-      ref,
-      comparados,
-      todos,
-      editorCorte,
-    };
-  }
-
-  // Series adicionales de cortes para el Gantt cuando «Solo estos cortes» está apagado (modo superpuesto).
-  function seriesGanttOverlay(camps) {
-    if (!S.seleccionados.length || S.soloCortes) return [];
-    const ctx = contextoCortes(camps);
-    if (!ctx) return [];
-    return ctx.todos
-      .filter((c) => !c.esActual)
-      .map((c) => ({
-        id: `__corte__:${c.id}`,
-        name: c.nombre,
-        color: c.isRef ? "#d49b00" : c.color,
-        overrides: c.overrides,
-      }));
-  }
-
-  function elegirCorteEditor(id) {
-    if (!S.seleccionados.includes(id)) return;
-    S.editorCorteId = id;
-    if (typeof renderEditGrid === "function") renderEditGrid();
-  }
-
-  function salirSoloCortes() {
-    if (!S.soloCortes) return;
-    S.soloCortes = false;
-    render();
-    redibujar();
-  }
-
   // Compatibilidad con el antiguo nombre singular
   function serieLinea(camps, rot) {
     const arr = seriesLinea(camps, rot, false);
@@ -901,16 +796,6 @@ const Versiones = (() => {
       renderBarra();
       redibujar();
     });
-    // Acciones desde el banner del Editor de Ajustes y la barra del Gantt de poda
-    const onCorteBannerClick = (e) => {
-      const edBtn = e.target.closest("[data-ver-editor]");
-      if (edBtn) return elegirCorteEditor(edBtn.dataset.verEditor);
-      const difBtn = e.target.closest("[data-ver-dif]");
-      if (difBtn) return verDiferencias(difBtn.dataset.verDif);
-      if (e.target.closest("[data-ver-salir]")) return salirSoloCortes();
-    };
-    $("gridViewBanner")?.addEventListener("click", onCorteBannerClick);
-    $("gEditScenPick")?.addEventListener("click", onCorteBannerClick);
     document.addEventListener("click", (e) => {
       if (S.abierto && !e.target.closest("#verCortesDd")) {
         S.abierto = false;
@@ -956,11 +841,6 @@ const Versiones = (() => {
     seriesLinea,
     seriesMes,
     seriesDif,
-    contextoCortes,
-    seriesGanttOverlay,
-    elegirCorteEditor,
-    salirSoloCortes,
-    verDiferencias,
     sincronizarBarra: renderBarra,
     presetAgostoNoviembre,
     limpiarComparacion,

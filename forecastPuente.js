@@ -413,8 +413,17 @@ const ForecastPuente = (() => {
   async function crearEscenarioClick(corteId) {
     const corte = S.cortes.find((c) => c.corte_id === corteId);
     if (!corte) return;
+    const sugerido =
+      typeof ForecastEscenario.nombreSugerido === "function"
+        ? ForecastEscenario.nombreSugerido(corte)
+        : String(corte.nombre || corte.corte_id);
+    const elegido = window.prompt(
+      "Nombre con el que pasará este corte a Escenarios y Wish List:",
+      sugerido,
+    );
+    if (elegido === null) return;
     await conBloqueo(async () => {
-      const sc = await ForecastEscenario.crearDesdeCorte(corte);
+      const sc = await ForecastEscenario.crearDesdeCorte(corte, elegido.trim());
       if (!sc) {
         toast("Ese corte ya tiene su escenario en Escenarios y Wish List.", "warn");
         return;

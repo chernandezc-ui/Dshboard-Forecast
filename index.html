@@ -27,9 +27,9 @@
       )
         document.documentElement.classList.add("show-help");
     </script>
-    <link rel="stylesheet" href="styles.css?v=202" />
+    <link rel="stylesheet" href="styles.css?v=208" />
     <link rel="stylesheet" href="tabulator.min.css" />
-    <link rel="stylesheet" href="versiones.css?v=5" />
+    <link rel="stylesheet" href="versiones.css?v=4" />
     <link rel="preload" href="app.js?v=210" as="script" />
     <link rel="preload" href="forecastBD.js?v=8" as="script" />
     <link rel="preload" href="forecastMotor.js?v=8" as="script" />
@@ -197,6 +197,12 @@
               ><svg class="ico" aria-hidden="true">
                 <use href="#i-trend" /></svg></span
             ><span>Forecast<br />Arándano</span>
+          </button>
+          <button class="nav-item tab" type="button" data-page="editor-datos">
+            <span class="nav-ico"
+              ><svg class="ico" aria-hidden="true">
+                <use href="#i-edit" /></svg></span
+            ><span>Gestión de<br />Datos</span>
           </button>
           <!-- Oculto por ahora: se trabaja con el Gantt de la pestaña «Gantt de poda» dentro de Escenarios. Para volver a mostrar esta pantalla, quitar `hidden`. -->
           <!-- Oculto por ahora: al mostrarlo, app.js descarga ganttPantalla.js la primera vez que se entra (loadGanttPantalla). -->
@@ -816,7 +822,7 @@
                           aria-label="Escenario en vista"
                         ></select
                       ></span>
-                      <span class="cmp-pick-inline" data-ctl="year"
+                      <span class="cmp-pick-inline" data-ctl="year" hidden
                         ><label
                           for="simYearSel"
                           title="En qué tipo de año se dibujan las líneas. «Según el Editor» respeta el tipo de año rotulado en cada campaña; las demás opciones recalculan el presupuesto, el escenario actual y los guardados en año neutral, en año caliente o en los dos (el caliente, punteado). El presupuesto está hecho con año neutral; el caliente cambia los kg con la matriz de poda"
@@ -1093,6 +1099,18 @@
                           </svg>
                         </button>
                       </div>
+                      <button
+                        id="scenPublishForecast"
+                        class="btn ghost scen-pub-fc"
+                        type="button"
+                        disabled
+                        title="Promueve los ajustes actuales (>= 27/28) y cambios ENOS (>= 28/29) como un nuevo Corte oficial en forecast_arandano.db con respaldo automático"
+                      >
+                        <svg class="ico" aria-hidden="true">
+                          <use href="#i-upload" />
+                        </svg>
+                        Publicar al Forecast (Nuevo Corte)
+                      </button>
                     </div>
                     <div class="scen-list-head">
                       <span>Guardados</span>
@@ -3045,6 +3063,10 @@
               >
             </p>
           </section>
+
+          <section id="page-editor-datos" class="page" aria-label="Gestión de Datos">
+            <div id="edDatosRoot"></div>
+          </section>
         </main>
       </div>
     </div>
@@ -3058,11 +3080,20 @@
         <div class="hist-bd" id="datosBd" hidden>
           <span class="hist-bd-dot" aria-hidden="true"></span>
           <span class="hist-bd-txt" id="datosBdTxt"></span>
+          <select
+            id="datosFuenteSel"
+            class="cmp-sel"
+            aria-label="Fuente principal de datos"
+            title="Elige si toda la página (Escenarios, Editor de Ajustes y Gantt) usa Forecast Arándano o el Presupuesto Estándar F-PYA"
+          >
+            <option value="forecast">Fuente: Forecast Arándano (Principal)</option>
+            <option value="estandar">Fuente: Presupuesto Estándar (F-PYA)</option>
+          </select>
           <button
             type="button"
             class="btn ghost"
             id="datosBdBtn"
-            title="Vuelve a leer el presupuesto que el servidor tiene en su base"
+            title="Vuelve a leer los datos que el servidor tiene en su base"
           >
             Recargar
           </button>
@@ -3244,6 +3275,35 @@
       </div>
     </div>
 
+    <div id="scenPubFcModal" class="modal-overlay" hidden>
+      <div
+        class="modal-box fcg-pub-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="scenPubFcTitle"
+      >
+        <div class="modal-head">
+          <strong id="scenPubFcTitle">Publicar simulación al Forecast (Nuevo Corte)</strong>
+        </div>
+        <div class="modal-body fcg-pub-body">
+          <p class="fcs-modal-safe">
+            <strong>Flujo Verdad Única:</strong> Se creará un <b>respaldo automático</b> del corte actual y un <b>nuevo corte</b> en <code>forecast_arandano.db</code>. Las campañas cerradas (<b>25/26</b> y <b>26/27</b>) y el <b>Wish List</b> quedan intactos.
+          </p>
+          <div id="scenPubFcSummary" class="ed-prot-note" style="background:#f3faf7;border-color:#b9d7ca;color:#123a30"></div>
+          <label class="fcg-pub-field">Nombre del nuevo corte oficial (opcional)
+            <input id="scenPubFcNombre" type="text" maxlength="80" placeholder="Ej. Aprobado Gerencia · Ajuste Poda 28/29" />
+          </label>
+          <label class="fcg-pub-field">Motivo / sustento (opcional)
+            <input id="scenPubFcMotivo" type="text" maxlength="200" placeholder="Ej. Promovido desde Escenarios y Gantt" />
+          </label>
+        </div>
+        <div class="modal-foot fcs-modal-foot">
+          <button id="scenPubFcCancel" class="btn ghost" type="button">Cancelar</button>
+          <button id="scenPubFcOk" class="btn primary" type="button">Confirmar publicación</button>
+        </div>
+      </div>
+    </div>
+
     <div id="dataQualityModal" class="modal-overlay" hidden>
       <div
         class="modal-box"
@@ -3297,25 +3357,26 @@
     <script src="echarts.min.js"></script>
     <script src="tabulator.min.js"></script>
     <script src="notificaciones.js?v=4"></script>
-    <script src="filtros.js?v=18"></script>
+    <script src="filtros.js?v=20"></script>
     <script src="yieldFallback.js?v=3"></script>
     <script src="calendario.js?v=10"></script>
-    <script src="escenario.js?v=214"></script>
-    <script src="matrizPoda.js?v=27"></script>
+    <script src="escenario.js?v=221"></script>
+    <script src="matrizPoda.js?v=29"></script>
     <script src="matrizCurvas.js?v=17"></script>
     <script src="exportarExcel.js?v=7"></script>
     <script src="exportaciones.js?v=47"></script>
     <script src="wishlist.js?v=61"></script>
     <script src="compactar.js?v=4"></script>
     <script src="podasReal.js?v=4"></script>
-    <script src="gantt.js?v=79"></script>
-    <script src="forecastBD.js?v=8"></script>
+    <script src="gantt.js?v=82"></script>
+    <script src="forecastBD.js?v=9"></script>
     <script src="forecastMotor.js?v=8"></script>
-    <script src="forecastEscenario.js?v=7"></script>
+    <script src="forecastEscenario.js?v=9"></script>
     <script src="forecastSimulador.js?v=8"></script>
     <script src="forecastGenerador.js?v=2"></script>
     <script src="forecast.js?v=18"></script>
-    <script src="forecastPuente.js?v=11"></script>
+    <script src="forecastPuente.js?v=12"></script>
+    <script src="editorDatos.js?v=4"></script>
     <script>
       /* app.js arranca cuando el almacén (IndexedDB) ya leyó los datos guardados y, con servidor, escenarios y precios ya se pusieron de acuerdo con la base (trabajoBD.js).
          Los 4 módulos se precargan en paralelo desde <head>; tras historicoVista.js, historicoBD y datosBD arrancan en paralelo. */
@@ -3333,7 +3394,7 @@
           return TrabajoBD.sincronizar().catch(function () {});
         })
         .then(function () {
-          return _loadScript("app.js?v=211");
+          return _loadScript("app.js?v=213");
         })
         .then(function () {
           return _loadScript("historicoVista.js?v=8");
@@ -3341,8 +3402,8 @@
         .then(function () {
           return Promise.all([
             _loadScript("historicoBD.js?v=6"),
-            _loadScript("datosBD.js?v=7"),
-            _loadScript("versionesBD.js?v=9"),
+            _loadScript("datosBD.js?v=11"),
+            _loadScript("versionesBD.js?v=7"),
           ]);
         });
     </script>

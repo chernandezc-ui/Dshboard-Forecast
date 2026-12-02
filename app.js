@@ -4604,6 +4604,7 @@ function applyDataset(payload, savedAt = null) {
   // El escenario actual parte del escenario base (el presupuesto, o el guardado elegido como base en Escenarios).
   state.overrides = JSON.parse(JSON.stringify(baseOverrides()));
   state.editingScenarioId = null;
+  if (typeof clearEscEnosOverrides === "function") clearEscEnosOverrides();
 
   refreshEscenarioModule();
   if (typeof ganttOnDataset === "function") ganttOnDataset(); // existe solo si la pantalla «Gantt de Poda» suelta ya se cargó
@@ -4629,6 +4630,10 @@ function setHeader(page) {
     forecast: [
       "Forecast Arándano",
       "Proyección plurianual (25/26–33/34 y 39/40), rendimientos ENOS, Qali (187 ha) y cruce con Wish List",
+    ],
+    "editor-datos": [
+      "Gestión de Datos",
+      "Edita bloques de campo, clima ENOS por campaña y parámetros Hoja4 directamente en el navegador y guarda en forecast_arandano.db sin Excel",
     ],
     curves: [
       "Matriz y Curvas",
@@ -5109,6 +5114,9 @@ document.querySelectorAll(".tab").forEach((b) => {
     if (b.dataset.page === "history") renderHistory();
     if (b.dataset.page === "forecast" && typeof ForecastView !== "undefined") {
       ForecastView.init();
+    }
+    if (b.dataset.page === "editor-datos" && typeof EditorDatos !== "undefined") {
+      EditorDatos.init();
     }
     if (b.dataset.page === "curves") {
       renderCurvePreview();

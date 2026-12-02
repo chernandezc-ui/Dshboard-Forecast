@@ -1487,7 +1487,7 @@ def _normalizar_puente_payload(payload, base_filas, base_params=()):
         val_ok = 1 if (ton == 0 and diff_v < 0.05) or (ton > 0 and diff_v <= max(0.5, ton * 0.002)) else 0
 
         lic = g["licenciatario"] or (her.get("licenciatario") if her else "") or ""
-        lic_std = g["licenciatario"] or (her.get("licenciatario_std") if her else "") or lic
+        lic_std = (her.get("licenciatario_std") if her and her.get("licenciatario_std") else "") or g["licenciatario"] or lic
         poda_val = g["poda"] if g["poda"] is not None else (her.get("poda") if her else None)
 
         new_filas.append({
@@ -1868,7 +1868,7 @@ def previsualizar_generador(payload, forecast_dir=fa.FORECAST_DIR, db_path=fa.FO
             "bloques_nuevos": sum(1 for x in filas_diff if x["estado"] == "nuevo"),
             "bloques_retirados": sum(1 for x in filas_diff if x["estado"] == "retirado"),
             "bloques_iguales": sum(1 for x in filas_diff if x["estado"] == "igual"),
-            "alertas_revisar": sum(1 for a in alertas_fin if a.get("severidad") == "REVISAR"),
+            "alertas_revisar": sum(1 for a in alertas_fin if str(a.get("severidad") or "").lower() == "revisar"),
             "eventos_aplicados": diag["eventos_aplicados"],
             "eventos_ignorados_propuestos": diag["eventos_ignorados_propuestos"],
         },
@@ -1961,3 +1961,688 @@ def aplicar_generador(payload, forecast_dir=fa.FORECAST_DIR, db_path=fa.FORECAST
         "brechaWishList": diag["brecha_wish_list"],
         "podados": podados,
     }
+
+
+# --------------------------------------------------------------------------- Editor Directo de Datos (100% navegador, sin Excel)
+
+def aplicar_editor_directo(payload, forecast_dir=fa.FORECAST_DIR, db_path=fa.FORECAST_DB):
+    """Guarda cambios directos desde la pestaña «Gestión de Datos» como un nuevo corte Parquet + SQLite.
+    Soporta: editar bloques (ha, plantas_ha, kg_planta, poda, condicion, variedad, edad, siembra),
+    agregar nuevos bloques, retirar bloques, cambiar fase ENOS por campaña (>= 27/28) y editar Hoja4 Q:AB.
+    Siempre crea respaldo automático del corte previo y protege 25/26, 26/27 y Wish List (COMERCIAL).
+    """
+    import forecast_generador as fg
+
+    if not isinstance(payload, dict):
+        raise CorteInvalido("El payload del editor debe ser un objeto JSON.", 400)
+    fa._validar_sin_nan(payload)
+
+    def _num_finito(raw, campo, minimo=0.0, maximo=None):
+        if isinstance(raw, bool):
+            raise CorteInvalido(f"Valor booleano inválido en {campo}.", 422)
+        try:
+            v = float(raw)
+        except (TypeError, ValueError):
+            raise CorteInvalido(f"Número inválido en {campo}: {raw!r}.", 422)
+        if not math.isfinite(v) or v < minimo or (maximo is not None and v > maximo):
+            raise CorteInvalido(f"Valor fuera de rango en {campo}: {raw!r}.", 422)
+        return v
+
+    def _poda_entera(raw):
+        if isinstance(raw, bool):
+            raise CorteInvalido("Semana de poda inválida.", 422)
+        try:
+            v = int(float(raw))
+        except (TypeError, ValueError):
+            raise CorteInvalido(f"Semana de poda inválida: {raw!r}.", 422)
+        if v < 1 or v > 52:
+            raise CorteInvalido(f"La semana de poda debe estar entre 1 y 52 (recibido: {v}).", 422)
+        return v
+
+    def _camp_editable(camp_str):
+        ck = str(camp_str or "").strip()
+        if not re.fullmatch(r"\d{2}/\d{2}", ck):
+            raise CorteInvalido(f"Formato de campaña inválido: {ck!r}.", 422)
+        oc = _orden_camp(ck)
+        if oc is None or oc < 27 or oc >= 900:
+            raise CorteInvalido(f"La campaña {ck} está protegida (≤ 26/27) y no admite ediciones.", 422)
+        return ck, oc
+
+    def _canon_fundo_ed(raw):
+        s = str(raw or "").strip()
+        low = fa._norm_clave(s)
+        if not low or "wish" in low:
+            raise CorteInvalido(f"Fundo inválido para OPERACIONES: {s!r}.", 422)
+        if low == "acp" or "cerro prieto" in low:
+            return "ACP"
+        if low == "qali":
+            return "Qali"
+        return s
+
+    def _canon_cond_ed(raw):
+        low = fa._norm_clave(raw)
+        if low.startswith("org"):
+            return "Orgánico"
+        if low.startswith("conv"):
+            return "Convencional"
+        raise CorteInvalido(f"Condición inválida: {raw!r} (use Convencional u Orgánico).", 422)
+
+    FASES_EDITOR_VALIDAS = {"Neutro", "Niño Moderado", "Niño Fuerte", "Niño Muy Fuerte", "Niña Fuerte", "Niña Muy Fuerte"}
+
+    cambios_filas = payload.get("cambiosFilas")
+    nuevas_filas = payload.get("nuevasFilas")
+    raw_elim = payload.get("eliminarFilaIds")
+    enos_por_camp = payload.get("enosPorCampania")
+    param_cambios = payload.get("paramEnosCambios")
+    cambios_wl = payload.get("cambiosWishList")
+    aplicar_h4_bloques = bool(payload.get("aplicarHoja4ABloques", False))
+
+    if cambios_filas is None: cambios_filas = []
+    if nuevas_filas is None: nuevas_filas = []
+    if raw_elim is None: raw_elim = []
+    if enos_por_camp is None: enos_por_camp = {}
+    if param_cambios is None: param_cambios = []
+    if cambios_wl is None: cambios_wl = []
+
+    if (
+        not isinstance(cambios_filas, list)
+        or not isinstance(nuevas_filas, list)
+        or not isinstance(raw_elim, list)
+        or not isinstance(enos_por_camp, dict)
+        or not isinstance(param_cambios, list)
+        or not isinstance(cambios_wl, list)
+    ):
+        raise CorteInvalido("Tipos de datos inválidos en el payload del editor.", 400)
+
+    eliminar_ids = {int(x) for x in raw_elim if not isinstance(x, bool) and str(x).isdigit()}
+
+    if not (cambios_filas or nuevas_filas or eliminar_ids or enos_por_camp or param_cambios or cambios_wl):
+        raise CorteInvalido("No hay cambios pendientes para guardar.", 400)
+
+    asegurar_v2(forecast_dir=forecast_dir, db_path=db_path)
+    data = _leer_todo_parquets(forecast_dir)
+    if not data:
+        raise CorteInvalido("No hay corte activo en datos/forecast/ para editar.", 404)
+
+    cortes, all_filas, all_semanas, all_params, all_alertas = data
+    activo = next((c for c in cortes if c.get("es_activo")), cortes[0])
+    aid = activo["corte_id"]
+    filas = [dict(x) for x in _sin_corte_id([r for r in all_filas if r["corte_id"] == aid])]
+    sems = [dict(x) for x in _sin_corte_id([r for r in all_semanas if r["corte_id"] == aid])]
+    params = [dict(x) for x in _sin_corte_id([r for r in all_params if r["corte_id"] == aid])]
+
+    lib_curvas = fg.construir_biblioteca_curvas(filas, sems)
+    campanias_tocadas = set()
+
+    # 1) Aplicar ediciones a Hoja4 (param_enos)
+    param_idx = {(fa._norm_clave(p.get("variedad")), int(p.get("edad_campania") or 3)): p for p in params}
+    param_editado = False
+    param_editados_campos = {}
+    for pc in param_cambios:
+        if not isinstance(pc, dict):
+            continue
+        k = (fa._norm_clave(pc.get("variedad")), int(pc.get("edad_campania") or 3))
+        p_row = param_idx.get(k)
+        if not p_row:
+            continue
+        for fld in ("plantas_ha", "kg_plt_conv", "kg_plt_org", "f_neutro", "f_nino_mod", "f_nino_fuerte", "f_nino_muy_fuerte", "f_nina_fuerte"):
+            if fld in pc and pc[fld] is not None and pc[fld] != "":
+                max_v = 2.0 if fld.startswith("f_") else None
+                val = _num_finito(pc[fld], f"Hoja4.{fld}", minimo=0.0, maximo=max_v)
+                p_row[fld] = round(val, 6)
+                if fld == "f_nina_fuerte":
+                    p_row["f_nina_muy_fuerte"] = round(val, 6)
+                param_editado = True
+                if fld in ("plantas_ha", "kg_plt_conv", "kg_plt_org"):
+                    param_editados_campos.setdefault(k, set()).add(fld)
+
+    def _fila_protegida(f_row):
+        c_str = str(f_row.get("campania") or "").strip()
+        oc = _orden_camp(c_str)
+        return fa.es_fase_bloqueada(f_row.get("fase_enos")) or oc is None or oc < 27
+
+    # 2) Eliminar bloques solicitados (solo OPERACIONES y nunca <= 26/27)
+    if eliminar_ids:
+        filas_filtradas = []
+        ids_eliminados_reales = set()
+        for f in filas:
+            fid = int(f["fila_id"])
+            if fid in eliminar_ids and f.get("version") == "OPERACIONES":
+                if _fila_protegida(f):
+                    raise CorteInvalido(f"La campaña {f.get('campania')} está protegida y no puede eliminarse.", 422)
+                ids_eliminados_reales.add(fid)
+                campanias_tocadas.add(f["campania"])
+                continue
+            filas_filtradas.append(f)
+        filas = filas_filtradas
+        if ids_eliminados_reales:
+            sems = [s for s in sems if int(s["fila_id"]) not in ids_eliminados_reales]
+
+    # 3) Aplicar cambios de Fase ENOS por campaña (>= 27/28)
+    enos_norm_map = {}
+    for camp_k, fase_v in enos_por_camp.items():
+        ck, _ = _camp_editable(camp_k)
+        fase_n = fa.normalizar_enos(fase_v)
+        if fase_n not in FASES_EDITOR_VALIDAS:
+            raise CorteInvalido(f"Fase ENOS inválida para {ck}: {fase_v!r}.", 422)
+        enos_norm_map[ck] = fase_n
+        campanias_tocadas.add(ck)
+
+    # 4) Aplicar ediciones directas por fila_id
+    cambios_map = {}
+    for cf in cambios_filas:
+        if isinstance(cf, dict) and cf.get("fila_id") is not None and not isinstance(cf.get("fila_id"), bool):
+            cambios_map[int(cf["fila_id"])] = cf
+
+    sems_por_fid = {}
+    for s in sems:
+        sems_por_fid.setdefault(int(s["fila_id"]), []).append(s)
+
+    fids_reescalar = set()
+    for f in filas:
+        if f.get("version") != "OPERACIONES":
+            continue
+        fid = int(f["fila_id"])
+        camp = str(f.get("campania") or "")
+        bloqueada = _fila_protegida(f)
+
+        if camp in enos_norm_map and not bloqueada:
+            f["fase_enos"] = enos_norm_map[camp]
+            fids_reescalar.add(fid)
+
+        cf = cambios_map.get(fid)
+        if cf:
+            if bloqueada:
+                raise CorteInvalido(f"La campaña {camp} está protegida y no admite ediciones directas.", 422)
+            if "ha" in cf and cf["ha"] is not None:
+                f["ha"] = round(_num_finito(cf["ha"], f"ha fila {fid}", minimo=0.0), 8)
+            if "plantas_ha" in cf and cf["plantas_ha"] is not None:
+                f["plantas_ha"] = round(_num_finito(cf["plantas_ha"], f"plantas_ha fila {fid}", minimo=0.0), 6)
+            if "kg_planta" in cf and cf["kg_planta"] is not None:
+                f["kg_planta"] = round(_num_finito(cf["kg_planta"], f"kg_planta fila {fid}", minimo=0.0), 6)
+            if "poda" in cf and cf["poda"] not in (None, ""):
+                f["poda"] = _poda_entera(cf["poda"])
+            if "condicion" in cf and cf["condicion"]:
+                f["condicion"] = _canon_cond_ed(cf["condicion"])
+            if "variedad" in cf and cf["variedad"]:
+                f["variedad"] = str(cf["variedad"]).strip()
+            if "licenciatario_std" in cf and cf["licenciatario_std"]:
+                f["licenciatario_std"] = str(cf["licenciatario_std"]).strip()
+                f["licenciatario"] = f["licenciatario_std"]
+            if "num_campania" in cf and cf["num_campania"] not in (None, ""):
+                f["num_campania"] = int(_num_finito(cf["num_campania"], "num_campania", minimo=1, maximo=40))
+            if "fecha_siembra" in cf and cf["fecha_siembra"] is not None:
+                f["fecha_siembra"] = str(cf["fecha_siembra"]).strip()
+            campanias_tocadas.add(camp)
+            fids_reescalar.add(fid)
+
+    # 5) Agregar nuevos bloques
+    max_fid = max((int(f["fila_id"]) for f in filas), default=0)
+    enos_default_camp = {}
+    lic_por_var = {}
+    for f in filas:
+        if f.get("version") == "OPERACIONES":
+            if f.get("fase_enos") and f["campania"] not in enos_default_camp:
+                enos_default_camp[f["campania"]] = f["fase_enos"]
+            vn = fa._norm_clave(f.get("variedad"))
+            if vn and f.get("licenciatario_std") and vn not in lic_por_var:
+                lic_por_var[vn] = f["licenciatario_std"]
+
+    for nf in nuevas_filas:
+        if not isinstance(nf, dict):
+            continue
+        camp, ord_c = _camp_editable(nf.get("campania"))
+        fundo = _canon_fundo_ed(nf.get("fundo") or "ACP")
+        modulo = str(nf.get("modulo") or "").strip()
+        variedad = str(nf.get("variedad") or "").strip()
+        condicion = _canon_cond_ed(nf.get("condicion") or "Convencional")
+        ha_v = _num_finito(nf.get("ha"), "ha bloque nuevo", minimo=0.0001)
+        pl_ha = _num_finito(nf.get("plantas_ha") if nf.get("plantas_ha") is not None else 6100.0, "plantas_ha bloque nuevo", minimo=1.0)
+        kg_plt = _num_finito(nf.get("kg_planta") if nf.get("kg_planta") is not None else 0.0, "kg_planta bloque nuevo", minimo=0.0)
+        if not modulo or not variedad:
+            raise CorteInvalido("Todo bloque nuevo requiere módulo y variedad.", 422)
+        max_fid += 1
+        fase = enos_norm_map.get(camp) or enos_default_camp.get(camp) or "Neutro"
+        poda_v = _poda_entera(nf["poda"]) if nf.get("poda") not in (None, "") else 10
+        lic_v = str(nf.get("licenciatario_std") or "").strip() or lic_por_var.get(fa._norm_clave(variedad)) or "LIBRE"
+        nueva = {
+            "fila_id": max_fid,
+            "excel_row": 0,
+            "anio": ord_c,
+            "campania": camp,
+            "campania_raw": camp,
+            "fundo": fundo,
+            "opcion": "",
+            "modulo": modulo,
+            "variedad": variedad,
+            "condicion": condicion,
+            "version": "OPERACIONES",
+            "licenciatario": lic_v,
+            "licenciatario_std": lic_v,
+            "ha": round(ha_v, 8),
+            "kg_planta": round(kg_plt, 6),
+            "fase_enos": fase,
+            "impacto": 1.0,
+            "kg_planta_ajustado": round(kg_plt, 6),
+            "plantas": round(ha_v * pl_ha, 4),
+            "toneladas": 0.0,
+            "t_ha": 0.0,
+            "poda": poda_v,
+            "instalacion": None,
+            "transicion": 20,
+            "inicio_cosecha": ((poda_v + 20 - 1) % 52) + 1,
+            "fin_cosecha": ((poda_v + 40 - 1) % 52) + 1,
+            "acumulado": 0.0,
+            "validacion_ok": 1,
+            "plantas_ha": round(pl_ha, 6),
+            "num_campania": int(_num_finito(nf.get("num_campania") or 1, "num_campania", minimo=1, maximo=40)),
+            "fecha_siembra": str(nf.get("fecha_siembra") or "").strip(),
+        }
+        filas.append(nueva)
+        sems_por_fid[max_fid] = []
+        fids_reescalar.add(max_fid)
+        campanias_tocadas.add(camp)
+
+    # 5b) Propagación opcional de kg/plt y Plt/ha de Hoja4 a bloques futuros (>= 28/29)
+    bloques_propagados_h4 = 0
+    if aplicar_h4_bloques and param_editados_campos:
+        def _clave_h4_para_fila(f_row):
+            edad = min(max(int(f_row.get("num_campania") or 3), 1), 3)
+            vn = fa._norm_clave(f_row.get("variedad"))
+            fn = fa._norm_clave(f_row.get("fundo"))
+            for cand in ((f"{vn} / {fn}", edad), (vn, edad), ("mix de variedades", edad), ("nueva variedad", edad)):
+                if cand in param_idx:
+                    return cand
+            return None
+
+        for f in filas:
+            if f.get("version") != "OPERACIONES" or _fila_protegida(f):
+                continue
+            oc = _orden_camp(f.get("campania"))
+            if oc is None or oc < 28:
+                continue
+            k_h4 = _clave_h4_para_fila(f)
+            if not k_h4 or k_h4 not in param_editados_campos:
+                continue
+            p_row = param_idx[k_h4]
+            ed_flds = param_editados_campos[k_h4]
+            tocado = False
+            if "plantas_ha" in ed_flds and p_row.get("plantas_ha") is not None:
+                f["plantas_ha"] = round(float(p_row["plantas_ha"]), 6)
+                tocado = True
+            es_org = fa._norm_clave(f.get("condicion")).startswith("org")
+            kg_fld = "kg_plt_org" if es_org else "kg_plt_conv"
+            if kg_fld in ed_flds and p_row.get(kg_fld) is not None:
+                f["kg_planta"] = round(float(p_row[kg_fld]), 6)
+                tocado = True
+            if tocado:
+                fids_reescalar.add(int(f["fila_id"]))
+                campanias_tocadas.add(str(f.get("campania") or ""))
+                bloques_propagados_h4 += 1
+
+    # 6) Aplicar reglas oficiales Hoja4 Q:AB para recalcular impactos ENOS (respetando <= 26/27 protegidas)
+    if param_editado or enos_norm_map or fids_reescalar:
+        fa.aplicar_reglas_enos_hoja4(filas, sems, params)
+
+    # 7) Recalcular toneladas y reescalar/reconstruir semanas SIN duplicar (fila_id, orden_sem)
+    fids_reemplazar_sems = set()
+    nuevas_sems_reemplazo = []
+    for f in filas:
+        if f.get("version") != "OPERACIONES":
+            continue
+        fid = int(f["fila_id"])
+        camp = str(f.get("campania") or "")
+        if _fila_protegida(f):
+            continue
+        if not (param_editado or fid in fids_reescalar or camp in enos_norm_map):
+            continue
+        ha_v = float(f.get("ha") or 0.0)
+        pl_ha = float(f.get("plantas_ha") or 0.0)
+        kg_base = float(f.get("kg_planta") or 0.0)
+        imp = float(f.get("impacto") if f.get("impacto") is not None else 1.0)
+        plantas = ha_v * pl_ha
+        kg_aj = kg_base * imp
+        ton = (kg_aj * plantas) / 1000.0
+        t_ha = (ton / ha_v) if ha_v > 0 else 0.0
+
+        f["plantas"] = round(plantas, 4)
+        f["kg_planta_ajustado"] = round(kg_aj, 8)
+        f["toneladas"] = round(ton, 8)
+        f["t_ha"] = round(t_ha, 8)
+
+        lista_s = sems_por_fid.get(fid) or []
+        sum_prev = sum(float(x.get("toneladas") or 0.0) for x in lista_s)
+        fids_reemplazar_sems.add(fid)
+
+        cf_row = cambios_map.get(fid)
+        sems_kg_custom = cf_row.get("semanas_kg") if isinstance(cf_row, dict) else None
+        if ton <= 1e-9:
+            f["acumulado"] = 0.0
+            f["validacion_ok"] = 1
+        elif isinstance(sems_kg_custom, list) and len(sems_kg_custom) == 52 and sum(float(x or 0) for x in sems_kg_custom if not isinstance(x, bool)) > 1e-6:
+            # Curva semanal desplazada explícitamente desde Gantt / Escenarios (52 semanas ISO en kg)
+            por_orden = {}
+            for w_idx, kg_w in enumerate(sems_kg_custom, start=1):
+                v_kg = _num_finito(kg_w or 0.0, f"semanas_kg[{w_idx}]", minimo=0.0)
+                if v_kg <= 1e-6:
+                    continue
+                ord_s = fa.semana_iso_a_orden(w_idx)
+                if ord_s is not None:
+                    por_orden[ord_s] = por_orden.get(ord_s, 0.0) + (v_kg / 1000.0)
+            sum_c = sum(por_orden.values())
+            pares_ord = sorted(por_orden.items())
+            acum = 0.0
+            for idx_c, (ord_s, t_raw) in enumerate(pares_ord):
+                num_s, etq_s = fa.SEMANA_POR_ORDEN.get(ord_s, (ord_s, f"Sem {ord_s}"))
+                if idx_c == len(pares_ord) - 1:
+                    val_s = max(0.0, round(ton - acum, 6))
+                else:
+                    val_s = round((t_raw / sum_c) * ton, 6)
+                    acum += val_s
+                if val_s > 1e-9:
+                    nuevas_sems_reemplazo.append({
+                        "fila_id": fid,
+                        "orden_sem": int(ord_s),
+                        "semana_num": int(num_s),
+                        "semana_etiqueta": etq_s,
+                        "toneladas": val_s,
+                    })
+            acum_real = sum(x["toneladas"] for x in nuevas_sems_reemplazo if x["fila_id"] == fid)
+            f["acumulado"] = round(acum_real, 8)
+            f["validacion_ok"] = 1 if abs(acum_real - ton) <= max(0.05, ton * 0.002) else 0
+        elif lista_s and sum_prev > 1e-9:
+            ratio = ton / sum_prev
+            acum = 0.0
+            for idx_s, s_obj in enumerate(lista_s):
+                if idx_s == len(lista_s) - 1:
+                    val_s = max(0.0, round(ton - acum, 6))
+                else:
+                    val_s = round(float(s_obj["toneladas"]) * ratio, 6)
+                    acum += val_s
+                if val_s > 1e-9:
+                    nuevas_sems_reemplazo.append({**s_obj, "toneladas": val_s})
+            acum_real = sum(x["toneladas"] for x in nuevas_sems_reemplazo if x["fila_id"] == fid)
+            f["acumulado"] = round(acum_real, 8)
+            f["validacion_ok"] = 1 if abs(acum_real - ton) <= max(0.05, ton * 0.002) else 0
+        else:
+            curva = fg._resolver_curva(lib_curvas, f["fundo"], f["modulo"], f["variedad"], f["condicion"], poda_sem=f.get("poda"))
+            acum = 0.0
+            for idx_c, (ord_s, peso) in enumerate(curva):
+                num_s, etq_s = fa.SEMANA_POR_ORDEN.get(ord_s, (ord_s, f"Sem {ord_s}"))
+                if idx_c == len(curva) - 1:
+                    val_s = max(0.0, round(ton - acum, 6))
+                else:
+                    val_s = round(ton * peso, 6)
+                    acum += val_s
+                if val_s > 1e-9:
+                    nuevas_sems_reemplazo.append({
+                        "fila_id": fid,
+                        "orden_sem": int(ord_s),
+                        "semana_num": int(num_s),
+                        "semana_etiqueta": etq_s,
+                        "toneladas": val_s,
+                    })
+            acum_real = sum(x["toneladas"] for x in nuevas_sems_reemplazo if x["fila_id"] == fid)
+            f["acumulado"] = round(acum_real, 8)
+            f["validacion_ok"] = 1 if abs(acum_real - ton) <= max(0.05, ton * 0.002) else 0
+
+    # 7b) Aplicar ediciones directas al Wish List Comercial (filas COMERCIAL >= 27/28)
+    wl_editadas = 0
+    if cambios_wl:
+        wl_map = {}
+        for cw in cambios_wl:
+            if not isinstance(cw, dict) or cw.get("fila_id") is None or isinstance(cw.get("fila_id"), bool):
+                continue
+            fid_w = int(cw["fila_id"])
+            ton_w = _num_finito(cw.get("toneladas"), f"WishList.toneladas fila {fid_w}", minimo=0.0)
+            wl_map[fid_w] = round(ton_w, 8)
+        for f in filas:
+            if f.get("version") != "COMERCIAL":
+                continue
+            fid = int(f["fila_id"])
+            if fid not in wl_map:
+                continue
+            camp = str(f.get("campania") or "")
+            oc = _orden_camp(camp)
+            if oc is None or oc < 27:
+                raise CorteInvalido(f"El Wish List de la campaña {camp} está protegido y no puede editarse.", 422)
+            ton = wl_map[fid]
+            f["toneladas"] = ton
+            campanias_tocadas.add(camp)
+            fids_reemplazar_sems.add(fid)
+            wl_editadas += 1
+            lista_s = sems_por_fid.get(fid) or []
+            sum_prev = sum(float(x.get("toneladas") or 0.0) for x in lista_s)
+            if ton <= 1e-9:
+                f["acumulado"] = 0.0
+                f["validacion_ok"] = 1
+            elif lista_s and sum_prev > 1e-9:
+                ratio = ton / sum_prev
+                acum = 0.0
+                for idx_s, s_obj in enumerate(lista_s):
+                    if idx_s == len(lista_s) - 1:
+                        val_s = max(0.0, round(ton - acum, 6))
+                    else:
+                        val_s = round(float(s_obj["toneladas"]) * ratio, 6)
+                        acum += val_s
+                    if val_s > 1e-9:
+                        nuevas_sems_reemplazo.append({**s_obj, "toneladas": val_s})
+                acum_real = sum(x["toneladas"] for x in nuevas_sems_reemplazo if x["fila_id"] == fid)
+                f["acumulado"] = round(acum_real, 8)
+                f["validacion_ok"] = 1 if abs(acum_real - ton) <= max(0.05, ton * 0.002) else 0
+            else:
+                # Si la fila COMERCIAL no tenía semanas previas, distribuir uniformemente en ventana pico (órdenes 20..40)
+                ordenes_def = list(range(20, 41))
+                acum = 0.0
+                for idx_d, ord_s in enumerate(ordenes_def):
+                    num_s, etq_s = fa.SEMANA_POR_ORDEN.get(ord_s, (ord_s, f"Sem {ord_s}"))
+                    if idx_d == len(ordenes_def) - 1:
+                        val_s = max(0.0, round(ton - acum, 6))
+                    else:
+                        val_s = round(ton / len(ordenes_def), 6)
+                        acum += val_s
+                    if val_s > 1e-9:
+                        nuevas_sems_reemplazo.append({
+                            "fila_id": fid,
+                            "orden_sem": int(ord_s),
+                            "semana_num": int(num_s),
+                            "semana_etiqueta": etq_s,
+                            "toneladas": val_s,
+                        })
+                acum_real = sum(x["toneladas"] for x in nuevas_sems_reemplazo if x["fila_id"] == fid)
+                f["acumulado"] = round(acum_real, 8)
+                f["validacion_ok"] = 1 if abs(acum_real - ton) <= max(0.05, ton * 0.002) else 0
+
+    if fids_reemplazar_sems:
+        sems = [s for s in sems if int(s["fila_id"]) not in fids_reemplazar_sems]
+        sems.extend(nuevas_sems_reemplazo)
+
+    # 8) Respaldo automático + nuevo corte + sincronización SQLite
+    camps_ord = sorted(campanias_tocadas or {"Hoja4"}, key=lambda c: _orden_camp(c) or 999)
+    resumen_cambios = []
+    if cambios_filas:
+        resumen_cambios.append(f"{len(cambios_filas)} bloque(s) editados")
+    if nuevas_filas:
+        resumen_cambios.append(f"{len(nuevas_filas)} nuevos")
+    if eliminar_ids:
+        resumen_cambios.append(f"{len(eliminar_ids)} retirados")
+    if enos_norm_map:
+        resumen_cambios.append(f"{len(enos_norm_map)} camp. ENOS")
+    if param_editado:
+        resumen_cambios.append(
+            f"Hoja4 actualizada (+{bloques_propagados_h4} blq. ≥28/29)"
+            if bloques_propagados_h4
+            else "Hoja4 actualizada"
+        )
+    if wl_editadas:
+        resumen_cambios.append(f"{wl_editadas} fila(s) Wish List")
+    detalle_txt = " · ".join(resumen_cambios) or "Edición directa"
+
+    cortes, all_filas, all_semanas, all_params, all_alertas = _asegurar_respaldo_auto(
+        cortes, all_filas, all_semanas, all_params, all_alertas,
+        motivo=f"Respaldo antes de edición web ({detalle_txt})",
+    )
+    for c in cortes:
+        c["es_activo"] = False
+
+    final_alertas = fa.recalcular_alertas(filas, params)
+    nombre_limpio = str(payload.get("nombre_corte") or "").strip()[:80]
+    tipo = "oficial" if nombre_limpio else "automatico"
+    nombre_final = nombre_limpio or f"Edición Web ({', '.join(camps_ord[:3])}) · {dt.datetime.now():%d/%m %H:%M}"[:80]
+    motivo = str(payload.get("motivo") or "").strip()[:200] or f"Editado en Gestión de Datos ({detalle_txt})"
+
+    cid, creado_en = _nuevo_corte_id(nombre_final, {c["corte_id"] for c in cortes})
+    nuevo = _crear_registro_corte(
+        corte_id=cid,
+        nombre=nombre_final,
+        tipo=tipo,
+        creado_en=creado_en,
+        origen="editor_web",
+        origen_detalle=detalle_txt[:120],
+        motivo=motivo,
+        campanias_tocadas=camps_ord,
+        filas=filas,
+        semanas=sems,
+        param_enos=params,
+        es_activo=True,
+    )
+    cortes.append(nuevo)
+    all_filas.extend(_con_corte_id(filas, cid))
+    all_semanas.extend(_con_corte_id(sems, cid))
+    all_params.extend(_con_corte_id(params, cid))
+    all_alertas.extend(_con_corte_id(final_alertas, cid))
+
+    cortes, all_filas, all_semanas, all_params, all_alertas, podados = _podar_en_memoria(
+        cortes, all_filas, all_semanas, all_params, all_alertas
+    )
+    _escribir_todo_atomico(cortes, all_filas, all_semanas, all_params, all_alertas, forecast_dir=forecast_dir)
+    fa.sincronizar_sqlite_desde_parquet(db_path=db_path, forzar=True, forecast_dir=forecast_dir)
+    return {
+        "ok": True,
+        "corte": _serializar_corte_publico(nuevo),
+        "detalle": detalle_txt,
+        "podados": podados,
+    }
+
+
+def exportar_corte_xlsx(corte_id=None, forecast_dir=fa.FORECAST_DIR, db_path=fa.FORECAST_DB):
+    """Genera un archivo .xlsx limpio con 4 hojas del corte activo (o corte_id) sin tocar BD."""
+    import io
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font, PatternFill, Alignment
+    except ImportError as exc:
+        raise CorteInvalido("Falta openpyxl en el entorno Python para exportar Excel.", 501) from exc
+
+    asegurar_v2(forecast_dir=forecast_dir, db_path=db_path)
+    data = _leer_todo_parquets(forecast_dir)
+    if not data:
+        raise CorteInvalido("No hay corte activo en datos/forecast/ para exportar.", 404)
+    cortes, all_filas, all_semanas, all_params, _ = data
+    if corte_id:
+        cid = _validar_id(corte_id)
+        corte = next((c for c in cortes if c["corte_id"] == cid), None)
+        if not corte:
+            raise CorteInvalido(f"No existe el corte «{cid}».", 404)
+    else:
+        corte = next((c for c in cortes if c.get("es_activo")), cortes[0])
+        cid = corte["corte_id"]
+
+    filas = _sin_corte_id([x for x in all_filas if x["corte_id"] == cid])
+    sems = _sin_corte_id([x for x in all_semanas if x["corte_id"] == cid])
+    params = _sin_corte_id([x for x in all_params if x["corte_id"] == cid])
+
+    sems_por_fid = {}
+    for s in sems:
+        sems_por_fid.setdefault(int(s["fila_id"]), {})[int(s["orden_sem"])] = float(s.get("toneladas") or 0.0)
+
+    ordenes = sorted(fa.SEMANA_POR_ORDEN.keys())
+    sem_headers = [fa.SEMANA_POR_ORDEN[o][1] for o in ordenes]
+
+    wb = Workbook()
+    head_fill = PatternFill("solid", fgColor="0B5A4B")
+    head_font = Font(bold=True, color="FFFFFF", size=10)
+    head_align = Alignment(horizontal="center", vertical="center")
+
+    def _estilizar_hoja(ws, ncols):
+        ws.freeze_panes = "A2"
+        ws.auto_filter.ref = ws.dimensions
+        for col_idx in range(1, ncols + 1):
+            cell = ws.cell(row=1, column=col_idx)
+            cell.fill = head_fill
+            cell.font = head_font
+            cell.alignment = head_align
+
+    # Hoja 1: Resumen por Campaña
+    ws_res = wb.active
+    ws_res.title = "Resumen_Campanias"
+    res_hdr = ["Campaña", "Ha ACP", "Ha Qali", "Total Ha", "Oferta ACP (t)", "Oferta Qali (t)", "Total Oferta (t)", "Wish List (t)", "Brecha (t)", "Cobertura %"]
+    ws_res.append(res_hdr)
+    tot = fa.calcular_totales_control(filas)
+    for c in sorted(tot.keys(), key=lambda x: _orden_camp(x) or 999):
+        t = tot[c]
+        ha_tot = t["acp_ha"] + t["qali_ha"]
+        of_tot = t["acp_t"] + t["qali_t"]
+        wl_t = t["wl_t"]
+        cob = (of_tot / wl_t) if wl_t > 0 else None
+        ws_res.append([
+            c, round(t["acp_ha"], 2), round(t["qali_ha"], 2), round(ha_tot, 2),
+            round(t["acp_t"], 2), round(t["qali_t"], 2), round(of_tot, 2),
+            round(wl_t, 2), round(of_tot - wl_t, 2), round(cob * 100.0, 1) if cob is not None else None,
+        ])
+    _estilizar_hoja(ws_res, len(res_hdr))
+
+    # Hoja 2: OPERACIONES
+    ws_op = wb.create_sheet("OPERACIONES")
+    op_hdr = [
+        "Campaña", "Fundo", "Módulo", "Variedad", "Condición", "Licenciatario STD",
+        "Ha", "Plt/ha", "Plantas", "kg/plt Neutro", "Fase ENOS", "Impacto ENOS",
+        "kg/plt Ajustado", "Toneladas", "t/ha", "Poda", "Inicio Cosecha", "Fin Cosecha", "Edad",
+    ] + sem_headers
+    ws_op.append(op_hdr)
+    ops = [f for f in filas if f.get("version") == "OPERACIONES"]
+    ops.sort(key=lambda r: (_orden_camp(r.get("campania")) or 999, str(r.get("fundo") or ""), str(r.get("modulo") or ""), str(r.get("variedad") or "")))
+    for f in ops:
+        sm = sems_por_fid.get(int(f["fila_id"]), {})
+        ws_op.append([
+            f.get("campania"), f.get("fundo"), f.get("modulo"), f.get("variedad"),
+            f.get("condicion"), f.get("licenciatario_std"),
+            round(float(f.get("ha") or 0.0), 4), round(float(f.get("plantas_ha") or 0.0), 2),
+            round(float(f.get("plantas") or 0.0), 1), round(float(f.get("kg_planta") or 0.0), 4),
+            f.get("fase_enos"), round(float(f.get("impacto") if f.get("impacto") is not None else 1.0), 4),
+            round(float(f.get("kg_planta_ajustado") or 0.0), 4), round(float(f.get("toneladas") or 0.0), 4),
+            round(float(f.get("t_ha") or 0.0), 4), f.get("poda"),
+            f.get("inicio_cosecha"), f.get("fin_cosecha"), f.get("num_campania"),
+        ] + [round(sm.get(o, 0.0), 4) for o in ordenes])
+    _estilizar_hoja(ws_op, len(op_hdr))
+
+    # Hoja 3: Wish List Comercial
+    ws_wl = wb.create_sheet("Wish_List_Comercial")
+    wl_hdr = ["Campaña", "Condición", "Licenciatario STD", "Toneladas"] + sem_headers
+    ws_wl.append(wl_hdr)
+    wls = [f for f in filas if f.get("version") == "COMERCIAL"]
+    wls.sort(key=lambda r: (_orden_camp(r.get("campania")) or 999, str(r.get("condicion") or ""), str(r.get("licenciatario_std") or "")))
+    for f in wls:
+        sm = sems_por_fid.get(int(f["fila_id"]), {})
+        ws_wl.append([
+            f.get("campania"), f.get("condicion"), f.get("licenciatario_std"),
+            round(float(f.get("toneladas") or 0.0), 4),
+        ] + [round(sm.get(o, 0.0), 4) for o in ordenes])
+    _estilizar_hoja(ws_wl, len(wl_hdr))
+
+    # Hoja 4: Parámetros Hoja4 (ENOS)
+    ws_h4 = wb.create_sheet("Hoja4_ENOS")
+    h4_hdr = ["Perfil / Variedad", "Edad", "Plt/ha", "kg/plt Conv", "kg/plt Org", "Neutro", "Niño Moderado", "Niño Fuerte", "Niño Muy Fuerte", "Niña Fuerte"]
+    ws_h4.append(h4_hdr)
+    for p in params:
+        ws_h4.append([
+            p.get("variedad"), p.get("edad_campania"), p.get("plantas_ha"),
+            p.get("kg_plt_conv"), p.get("kg_plt_org"), p.get("f_neutro"),
+            p.get("f_nino_mod"), p.get("f_nino_fuerte"), p.get("f_nino_muy_fuerte"), p.get("f_nina_fuerte"),
+        ])
+    _estilizar_hoja(ws_h4, len(h4_hdr))
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", str(corte.get("nombre") or cid)).strip("_")[:50] or "corte"
+    return buf.getvalue(), f"Forecast_{slug}.xlsx"

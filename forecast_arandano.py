@@ -16,6 +16,7 @@ import hashlib
 import json
 import math
 import os
+import pathlib
 import re
 import sqlite3
 import sys
@@ -23,6 +24,7 @@ import threading
 import unicodedata
 
 _ESCENARIOS_LOCK = threading.Lock()
+_SQLITE_SYNC_LOCK = threading.Lock()
 
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 FORECAST_DIR = os.path.join(DIRECTORY, "datos", "forecast")
@@ -1100,107 +1102,115 @@ def sincronizar_sqlite_desde_parquet(db_path=FORECAST_DB, forzar=False, forecast
     """Sincroniza el corte activo de los 5 Parquets acumulativos (migrando v1->v2 si aplica) hacia SQLite."""
     import forecast_cortes
 
-    if os.path.exists(os.path.join(forecast_dir, "forecast_arandano_filas.parquet")):
-        forecast_cortes.asegurar_v2(forecast_dir=forecast_dir, db_path=db_path)
+    with _SQLITE_SYNC_LOCK:
+        if os.path.exists(os.path.join(forecast_dir, "forecast_arandano_filas.parquet")):
+            forecast_cortes.asegurar_v2(forecast_dir=forecast_dir, db_path=db_path)
 
-    huella = huella_parquets(forecast_dir)
-    if not huella:
-        return {"disponible": False, "motivo": "No existen los archivos Parquet en datos/forecast/."}
+        huella = huella_parquets(forecast_dir)
+        if not huella:
+            return {"disponible": False, "motivo": "No existen los archivos Parquet en datos/forecast/."}
 
-    if not forzar and os.path.exists(db_path):
-        try:
-            con = sqlite3.connect(db_path)
+        if not forzar and os.path.exists(db_path):
             try:
-                row = con.execute("SELECT valor FROM forecast_meta WHERE clave='huella_parquet'").fetchone()
-                has_corte_tbl = con.execute(
-                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='forecast_corte'"
-                ).fetchone()
-                if row and row[0] == huella and has_corte_tbl:
-                    return {"disponible": True, "estado": "sin_cambios", "huella": huella}
-            finally:
-                con.close()
-        except sqlite3.Error:
-            pass
+                con = sqlite3.connect(db_path, timeout=20)
+                try:
+                    con.execute("PRAGMA busy_timeout = 20000")
+                    row = con.execute("SELECT valor FROM forecast_meta WHERE clave='huella_parquet'").fetchone()
+                    has_corte_tbl = con.execute(
+                        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='forecast_corte'"
+                    ).fetchone()
+                    if row and row[0] == huella and has_corte_tbl:
+                        return {"disponible": True, "estado": "sin_cambios", "huella": huella}
+                finally:
+                    con.close()
+            except sqlite3.Error:
+                pass
 
-    cortes, activo_id, filas, semanas, params, alertas, meta = forecast_cortes.leer_estado_activo_parquets(
-        forecast_dir=forecast_dir
-    )
+        cortes, activo_id, filas, semanas, params, alertas, meta = forecast_cortes.leer_estado_activo_parquets(
+            forecast_dir=forecast_dir
+        )
 
-    os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
-    con = sqlite3.connect(db_path)
-    try:
-        con.executescript(SCHEMA_SQL)
-        with con:
-            con.execute("DELETE FROM forecast_semana")
-            con.execute("DELETE FROM forecast_fila")
-            con.execute("DELETE FROM forecast_param_enos")
-            con.execute("DELETE FROM forecast_alerta")
-            con.execute("DELETE FROM forecast_corte")
-            con.execute("DELETE FROM forecast_meta")
+        os.makedirs(os.path.dirname(os.path.abspath(db_path)), exist_ok=True)
+        con = sqlite3.connect(db_path, timeout=20, isolation_level=None)
+        try:
+            con.execute("PRAGMA busy_timeout = 20000")
+            con.executescript(SCHEMA_SQL)
+            con.execute("BEGIN IMMEDIATE")
+            try:
+                con.execute("DELETE FROM forecast_semana")
+                con.execute("DELETE FROM forecast_fila")
+                con.execute("DELETE FROM forecast_param_enos")
+                con.execute("DELETE FROM forecast_alerta")
+                con.execute("DELETE FROM forecast_corte")
+                con.execute("DELETE FROM forecast_meta")
 
-            con.executemany(
-                """INSERT INTO forecast_corte (
-                    corte_id, nombre, tipo, creado_en, origen, origen_detalle, motivo,
-                    campanias_tocadas, campanias_totales, totales_json, num_filas, huella, es_activo
-                ) VALUES (
-                    :corte_id, :nombre, :tipo, :creado_en, :origen, :origen_detalle, :motivo,
-                    :campanias_tocadas, :campanias_totales, :totales_json, :num_filas, :huella, :es_activo
-                )""",
-                [{**c, "es_activo": 1 if c.get("es_activo") else 0} for c in cortes],
-            )
-            con.executemany(
-                """INSERT INTO forecast_fila (
-                    fila_id, excel_row, anio, campania, campania_raw, fundo, opcion, modulo, variedad,
-                    condicion, version, licenciatario, licenciatario_std, ha, kg_planta, fase_enos,
-                    impacto, kg_planta_ajustado, plantas, toneladas, t_ha, poda, instalacion,
-                    transicion, inicio_cosecha, fin_cosecha, acumulado, validacion_ok, plantas_ha,
-                    num_campania, fecha_siembra
-                ) VALUES (
-                    :fila_id, :excel_row, :anio, :campania, :campania_raw, :fundo, :opcion, :modulo, :variedad,
-                    :condicion, :version, :licenciatario, :licenciatario_std, :ha, :kg_planta, :fase_enos,
-                    :impacto, :kg_planta_ajustado, :plantas, :toneladas, :t_ha, :poda, :instalacion,
-                    :transicion, :inicio_cosecha, :fin_cosecha, :acumulado, :validacion_ok, :plantas_ha,
-                    :num_campania, :fecha_siembra
-                )""",
-                filas,
-            )
-            con.executemany(
-                "INSERT INTO forecast_semana (fila_id, orden_sem, semana_num, semana_etiqueta, toneladas) VALUES (:fila_id, :orden_sem, :semana_num, :semana_etiqueta, :toneladas)",
-                semanas,
-            )
-            con.executemany(
-                """INSERT INTO forecast_param_enos (
-                    param_id, variedad, edad_campania, plantas_ha, kg_plt_conv, t_ha_conv,
-                    kg_plt_org, t_ha_org, f_neutro, f_nino_mod, f_nino_fuerte,
-                    f_nino_muy_fuerte, f_nina_fuerte, f_nina_muy_fuerte
-                ) VALUES (
-                    :param_id, :variedad, :edad_campania, :plantas_ha, :kg_plt_conv, :t_ha_conv,
-                    :kg_plt_org, :t_ha_org, :f_neutro, :f_nino_mod, :f_nino_fuerte,
-                    :f_nino_muy_fuerte, :f_nina_fuerte, :f_nina_muy_fuerte
-                )""",
-                params,
-            )
-            con.executemany(
-                "INSERT INTO forecast_alerta (alerta_id, severidad, categoria, hoja, referencia, campania, detalle) VALUES (:alerta_id, :severidad, :categoria, :hoja, :referencia, :campania, :detalle)",
-                alertas,
-            )
-            con.execute("INSERT INTO forecast_meta (clave, valor) VALUES ('huella_parquet', ?)", (huella,))
-            con.execute("INSERT INTO forecast_meta (clave, valor) VALUES ('corte_activo_id', ?)", (activo_id or "",))
-            con.execute(
-                "INSERT INTO forecast_meta (clave, valor) VALUES ('meta_json', ?)",
-                (json.dumps({k: v for k, v in meta.items() if k != "anomalias_detalle"}, ensure_ascii=False),),
-            )
-    finally:
-        con.close()
-    return {
-        "disponible": True,
-        "estado": "cargado",
-        "huella": huella,
-        "corte_activo_id": activo_id,
-        "cortes": len(cortes),
-        "filas": len(filas),
-        "semanas": len(semanas),
-    }
+                con.executemany(
+                    """INSERT INTO forecast_corte (
+                        corte_id, nombre, tipo, creado_en, origen, origen_detalle, motivo,
+                        campanias_tocadas, campanias_totales, totales_json, num_filas, huella, es_activo
+                    ) VALUES (
+                        :corte_id, :nombre, :tipo, :creado_en, :origen, :origen_detalle, :motivo,
+                        :campanias_tocadas, :campanias_totales, :totales_json, :num_filas, :huella, :es_activo
+                    )""",
+                    [{**c, "es_activo": 1 if c.get("es_activo") else 0} for c in cortes],
+                )
+                con.executemany(
+                    """INSERT INTO forecast_fila (
+                        fila_id, excel_row, anio, campania, campania_raw, fundo, opcion, modulo, variedad,
+                        condicion, version, licenciatario, licenciatario_std, ha, kg_planta, fase_enos,
+                        impacto, kg_planta_ajustado, plantas, toneladas, t_ha, poda, instalacion,
+                        transicion, inicio_cosecha, fin_cosecha, acumulado, validacion_ok, plantas_ha,
+                        num_campania, fecha_siembra
+                    ) VALUES (
+                        :fila_id, :excel_row, :anio, :campania, :campania_raw, :fundo, :opcion, :modulo, :variedad,
+                        :condicion, :version, :licenciatario, :licenciatario_std, :ha, :kg_planta, :fase_enos,
+                        :impacto, :kg_planta_ajustado, :plantas, :toneladas, :t_ha, :poda, :instalacion,
+                        :transicion, :inicio_cosecha, :fin_cosecha, :acumulado, :validacion_ok, :plantas_ha,
+                        :num_campania, :fecha_siembra
+                    )""",
+                    filas,
+                )
+                con.executemany(
+                    "INSERT INTO forecast_semana (fila_id, orden_sem, semana_num, semana_etiqueta, toneladas) VALUES (:fila_id, :orden_sem, :semana_num, :semana_etiqueta, :toneladas)",
+                    semanas,
+                )
+                con.executemany(
+                    """INSERT INTO forecast_param_enos (
+                        param_id, variedad, edad_campania, plantas_ha, kg_plt_conv, t_ha_conv,
+                        kg_plt_org, t_ha_org, f_neutro, f_nino_mod, f_nino_fuerte,
+                        f_nino_muy_fuerte, f_nina_fuerte, f_nina_muy_fuerte
+                    ) VALUES (
+                        :param_id, :variedad, :edad_campania, :plantas_ha, :kg_plt_conv, :t_ha_conv,
+                        :kg_plt_org, :t_ha_org, :f_neutro, :f_nino_mod, :f_nino_fuerte,
+                        :f_nino_muy_fuerte, :f_nina_fuerte, :f_nina_muy_fuerte
+                    )""",
+                    params,
+                )
+                con.executemany(
+                    "INSERT INTO forecast_alerta (alerta_id, severidad, categoria, hoja, referencia, campania, detalle) VALUES (:alerta_id, :severidad, :categoria, :hoja, :referencia, :campania, :detalle)",
+                    alertas,
+                )
+                con.execute("INSERT INTO forecast_meta (clave, valor) VALUES ('huella_parquet', ?)", (huella,))
+                con.execute("INSERT INTO forecast_meta (clave, valor) VALUES ('corte_activo_id', ?)", (activo_id or "",))
+                con.execute(
+                    "INSERT INTO forecast_meta (clave, valor) VALUES ('meta_json', ?)",
+                    (json.dumps({k: v for k, v in meta.items() if k != "anomalias_detalle"}, ensure_ascii=False),),
+                )
+                con.execute("COMMIT")
+            except Exception:
+                con.execute("ROLLBACK")
+                raise
+        finally:
+            con.close()
+        return {
+            "disponible": True,
+            "estado": "cargado",
+            "huella": huella,
+            "corte_activo_id": activo_id,
+            "cortes": len(cortes),
+            "filas": len(filas),
+            "semanas": len(semanas),
+        }
 
 
 def leer_forecast_api(db_path=FORECAST_DB, corte_id=None, forecast_dir=FORECAST_DIR):
@@ -1216,7 +1226,9 @@ def leer_forecast_api(db_path=FORECAST_DB, corte_id=None, forecast_dir=FORECAST_
         sync = {"disponible": False}
     if not sync.get("disponible") and not os.path.exists(db_path):
         return None
-    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    uri_ro = pathlib.Path(db_path).resolve().as_uri() + "?mode=ro"
+    con = sqlite3.connect(uri_ro, uri=True, timeout=20)
+    con.execute("PRAGMA busy_timeout = 20000")
     con.row_factory = sqlite3.Row
     try:
         meta_row = con.execute("SELECT valor FROM forecast_meta WHERE clave='meta_json'").fetchone()

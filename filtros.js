@@ -202,17 +202,10 @@ function filterRows(rows, fields, extra) {
   return rows.filter((r) => rowMatchesFilters(r, fields, extra));
 }
 
-// CASCADA CRUZADA — cada filtro de un grupo (una página) muestra SOLO lo que existe con lo elegido
-// en los DEMÁS filtros del grupo, no solo en los que tiene a la izquierda. Elegir Campaña 25/26
-// deja en Empresa/Sector/Módulo/Variedad/Breeder/Condición únicamente lo que tuvo esa campaña; y
-// elegir una Variedad deja en Campaña solo las campañas donde esa variedad existe.
-//
-// `fields`: [{ id, field, emptyText?, sort? }] (sort: 'campaign' ordena por campaignOrder).
-// `records`: las filas contra las que se calculan las opciones (para Histórico, presupuesto +
-// histórico ya unificados). `opts.get(row, field)` permite leer el valor de otra forma.
-// Una opción ya marcada que deja de existir (ej. marcaste Variedad X y luego cambiaste a una
-// campaña donde X no existe) se desmarca sola, para no dejar una selección que da cero filas; se
-// repite hasta que nada más cambie. Devuelve { id: [valores] }.
+// CASCADA CRUZADA SIN AUTO-BORRADO — cada filtro muestra las opciones que coinciden con los demás
+// filtros activos, PERO nunca desmarca ni oculta valores que el usuario ya tiene seleccionados
+// (ej. si marcas OZ BLUE y NORTH BAY y luego eliges una variedad de NORTH BAY, Variedad se filtra
+// por ambos breeders y OZ BLUE permanece marcado y visible hasta que tú lo desmarques).
 function cascadeFilters(fields, records, opts = {}) {
   const get = opts.get || ((r, f) => r[f.field]);
   const sel = {};
@@ -225,40 +218,35 @@ function cascadeFilters(fields, records, opts = {}) {
         f.id === skipId || !sel[f.id].size || sel[f.id].has(String(get(r, f))),
     );
 
-  let options = {};
-  const dropped = [];
-  for (let pass = 0; pass <= fields.length; pass++) {
-    options = {};
-    fields.forEach((f) => {
-      const seen = new Map();
-      records.forEach((r) => {
-        if (!matches(r, f.id)) return;
-        const v = get(r, f);
-        if (v !== null && v !== undefined && String(v) !== "")
-          seen.set(String(v), v);
-      });
-      options[f.id] = [...seen.values()];
+  // Universo real de valores existentes en records (para no retener basura de un dataset viejo)
+  const allByField = {};
+  fields.forEach((f) => {
+    const all = new Map();
+    records.forEach((r) => {
+      const v = get(r, f);
+      if (v !== null && v !== undefined && String(v) !== "")
+        all.set(String(v), v);
     });
-    let pruned = false;
-    fields.forEach((f) => {
-      const valid = new Set(options[f.id].map(String));
-      [...sel[f.id]].forEach((v) => {
-        if (!valid.has(v)) {
-          sel[f.id].delete(v);
-          dropped.push(`${filterLabelOf(f.id)} ${v}`);
-          pruned = true;
-        }
-      });
+    allByField[f.id] = all;
+  });
+
+  const options = {};
+  fields.forEach((f) => {
+    const seen = new Map();
+    records.forEach((r) => {
+      if (!matches(r, f.id)) return;
+      const v = get(r, f);
+      if (v !== null && v !== undefined && String(v) !== "")
+        seen.set(String(v), v);
     });
-    if (!pruned) break;
-  }
-  // Nunca se quita una selección en silencio: se avisa qué se desmarcó y por qué.
-  if (dropped.length && opts.notify !== false) {
-    showToast(
-      `Se quitó de la selección porque no existe con los demás filtros: ${dropped.join(", ")}.`,
-      "info",
-    );
-  }
+    // Conservar siempre las selecciones activas del usuario (si existen en records) sin borrarlas
+    [...sel[f.id]].forEach((sv) => {
+      if (!seen.has(sv) && allByField[f.id].has(sv)) {
+        seen.set(sv, allByField[f.id].get(sv));
+      }
+    });
+    options[f.id] = [...seen.values()];
+  });
 
   const byName = (x, y) =>
     String(x).localeCompare(String(y), "es", { numeric: true });

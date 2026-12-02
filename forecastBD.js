@@ -887,6 +887,7 @@ const ForecastBD = (() => {
 
   return {
     cargar,
+    ultimo: () => _cache,
     invalidarCache,
     listarCortes,
     guardarCorteOficial,

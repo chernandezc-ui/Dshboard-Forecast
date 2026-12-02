@@ -168,9 +168,14 @@ const ForecastEscenario = (() => {
       .filter((s) => es(s) && s.corteId && !porCorte.has(s.corteId))
       .forEach((s) => leerCorte(s.corteId));
     const i = state.scenarios.findIndex((s) => s.id === ID);
-    if (!activo) {
+    const yaEsBase =
+      typeof DatosBD !== "undefined" &&
+      typeof DatosBD.fuenteActual === "function" &&
+      DatosBD.fuenteActual() === "forecast";
+    if (!activo || yaEsBase) {
       if (i >= 0) state.scenarios.splice(i, 1);
       state.compare.delete(ID);
+      if (state.highlightScenario === ID) state.highlightScenario = null;
       return;
     }
     const c = activo.corteActivo || {};
@@ -192,16 +197,35 @@ const ForecastEscenario = (() => {
   const idDeCorte = (corteId) => `${ID}:${corteId}`;
   const existe = (corteId) => state.scenarios.some((s) => s.id === idDeCorte(corteId));
 
-  // Crea el escenario «Forecast · <corte>» desde el Historial de Cortes: lo lee, lo agrega a la lista, lo marca en «Comparar» y lo guarda (solo la
-  // referencia). Devuelve el escenario, o null si ya existía.
-  async function crearDesdeCorte(corte) {
+  // Nombre limpio sugerido al pasar un corte del Forecast a Escenarios (quita prefijos verbosos de Excel/Forecast).
+  function nombreSugerido(corte) {
+    const raw = String(corte?.nombre || corte?.corte_id || "Corte Forecast")
+      .replace(/^Forecast\s*[·\-:]\s*/i, "")
+      .trim();
+    const mExcel = /^Excel\s*\([^)]*\)\s*[·\-]?\s*(.*)$/i.exec(raw);
+    if (mExcel) {
+      const suf = (mExcel[1] || "").trim();
+      return suf ? `Corte Forecast ${suf}` : "Corte Forecast";
+    }
+    const mWeb = /^Edici[oó]n\s+Web\s*\([^)]*\)\s*[·\-]?\s*(.*)$/i.exec(raw);
+    if (mWeb) {
+      const suf = (mWeb[1] || "").trim();
+      return suf ? `Edición Forecast ${suf}` : "Edición Forecast";
+    }
+    return raw.slice(0, 60) || "Corte Forecast";
+  }
+
+  // Crea el escenario del corte desde el Historial de Cortes: lo lee, lo agrega a la lista, lo marca en «Comparar» y lo guarda (solo la
+  // referencia). Acepta un nombre personalizado opcional; si viene vacío usa nombreSugerido(corte). Devuelve el escenario, o null si ya existía.
+  async function crearDesdeCorte(corte, nombrePersonalizado = "") {
     if (existe(corte.corte_id)) return null;
     const d = await ForecastBD.cargar(false, corte.corte_id);
     porCorte.set(corte.corte_id, d);
     const ahora = Date.now();
+    const baseName = String(nombrePersonalizado || "").trim().slice(0, 70) || nombreSugerido(corte);
     const sc = {
       id: idDeCorte(corte.corte_id),
-      name: scenarioNameFree(`Forecast · ${String(corte.nombre || corte.corte_id).slice(0, 60)}`),
+      name: scenarioNameFree(baseName),
       description: `Corte ${corte.tipo === "oficial" ? "oficial" : "automático"} del ${String(corte.creado_en || "").slice(0, 10)} del Forecast Arándano: sus toneladas tal cual (solo lectura).`,
       overrides: {},
       color: nextScenarioColor(),
@@ -241,5 +265,5 @@ const ForecastEscenario = (() => {
     });
   });
 
-  return { ID, es, estado, agregado, kgDe, campanias, sincronizar, existe, crearDesdeCorte, quitarCorte };
+  return { ID, es, estado, agregado, kgDe, campanias, sincronizar, existe, nombreSugerido, crearDesdeCorte, quitarCorte };
 })();

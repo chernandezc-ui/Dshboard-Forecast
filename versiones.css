@@ -376,59 +376,6 @@
   outline-offset: 2px;
 }
 
-/* Pills de selección de corte en el banner del Editor de Ajustes */
-.ver-banner-lbl {
-  font-weight: 700;
-  color: #17332b;
-  white-space: nowrap;
-}
-.ver-banner-pills {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.grid-view-banner .ver-banner-pill {
-  margin-left: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid #cfd8d3;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #17332b;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  transition: border-color 140ms ease, background-color 140ms ease;
-}
-.grid-view-banner .ver-banner-pill:hover {
-  border-color: #0f6a57;
-  background: #f4faf7;
-}
-.grid-view-banner .ver-banner-pill.on {
-  border-color: #0f6a57;
-  background: #e6f4ee;
-  color: #0b5244;
-}
-.grid-view-banner .ver-banner-pill:focus-visible {
-  outline: 2px solid #0f6a57;
-  outline-offset: 2px;
-}
-.ver-banner-acts {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-}
-.grid-view-banner .ver-banner-acts button {
-  margin-left: 0;
-}
-
 /* Tabla y modal de diferencias */
 .versiones-res {
   width: 100%;
@@ -478,7 +425,6 @@
   .ver-dd-item,
   .ver-mini-btn,
   .ver-preset-btn,
-  .ver-banner-pill,
   .ver-solo-toggle,
   .ver-switch-track,
   .ver-switch-thumb {

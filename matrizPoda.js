@@ -41,18 +41,13 @@ function podaYearsReload() {
 }
 podaYearsReload();
 
-// Desde 28/29 la proyección no usa la matriz de poda (igual que el Forecast / BD_ARA): el clima de esas campañas es la matriz ENOS del Forecast.
-// Mover la poda ahí solo corre la cosecha en el tiempo, sin cambiar los kg, y el tipo de año no aplica.
-const podaConMatriz = (campaign) => {
-  const m = /^(\d{2})\//.exec(String(campaign || ""));
-  return !m || +m[1] < 28;
-};
+// Decisión de negocio: la matriz de poda está desactivada permanentemente en TODAS las campañas.
+// Mover una poda solo desplaza la cosecha en el tiempo; el rendimiento climático se gobierna exclusivamente con ENOS (Hoja4 Q:AB).
+const podaConMatriz = () => false;
 
-// Índice de PODA_YEAR_TYPES de una campaña (0 frío, 1 neutral, 2 caliente); neutral desde 28/29 (sin matriz de poda).
-function podaYearIdx(campaign) {
-  if (!podaConMatriz(campaign)) return PODA_YEAR_TYPE;
-  const i = PODA_YEAR_BY_CAMPAIGN[campaign];
-  return i === 0 || i === 2 ? i : PODA_YEAR_TYPE;
+// Índice de PODA_YEAR_TYPES: fijo en neutral (1) porque el clima se gobierna exclusivamente con ENOS (Hoja4 Q:AB).
+function podaYearIdx() {
+  return PODA_YEAR_TYPE;
 }
 
 function podaYearSet(campaign, idx) {
@@ -79,25 +74,10 @@ function podaYearSummary() {
     .join("; ");
 }
 
-// Corre fn() con TODAS las campañas en el tipo de año `idx` (0 frío, 1 neutral, 2 caliente) y deja lo rotulado como estaba: no escribe en el navegador ni en la base. Lo usan la
-// exportación de datos y el selector «Tipo de año» del panel de curvas. Mientras corre, PODA_YEAR_FORCED es true: la curva del presupuesto del Excel (baseCurveFor, excelCurveOf)
-// también se lleva a ese año, para que el presupuesto y los escenarios se comparen en las mismas condiciones.
+// Tipo de año (frío/caliente) desactivado: siempre evalúa en neutral (los cambios climáticos viven exclusivamente en ENOS).
 let PODA_YEAR_FORCED = false;
-function podaConTipoDeAnio(idx, fn) {
-  const keep = PODA_YEAR_BY_CAMPAIGN,
-    keepForced = PODA_YEAR_FORCED;
-  PODA_YEAR_BY_CAMPAIGN = {};
-  PODA_YEAR_FORCED = true;
-  if (idx !== PODA_YEAR_TYPE)
-    uniq(rows.map((r) => r.campaign)).forEach((c) => {
-      PODA_YEAR_BY_CAMPAIGN[c] = idx;
-    });
-  try {
-    return fn();
-  } finally {
-    PODA_YEAR_BY_CAMPAIGN = keep;
-    PODA_YEAR_FORCED = keepForced;
-  }
+function podaConTipoDeAnio(_idx, fn) {
+  return fn();
 }
 
 // byVariety: clean(variedad) -> { variety, w: { semana: [frío, neutral, caliente] } } (lo que se USA, con las ediciones);

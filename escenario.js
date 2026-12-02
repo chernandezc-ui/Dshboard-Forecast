@@ -74,24 +74,91 @@ function yieldTyped(r, o) {
 const YIELD_MAX = 5;
 const capYield = (v) => (v == null ? null : Math.min(v, YIELD_MAX));
 
-// Cuánto cambian los kg de un bloque según la matriz de semanas óptimas (matrizPoda.js): el kg/planta que viene del Excel × el factor de la poda ELEGIDA con el tipo de año de la
-// campaña del bloque (neutral salvo que se rotule otro en el Editor). Es la misma cuenta del F-PYA original (kg/planta × factor de la poda nueva): mismo kg/planta, misma semana y mismo
-// tipo de año dan el mismo resultado en cualquier bloque; no se divide por el factor de la poda original. Sin mover la poda y con año neutral no se aplica nada (la razón es 1 y el kg es el
-// del Excel); lo mismo sin matriz o sin factor para la variedad o la semana: nunca se inventa (kind: 'igual' | 'sinMatriz' | 'sinFactor' | 'ok').
-function podaKgRatioIn(r, o, yi) {
-  if (!podaConMatriz(r.campaign)) return { ratio: 1, kind: "igual" }; // desde 28/29 sin matriz de poda (matrizPoda.js)
-  const base = r.base_prune ?? null;
-  const nueva = podaEfectiva(r, o);
-  if (nueva == null || base == null) return { ratio: 1, kind: "igual" };
-  if (nueva === base && yi === PODA_YEAR_TYPE)
-    return { ratio: 1, kind: "igual" };
-  if (!podaMatrixLoaded()) return { ratio: 1, kind: "sinMatriz" };
-  const fn = podaFactor(r.variety, nueva, yi);
-  if (fn == null) return { ratio: 1, kind: "sinFactor", fn };
-  return { ratio: fn, kind: "ok", fn };
+// Multiplicador climático ENOS (Hoja4 Q:AB) por campaña en Escenarios / Editor de Ajustes / Gantt:
+// · Matriz de poda: desactivada permanentemente en TODAS las campañas (mover poda solo desplaza fechas).
+// · Campañas <= 27/28: base fija (NO se modifica su factor ENOS porque sus datos ya vienen ajustados).
+// · Campañas >= 28/29: cambiar la fase ENOS en el encabezado del Editor multiplica cada bloque por (factorNuevo / factorBase).
+const ESC_ENOS_FASES = [
+  "Neutro",
+  "Niño Moderado",
+  "Niño Fuerte",
+  "Niño Muy Fuerte",
+  "Niña Fuerte",
+];
+const ESC_ENOS_OVERRIDE = {}; // campania (>= 28/29) -> fase ENOS elegida en el Editor
+
+function clearEscEnosOverrides() {
+  Object.keys(ESC_ENOS_OVERRIDE).forEach((k) => delete ESC_ENOS_OVERRIDE[k]);
 }
-function podaKgRatio(r, o) {
-  return podaKgRatioIn(r, o, podaYearIdx(r.campaign));
+
+function escCampPermiteEnos(camp) {
+  const m = /^(\d{2})\//.exec(String(camp || ""));
+  return !!m && +m[1] >= 28;
+}
+
+function escFaseEnosBase(camp) {
+  const r = rows.find((x) => x.campaign === camp && x._faseEnos);
+  return r ? r._faseEnos : "Neutro";
+}
+
+function escFactorEnosHoja4(r, faseNueva) {
+  const cached =
+    typeof ForecastBD !== "undefined" && typeof ForecastBD.ultimo === "function"
+      ? ForecastBD.ultimo()
+      : null;
+  const params =
+    (typeof DATA !== "undefined" && Array.isArray(DATA?.paramEnos) && DATA.paramEnos.length
+      ? DATA.paramEnos
+      : cached?.paramEnos) || [];
+  if (!params.length) return null;
+  const nk = (s) =>
+    String(s ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  const edad = Math.min(Math.max(Number(r._edadCampania) || 3, 1), 3);
+  const vn = nk(r.variety);
+  const fn = nk(r.company);
+  const findP = (vKey) =>
+    params.find((p) => nk(p.variedad) === vKey && Number(p.edad_campania) === edad);
+  const pRow =
+    findP(`${vn} / ${fn}`) ||
+    findP(vn) ||
+    findP("mix de variedades") ||
+    findP("nueva variedad");
+  if (!pRow) return null;
+  const colMap = {
+    Neutro: "f_neutro",
+    "Niño Moderado": "f_nino_mod",
+    "Niño Fuerte": "f_nino_fuerte",
+    "Niño Muy Fuerte": "f_nino_muy_fuerte",
+    "Niña Fuerte": "f_nina_fuerte",
+    "Niña Muy Fuerte": "f_nina_fuerte",
+  };
+  const col = colMap[faseNueva] || "f_neutro";
+  return pRow[col] != null ? Number(pRow[col]) : null;
+}
+
+function podaKgRatioIn(r, enosMap = ESC_ENOS_OVERRIDE) {
+  // Matriz de poda apagada en todas las campañas; solo aplica factor ENOS en >= 28/29 si el escenario/usuario cambió la fase ENOS de la campaña.
+  if (!r || !escCampPermiteEnos(r.campaign)) return { ratio: 1, kind: "igual" };
+  const map = enosMap || {};
+  const faseOv = map[r.campaign];
+  if (!faseOv || faseOv === (r._faseEnos || "Neutro")) {
+    return { ratio: 1, kind: "igual" };
+  }
+  const fNuevo = escFactorEnosHoja4(r, faseOv);
+  const fBase = r._impactoEnos != null && r._impactoEnos > 0 ? Number(r._impactoEnos) : 1.0;
+  if (fNuevo == null || !(fBase > 0)) return { ratio: 1, kind: "igual" };
+  const ratio = fNuevo / fBase;
+  return Math.abs(ratio - 1) < 1e-6
+    ? { ratio: 1, kind: "igual" }
+    : { ratio, kind: "ok", fn: fNuevo, enos: true };
+}
+function podaKgRatio(r, o, enosMap = ESC_ENOS_OVERRIDE) {
+  return podaKgRatioIn(r, enosMap);
 }
 
 // Cuántos kg de un conjunto de bloques vienen del efecto de la poda con los ajustes actuales (scenario = null) o los de
@@ -100,12 +167,13 @@ function podaKgRatio(r, o) {
 // conserva su curva y no hay efecto). curveForRow deja marcas de aviso en la fila: se restauran.
 function podaKgDelta(rs, scenario = null) {
   const overrides = scenario ? scenario.overrides || {} : state.overrides;
+  const enosMap = scenario ? scenario.enosPorCampania || {} : ESC_ENOS_OVERRIDE;
   const out = { dKg: 0, moved: 0, sin: new Map() };
   const sum = (a) => a.reduce((x, y) => x + y, 0);
   rs.forEach((r) => {
     const o = overrides[rowKey(r)];
     if (!o || !o.targetPrune || yieldTyped(r, o)) return; // con kg/planta digitado la matriz no se aplica: no hay efecto que medir
-    const q = podaKgRatio(r, o);
+    const q = podaKgRatio(r, o, enosMap);
     if (q.kind === "igual" || q.kind === "sinMatriz") return;
     const keep = [
       r._sinCurvaParaPoda,
@@ -113,9 +181,9 @@ function podaKgDelta(rs, scenario = null) {
       r._edicionPodaLejana,
     ];
     delete r._sinCurvaParaPoda;
-    const withEffect = sum(curveForRow(r, o));
+    const withEffect = sum(curveForRow(r, o, true, enosMap));
     const moved = !r._sinCurvaParaPoda;
-    const raw = sum(curveForRow(r, o, false));
+    const raw = sum(curveForRow(r, o, false, enosMap));
     [r._sinCurvaParaPoda, r._edicionPodaSustituta, r._edicionPodaLejana] = keep;
     if (!moved) return;
     if (q.kind === "sinFactor")
@@ -243,7 +311,7 @@ function matchingCurve(r) {
 
 // conPoda = false devuelve la curva SIN el efecto de la semana de poda de la matriz (para mostrar el kg del cuadro y
 // para medir ese efecto). El efecto solo se aplica cuando la curva del bloque se recalcula con su poda nueva.
-function curveForRow(r, o, conPoda = true) {
+function curveForRow(r, o, conPoda = true, enosMap = ESC_ENOS_OVERRIDE) {
   // Rendimiento objetivo (kg/planta): reemplaza el Kg Total real del bloque, igual que
   // en el Excel (Kg Total = kg/Planta × Plantas). Sin dato de plantas no se puede aplicar.
   // kgObj = kg del bloque en el escenario. Un bloque que el presupuesto trae en 0 kg también recibe el digitado: se reparte con los %
@@ -252,7 +320,7 @@ function curveForRow(r, o, conPoda = true) {
   const typed = yieldTyped(r, o);
   const kgObj = typed ? capYield(o.targetYield) * r.plants : kgBase;
   const factor = kgBase > 0 ? kgObj / kgBase : 1;
-  const pk = conPoda && !typed ? podaKgRatio(r, o).ratio : 1;
+  const pk = conPoda && !typed ? podaKgRatio(r, o, enosMap).ratio : 1;
   const c = matchingCurve(r);
   const sinMover = () => curveSinMover(r, kgBase, kgObj, factor);
 
@@ -547,9 +615,25 @@ function baseCurveFor(r, conPoda = true) {
     r._edicionPodaSustituta,
     r._edicionPodaLejana,
   ];
-  const out = curveForRow(r, (b.overrides || {})[rowKey(r)] || {}, conPoda);
+  const out = curveForRow(
+    r,
+    (b.overrides || {})[rowKey(r)] || {},
+    conPoda,
+    b.enosPorCampania || {},
+  );
   [r._sinCurvaParaPoda, r._edicionPodaSustituta, r._edicionPodaLejana] = keep;
   return out;
+}
+
+function pendingEnosCount() {
+  const ed = state.editingScenarioId
+    ? state.scenarios.find((s) => s.id === state.editingScenarioId)
+    : null;
+  const ref = ed
+    ? ed.enosPorCampania || {}
+    : baseScenario()?.enosPorCampania || {};
+  const keys = uniq([...Object.keys(ESC_ENOS_OVERRIDE), ...Object.keys(ref)]);
+  return keys.filter((k) => (ESC_ENOS_OVERRIDE[k] || "") !== (ref[k] || "")).length;
 }
 
 function sameOverride(a, b) {
@@ -725,10 +809,11 @@ function aggregate(rs, scenario = null, conPoda = true) {
     delete r._edicionPodaLejana;
 
     const overrides = scenario ? scenario.overrides || {} : state.overrides;
+    const enosMap = scenario ? scenario.enosPorCampania || {} : ESC_ENOS_OVERRIDE;
     const o = overrides[rowKey(r)] || {};
     ha += +r.ha_prod || 0;
 
-    const ccv = curveForRow(r, o, conPoda);
+    const ccv = curveForRow(r, o, conPoda, enosMap);
     ccv.forEach((v, i) => {
       cur[i] += v;
     });
@@ -2797,7 +2882,7 @@ function simCmpBarSync() {
       base: !!want.base && hasScen && !soloCortes,
       peak: !!want.peak && !c.multi,
       focus: !!want.focus && hasScen && !c.multi && !soloCortes,
-      year: podaMatrixLoaded() && !soloCortes, // «Tipo de año» sirve en todas las vistas (calcula todo el panel en ese año)
+      year: false, // Tipo de año (frío/caliente/neutro) desactivado: el clima se gestiona solo con ENOS (Hoja4 Q:AB)
     };
     bar.querySelectorAll("[data-ctl]").forEach((el) => {
       el.hidden = !show[el.dataset.ctl];
@@ -2872,6 +2957,12 @@ function scenarioCampaigns(s) {
     : s.overrides;
   Object.keys(src || {}).forEach((k) => {
     const c = k.split("|")[1];
+    if (c) set.add(c);
+  });
+  const enosSrc = isExcelScenario(s)
+    ? baseScenario()?.enosPorCampania
+    : s.enosPorCampania;
+  Object.keys(enosSrc || {}).forEach((c) => {
     if (c) set.add(c);
   });
   return set;
@@ -2967,9 +3058,18 @@ function scenarioRowsHtml(visible) {
 function scenarioRowHtml(s, { baseName, campsNow, ico }) {
   const editing = state.editingScenarioId === s.id;
   const n = Object.keys(s.overrides || {}).length;
-  const modLabel = n
-    ? `${n} bloque${n === 1 ? "" : "s"} modificado${n === 1 ? "" : "s"}`
-    : "sin ajustes propios";
+  const enosEntries = Object.entries(s.enosPorCampania || {})
+    .filter(([c, v]) => c && v)
+    .sort((a, b) => campaignOrder(a[0]) - campaignOrder(b[0]));
+  const nEnos = enosEntries.length;
+  const enosSummary = enosEntries.map(([c, v]) => `${c}: ${v}`).join(" · ");
+  const enosShort = nEnos
+    ? `ENOS ${enosEntries[0][0]}: ${enosEntries[0][1]}${nEnos > 1 ? ` +${nEnos - 1}` : ""}`
+    : "";
+  const modParts = [];
+  if (n) modParts.push(`${n} bloque${n === 1 ? "" : "s"} modificado${n === 1 ? "" : "s"}`);
+  if (nEnos) modParts.push(`${nEnos} camp. ENOS (${enosSummary})`);
+  const modLabel = modParts.length ? modParts.join(" · ") : "sin ajustes propios";
   const dateLabel = s.updatedAt
     ? `${s.updatedAt !== s.createdAt ? "Actualizado" : "Creado"} ${formatDateTime(s.updatedAt)}`
     : "";
@@ -3010,12 +3110,13 @@ function scenarioRowHtml(s, { baseName, campsNow, ico }) {
           <span class="scenario-dot" style="background:${safeColor}"></span>
           <input type="color" class="scenario-color-input" data-color="${sid}" value="${safeColor}" title="Cambiar color de este escenario">
         </span>
-        <span class="scen-row-main"><span class="scen-row-name${state.highlightScenario === s.id ? " hl-active" : ""}" data-hl="${sid}" title="${isFc ? "Clic para resaltar el Forecast en la curva. Se cambia en Forecast Arándano" : "Clic para resaltar este escenario en la curva (sus ajustes se ven en el Editor, en solo lectura). Para cambiarlo, usa el lápiz «Modificar»"}">${escapeHtml(s.name)}</span>${s.description ? `<small class="scen-row-desc${state.highlightScenario === s.id ? " open" : ""}" title="${escapeHtml(s.description)}">${escapeHtml(s.description)}</small>` : ""}<small class="scen-row-desc scen-row-camps">${isXl ? "Presupuesto original del Excel, sin ajustes" : isFc ? (fcEstado === "listo" ? `Toneladas del Forecast · ${escapeHtml(scCamps[0] || "")}–${escapeHtml(scCamps[scCamps.length - 1] || "")}` : fcEstado === "leyendo" ? "Leyendo el corte del Forecast…" : `No se pudo leer el corte: ${escapeHtml(fcEstado)}`) : scCamps.length ? `Cambia ${escapeHtml(scCamps.join(" · "))} · ${n} bloque${n === 1 ? "" : "s"}` : "Sin ajustes propios"}</small></span>
-        ${isBase ? '<span class="scen-base-tag" title="Presupuesto: todo se compara contra él">PPTO</span>' : ""}${isXl ? '<span class="scen-base-tag" title="El presupuesto del archivo de Excel, sin ajustes: pasó a ser un escenario porque otro es el presupuesto">EXCEL</span>' : ""}${isFc ? '<span class="scen-base-tag" title="Corte activo del Forecast Arándano: se lee de su base, no se guarda ni se modifica aquí">FORECAST</span>' : ""}
+        <span class="scen-row-main"><span class="scen-row-name${state.highlightScenario === s.id ? " hl-active" : ""}" data-hl="${sid}" title="${isFc ? "Clic para resaltar el Forecast en la curva. Se cambia en Forecast Arándano" : "Clic para resaltar este escenario en la curva (sus ajustes se ven en el Editor, en solo lectura). Para cambiarlo, usa el lápiz «Modificar»"}">${escapeHtml(s.name)}</span>${s.description ? `<small class="scen-row-desc${state.highlightScenario === s.id ? " open" : ""}" title="${escapeHtml(s.description)}">${escapeHtml(s.description)}</small>` : ""}<small class="scen-row-desc scen-row-camps">${isXl ? "Presupuesto original del Excel, sin ajustes" : isFc ? (fcEstado === "listo" ? `Toneladas del Forecast · ${escapeHtml(scCamps[0] || "")}–${escapeHtml(scCamps[scCamps.length - 1] || "")}` : fcEstado === "leyendo" ? "Leyendo el corte del Forecast…" : `No se pudo leer el corte: ${escapeHtml(fcEstado)}`) : scCamps.length ? `Cambia ${escapeHtml(scCamps.join(" · "))}${n ? ` · ${n} bloque${n === 1 ? "" : "s"}` : ""}${nEnos ? ` · ${nEnos} ENOS` : ""}` : "Sin ajustes propios"}</small></span>
+        ${isBase ? '<span class="scen-base-tag" title="Presupuesto: todo se compara contra él">PPTO</span>' : ""}${isXl ? '<span class="scen-base-tag" title="El presupuesto del archivo de Excel, sin ajustes: pasó a ser un escenario porque otro es el presupuesto">EXCEL</span>' : ""}${isFc ? '<span class="scen-base-tag" title="Corte activo del Forecast Arándano: se lee de su base, no se guarda ni se modifica aquí">FORECAST</span>' : ""}${!isXl && !isFc && enosShort ? `<span class="scen-enos-tag" title="Clima ENOS guardado en este escenario: ${escapeHtml(enosSummary)}">${escapeHtml(enosShort)}</span>` : ""}
         ${impactHtml}
         <span class="scen-row-acts">
           ${isFc ? "" : `<button type="button" class="ibtn sm${isBase ? " on" : ""}" data-base="${sid}" title="${isBase ? "Quitar como presupuesto (vuelve el presupuesto del Excel)" : isXl ? "Volver a usar el presupuesto del Excel como presupuesto" : "Usar como presupuesto: todo se compara contra él"}" aria-label="${isBase ? "Quitar como presupuesto" : isXl ? "Usar el presupuesto del Excel como presupuesto" : "Usar como presupuesto"}"><span class="base-star" aria-hidden="true">${isBase ? "★" : "☆"}</span></button>`}
           ${isXl || isFc ? "" : btn("data-edit", "edit", "Modificar este escenario")}
+          ${isFc && s.id !== ForecastEscenario.ID ? btn("data-rename-fc", "edit", "Renombrar este escenario Forecast") : ""}
           ${isXl || isFc ? "" : btn("data-dup", "copy", "Duplicar")}
           ${isXl || isFc ? "" : btn("data-dl", "download", "Descargar como archivo")}
           ${isXl || s.id === ForecastEscenario.ID ? "" : btn("data-del", "trash", isFc ? "Quitar de Escenarios (el corte sigue en el Forecast)" : "Eliminar", "danger")}
@@ -3085,6 +3186,27 @@ function wireScenarioSimpleActions() {
     el.addEventListener("click", (e) =>
       editScenarioInPlace(e.currentTarget.dataset.edit),
     );
+  });
+
+  document.querySelectorAll("[data-rename-fc]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const id = e.currentTarget.dataset.renameFc;
+      const s = state.scenarios.find((x) => x.id === id);
+      if (!s) return;
+      const nuevo = window.prompt(
+        "Nuevo nombre para este escenario Forecast:",
+        s.name,
+      );
+      if (nuevo === null) return;
+      const limpio = nuevo.trim().slice(0, 70);
+      if (!limpio || limpio === s.name) return;
+      s.name = limpio;
+      s.updatedAt = Date.now();
+      persistScenarios();
+      renderScenarios();
+      renderSim();
+      showToast(`Escenario renombrado a «${s.name}».`, "ok");
+    });
   });
 
   document.querySelectorAll("[data-dup]").forEach((el) => {
@@ -3196,6 +3318,10 @@ function editScenarioInPlace(id) {
   }
 
   state.overrides = JSON.parse(JSON.stringify(scenario.overrides || {}));
+  clearEscEnosOverrides();
+  if (scenario.enosPorCampania && typeof scenario.enosPorCampania === "object") {
+    Object.assign(ESC_ENOS_OVERRIDE, scenario.enosPorCampania);
+  }
   if (gridViewScenario()) state.highlightScenario = null; // se pasa a EDITAR: el cuadro vuelve a mostrar (y editar) los ajustes actuales
   state.editingScenarioId = id;
   if ($("scenarioName")) $("scenarioName").value = scenario.name;
@@ -3283,6 +3409,11 @@ function undoLast() {
 // Quita TODOS los ajustes actuales y deja el Editor, el Gantt y la curva en el escenario base (el presupuesto, o los ajustes del
 // escenario elegido como base). Los escenarios guardados no se tocan. Lo usan "Descartar cambios", el cambio de base y, tras guardar, el panel.
 function resetCurrentAdjustments() {
+  clearEscEnosOverrides();
+  const bEnos = baseScenario()?.enosPorCampania;
+  if (bEnos && typeof bEnos === "object") {
+    Object.assign(ESC_ENOS_OVERRIDE, bEnos);
+  }
   state.overrides = JSON.parse(JSON.stringify(baseOverrides()));
   state.editingScenarioId = null;
   state.currentColor = null;
@@ -3549,13 +3680,25 @@ function gridScenarioKg(r, o, conPoda = true) {
 // digitado calculado × plantas = kg). Mismo kg/planta, misma semana y mismo año dan el mismo resultado. Sin mover la poda y con año neutral es el del Excel tal cual. De paso calcula lo que
 // sería en la semana óptima (valueOpt) para el globo. Nunca se inventa: sin matriz, sin poda base, sin factor para la poda elegida o sin kg/planta base devuelve value = null y el motivo en `why`.
 function gridYieldCalc(r, base, o) {
+  const week = podaEfectiva(r, o || {});
+  if (!podaConMatriz(r.campaign)) {
+    if (base == null) return { value: null, why: "sinKg" };
+    const qEnos = podaKgRatioIn(r);
+    const valEnos = qEnos.kind === "ok" ? base * qEnos.ratio : base;
+    return {
+      value: valEnos,
+      why: "ok",
+      week,
+      yi: PODA_YEAR_TYPE,
+      moved: qEnos.kind === "ok",
+      enos: qEnos.kind === "ok",
+      fn: qEnos.fn,
+      sinMatriz: true,
+      valueOpt: null,
+    };
+  }
   if (!podaMatrixLoaded()) return { value: null, why: "sinMatriz" };
   if (r.base_prune == null) return { value: null, why: "sinPoda" };
-  const week = podaEfectiva(r, o || {});
-  if (!podaConMatriz(r.campaign))
-    return base == null
-      ? { value: null, why: "sinKg" }
-      : { value: base, why: "ok", week, yi: PODA_YEAR_TYPE, moved: false, sinMatriz: true, valueOpt: null }; // desde 28/29 la poda no cambia los kg
   const yi = podaYearIdx(r.campaign);
   const moved = week !== r.base_prune || yi !== PODA_YEAR_TYPE;
   const fn = podaFactor(r.variety, week, yi);
@@ -3586,15 +3729,6 @@ function gridViewScenario() {
       ? state.scenarios.find((x) => x.id === hl) || null
       : null;
   return ForecastEscenario.es(s) ? null : s; // un Forecast no tiene ajustes que mostrar en el Editor
-}
-
-// Corte de presupuesto que se inspecciona en el Editor de Ajustes cuando «Solo estos cortes» está activo.
-function gridViewCorte() {
-  if (typeof Versiones === "undefined" || !Versiones.contextoCortes) return null;
-  const sel = getFilterValue("campaign");
-  const camps = sel.size ? [...sel] : viewCamps();
-  const ctx = Versiones.contextoCortes(camps);
-  return ctx && ctx.solo ? ctx : null;
 }
 
 // Al resaltar un escenario guardado, el filtro de Campaña pasa a la campaña que ESE escenario modifica (la del mayor número de bloques si toca varias),
@@ -3631,9 +3765,8 @@ function gridCellModel(r, soloActual = false) {
     sourceCampaign: null,
     averagedOver: null,
   };
-  const vc = soloActual ? null : gridViewCorte();
-  const vs = soloActual || vc ? null : gridViewScenario();
-  const o = vc ? {} : (vs ? vs.overrides || {} : state.overrides)[key] || {};
+  const vs = soloActual ? null : gridViewScenario();
+  const o = (vs ? vs.overrides || {} : state.overrides)[key] || {};
   const calc = gridYieldCalc(r, info.value, o);
   return {
     key,
@@ -3647,8 +3780,8 @@ function gridCellModel(r, soloActual = false) {
     yieldTyped: capYield(o.targetYield ?? null),
     yieldCalc: calc.value,
     calc,
-    kg: vc ? baseCurve(r).reduce((a, b) => a + b, 0) : gridScenarioKg(r, o),
-    kgBase: (vc ? baseCurve(r) : baseCurveFor(r)).reduce((a, b) => a + b, 0),
+    kg: gridScenarioKg(r, o),
+    kgBase: baseCurveFor(r).reduce((a, b) => a + b, 0),
     sinCurva: !!r._sinCurvaPropia,
     cond: r.condition || "",
     // Lo que comparan los filtros de arriba (los mismos campos que filteredRows).
@@ -3781,22 +3914,20 @@ function editGridResort() {
 }
 
 function editGridBuildData() {
-  const vc = gridViewCorte();
-  const srcRows = vc ? vc.editorCorte.rows : rows;
-  _gridYieldIndex = buildYieldFallbackIndex(srcRows);
-  _gridCamps = uniq(srcRows.map((r) => r.campaign)).sort(
+  _gridYieldIndex = buildYieldFallbackIndex(rows);
+  _gridCamps = uniq(rows.map((r) => r.campaign)).sort(
     (a, b) => campaignOrder(a) - campaignOrder(b),
   );
   _gridGroups = new Map();
   _gridKeyIndex = new Map();
   // Detectar bloques con doble condición en el mismo (company, module, variety) para no sobrescribirlos
   const condByBase = new Map();
-  srcRows.forEach((r) => {
+  rows.forEach((r) => {
     const bk = [r.company, r.module, r.variety].join("|");
     if (!condByBase.has(bk)) condByBase.set(bk, new Set());
     condByBase.get(bk).add(r.condition || "");
   });
-  srcRows.forEach((r) => {
+  rows.forEach((r) => {
     const bk = [r.company, r.module, r.variety].join("|");
     const splitCond = (condByBase.get(bk)?.size || 0) > 1;
     const gid = splitCond ? `${bk}|${r.condition || ""}` : bk;
@@ -3832,15 +3963,6 @@ function editGridBuildData() {
 }
 
 function editGridUpdateCount() {
-  const vc = gridViewCorte();
-  if (vc) {
-    if ($("editGridCount")) {
-      $("editGridCount").textContent =
-        `${_gridGroups.size} módulo-variedad · viendo «${vc.editorCorte.nombre}» (solo lectura)`;
-    }
-    if ($("editGridResetAll")) $("editGridResetAll").disabled = true;
-    return;
-  }
   // "combinaciones" = el total en el archivo (la tabla siempre las muestra todas).
   // "editables ahora" = cuántas de esas coinciden con el filtro activo (0 si no hay filtro).
   // "modificadas" = TODOS los ajustes activos, aunque estén fuera del filtro actual — es lo
@@ -3944,7 +4066,7 @@ function gridRefreshKey(key) {
 }
 
 const gridCellEditable = (cell, i, campo = "y") => {
-  if (gridViewCorte() || gridViewScenario()) return false;
+  if (gridViewScenario()) return false;
   const c = cell.getData()._c[i];
   return !!c && editGridRowMatchesFilter(c.f) && !(campo === "p" && c.hecha);
 };
@@ -4054,8 +4176,10 @@ function gridFmtYieldCalc(cell, i) {
       }[q.why] || "";
     return `<span class="gc-na" title="${why}: no se puede calcular el kg/planta con la poda elegida">—</span>`;
   }
-  const how = q.sinMatriz
-    ? `Desde 28/29 no se usa la matriz de poda (el clima lo pone la matriz ENOS del Forecast): es el kg/plt del Excel ${c.baseYield.toFixed(2)}`
+  const how = q.enos
+    ? `kg/plt base ${c.baseYield.toFixed(2)} ajustado por ENOS (Hoja4: ${Math.round((q.fn || 1) * 100)}%) → ${Number(q.value).toFixed(2)}`
+    : q.sinMatriz
+    ? `Sin matriz de poda (solo ENOS): kg/plt base ${c.baseYield.toFixed(2)}`
     : q.moved
     ? `kg/plt del Excel ${c.baseYield.toFixed(2)} × factor de la matriz de la poda ${q.podaMovida ? "elegida" : "del presupuesto"} (${q.week}) en ${PODA_YEAR_TYPES[q.yi].label.toLowerCase()} ${q.fn.toFixed(2)}`
     : `Poda sin mover (${c.basePrune}) y año neutral: es el kg/plt del Excel ${c.baseYield.toFixed(2)}`;
@@ -4063,47 +4187,47 @@ function gridFmtYieldCalc(cell, i) {
     q.valueOpt != null
       ? `. En su semana óptima (${q.optText}) sería ${Number(q.valueOpt).toFixed(2)}`
       : "";
-  return `<span title="${how}${opt}">${Number(q.value).toFixed(2)}</span>`;
+  const cls = q.enos ? ' class="cell-mod"' : "";
+  return `<span${cls} title="${how}${opt}">${Number(q.value).toFixed(2)}</span>`;
 }
 
-// Encabezado de cada campaña del Editor: el nombre y el selector del tipo de año (Frío / Neutral / Caliente). Cambiarlo recalcula el kg/planta
-// calculado, los kg y el Gantt de esa campaña (podaYearSet, matrizPoda.js). Los eventos del selector no deben llegar a la tabla (seleccionaría la columna).
+// Encabezado de cada campaña del Editor: <= 27/28 es base fija; >= 28/29 permite cambiar la fase ENOS (Hoja4 Q:AB).
 function gridYearHeader(camp) {
   const wrap = document.createElement("div");
   wrap.className = "yt-head";
   const name = document.createElement("span");
   name.textContent = camp;
-  if (!podaConMatriz(camp)) {
+  if (!escCampPermiteEnos(camp)) {
     const tag = document.createElement("span");
     tag.className = "yt-na";
-    tag.textContent = "Sin matriz de poda";
-    tag.title = "Desde 28/29 no se usa la matriz de poda ni el tipo de año: mover la poda solo corre la cosecha en el tiempo. El clima de la campaña es la matriz ENOS del Forecast.";
+    tag.textContent = "Base fija (≤ 27/28)";
+    tag.title = "Hasta la campaña 27/28 los datos ya están cerrados/ajustados: no se aplica cambio ENOS ni matriz de poda.";
     wrap.append(name, tag);
     return wrap;
   }
+  const baseFase = escFaseEnosBase(camp);
+  const curFase = ESC_ENOS_OVERRIDE[camp] || baseFase;
   const sel = document.createElement("select");
-  sel.className = "yt-sel";
-  PODA_YEAR_TYPES.forEach((t, k) => {
+  sel.className = "yt-sel yt-1";
+  sel.setAttribute("aria-label", `Fase ENOS campaña ${camp}`);
+  ESC_ENOS_FASES.forEach((f) => {
     const op = document.createElement("option");
-    op.value = k;
-    op.textContent = t.label;
+    op.value = f;
+    op.textContent = `ENOS: ${f}`;
+    if (f === curFase) op.selected = true;
     sel.appendChild(op);
   });
-  const paint = () => {
-    sel.value = String(podaYearIdx(camp));
-    sel.className = `yt-sel yt-${podaYearIdx(camp)}`;
-  }; // el color sale del tipo: celeste frío, verde neutral, rojo caliente (styles.css)
-  sel.title =
-    "Tipo de año de la campaña (neutral por defecto, como el Excel del presupuesto). Cambia el factor de la matriz de poda con que se calculan el kg/plt calc., los kg y el Gantt de esta campaña, en todos los escenarios, aunque la poda no se mueva: el presupuesto está hecho con año neutral, y un año caliente o frío rinde más o menos que él.";
-  paint();
+  sel.title = "Factor climático ENOS (Hoja4 Q:AB). Multiplica el rendimiento de todos los bloques de esta campaña (>= 28/29). La matriz de poda está desactivada.";
   ["mousedown", "mouseup", "click", "dblclick", "pointerdown"].forEach((ev) =>
     sel.addEventListener(ev, (x) => x.stopPropagation()),
   );
   sel.addEventListener("change", () => {
-    podaYearSet(camp, +sel.value);
-    paint();
+    if (sel.value === baseFase) delete ESC_ENOS_OVERRIDE[camp];
+    else ESC_ENOS_OVERRIDE[camp] = sel.value;
     gridRefreshAll();
+    markScenarioDirty();
     scheduleRenderSim();
+    if (typeof renderGanttEdit === "function") renderGanttEdit();
   });
   wrap.append(name, sel);
   return wrap;
@@ -4364,7 +4488,7 @@ function refreshEditGridVisuals() {
 // Aplica la celda-campaña `i` de una fila del cuadro al escenario actual (con deshacer).
 function gridApplyCell(data, i) {
   const c = data._c[i];
-  if (!c || gridViewCorte() || gridViewScenario()) return; // viendo un corte o escenario guardado: no se escribe nada
+  if (!c || gridViewScenario()) return; // viendo los ajustes de un escenario guardado: no se escribe nada
   editGridApplyRow({
     _key: c.key,
     _basePrune: c.basePrune,
@@ -4623,28 +4747,6 @@ function editGridObservePanel() {
 function editGridSyncView() {
   const el = $("gridViewBanner");
   if (!el) return;
-  const vc = gridViewCorte();
-  if (vc) {
-    const pills = vc.todos
-      .map((ct) => {
-        const on = ct.id === vc.editorCorte.id;
-        const tn =
-          ct.kgCamp != null ? ` · ${fmt(Math.round(ct.kgCamp / 1000))} t` : "";
-        return `<button type="button" class="ver-banner-pill${on ? " on" : ""}" data-ver-editor="${escapeHtml(ct.id)}" aria-pressed="${on ? "true" : "false"}"><span class="versiones-dot" style="background:${ct.color}"></span>${escapeHtml(ct.nombre)}${tn}</button>`;
-      })
-      .join("");
-    const difTarget = vc.todos.find((x) => !x.esActual);
-    el.innerHTML =
-      `<span class="ver-banner-lbl">Solo cortes (solo lectura):</span>` +
-      `<span class="ver-banner-pills" role="group" aria-label="Elegir corte a inspeccionar en el Editor">${pills}</span>` +
-      `<span class="ver-banner-acts">` +
-      (difTarget
-        ? `<button type="button" data-ver-dif="${escapeHtml(difTarget.id)}">Ver diferencias</button>`
-        : "") +
-      `<button type="button" data-ver-salir>Volver a editar</button></span>`;
-    el.hidden = false;
-    return;
-  }
   const vs = gridViewScenario();
   if (!vs) {
     el.hidden = true;
@@ -4775,6 +4877,9 @@ function downloadScenario(id) {
     createdAt: s.createdAt || Date.now(),
     color: s.color,
     overrides: s.overrides || {},
+    ...(s.enosPorCampania && Object.keys(s.enosPorCampania).length
+      ? { enosPorCampania: { ...s.enosPorCampania } }
+      : {}),
   };
   downloadJSON(`Escenario_${scenarioFileSlug(s.name)}.json`, payload);
   showToast(
@@ -4793,6 +4898,9 @@ function duplicateScenario(id) {
     name: `${s.name} (copia)`,
     description: s.description || "",
     overrides: JSON.parse(JSON.stringify(s.overrides || {})),
+    ...(s.enosPorCampania && Object.keys(s.enosPorCampania).length
+      ? { enosPorCampania: { ...s.enosPorCampania } }
+      : {}),
     color: nextScenarioColor(),
     createdAt: Date.now(),
     updatedAt: Date.now(),
@@ -4843,7 +4951,7 @@ function confirmDiscardAdjustments() {
 }
 
 function markScenarioDirty() {
-  _scenarioDirty = pendingAdjustmentKeys().length > 0;
+  _scenarioDirty = pendingAdjustmentKeys().length > 0 || pendingEnosCount() > 0;
   updateSaveScenarioButtons();
 }
 
@@ -4854,7 +4962,7 @@ function updateSaveScenarioButtons() {
   const scenario = state.editingScenarioId
     ? state.scenarios.find((s) => s.id === state.editingScenarioId)
     : null;
-  const n = pendingAdjustmentKeys().length;
+  const n = pendingAdjustmentKeys().length + pendingEnosCount();
   const setLabel = (id, text) => {
     const el = $(id);
     if (el) {
@@ -4895,7 +5003,18 @@ function updateSaveScenarioButtons() {
       ? `Deshacer: ${lastUndo.label}`
       : "Deshacer el último cambio (de a uno por clic)";
   }
-  if ($("scenDiscard")) $("scenDiscard").disabled = !n && !scenario;
+  if ($("scenDiscard")) $("scenDiscard").disabled = !n && !scenario && !Object.keys(ESC_ENOS_OVERRIDE).length;
+  if ($("scenPublishForecast")) {
+    const enosN = Object.keys(ESC_ENOS_OVERRIDE).length;
+    const tieneCambiosFc =
+      enosN > 0 ||
+      pendingAdjustmentKeys().some((k) => {
+        const c = k.split("|")[1] || "";
+        const m = /^(\d{2})\//.exec(c);
+        return m && +m[1] >= 27;
+      });
+    $("scenPublishForecast").disabled = !tieneCambiosFc;
+  }
   if ($("cancelEditScenario")) $("cancelEditScenario").hidden = !scenario;
   const box = document.querySelector("#scenPanel .scen-now");
   if (box) box.classList.toggle("dirty", _scenarioDirty);
@@ -4934,11 +5053,13 @@ function updateSaveScenarioButtons() {
 function createScenarioFromCurrentOverrides(name) {
   const trimmedName = name.trim();
   const description = ($("scenarioDescription")?.value || "").trim();
+  const enosCopy = { ...ESC_ENOS_OVERRIDE };
   const s = {
     id: "s" + Date.now(),
     name: trimmedName || `Escenario ${state.scenarios.length + 1}`,
     description,
     overrides: JSON.parse(JSON.stringify(state.overrides)),
+    ...(Object.keys(enosCopy).length ? { enosPorCampania: enosCopy } : {}),
     // Color fijo por escenario desde que se crea (no cambia aunque se borren otros); ver nextScenarioColor. Si se eligió uno a mano, ese.
     color: state.currentColor || nextScenarioColor(),
     createdAt: Date.now(),
@@ -4961,6 +5082,9 @@ function saveCurrentAsScenario(name) {
       scenario.name = name.trim() || scenario.name;
       scenario.description = ($("scenarioDescription")?.value || "").trim();
       scenario.overrides = JSON.parse(JSON.stringify(state.overrides));
+      const enosCopy = { ...ESC_ENOS_OVERRIDE };
+      if (Object.keys(enosCopy).length) scenario.enosPorCampania = enosCopy;
+      else delete scenario.enosPorCampania;
       scenario.updatedAt = Date.now();
       addToCompareIfRoom(scenario.id, true);
       persistScenarios();
@@ -5140,6 +5264,159 @@ function wireScenarioSaveForm() {
     "input",
     updateSaveScenarioButtons,
   );
+
+  // Promoción en 1 clic: Escenarios / Gantt -> Nuevo Corte en forecast_arandano.db (Flujo Verdad Única)
+  let _pubPayload = null;
+  const _normK = (s) =>
+    String(s ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+
+  async function prepararPayloadPublicacionFc() {
+    let fcData =
+      typeof ForecastBD !== "undefined" && typeof ForecastBD.ultimo === "function"
+        ? ForecastBD.ultimo()
+        : null;
+    if (!fcData && typeof ForecastBD !== "undefined") {
+      fcData = await ForecastBD.cargar(false);
+    }
+    const filasFc = (fcData?.filas || []).filter((f) => f.version === "OPERACIONES");
+    const porClave = new Map();
+    filasFc.forEach((f) => {
+      const fundoC = _normK(f.fundo).includes("qali") ? "qali" : _normK(f.fundo).includes("cerro") ? "acp" : _normK(f.fundo);
+      const k = [_normK(f.campania), fundoC, _normK(f.modulo), _normK(f.variedad), _normK(f.condicion)].join("|");
+      if (!porClave.has(k)) porClave.set(k, []);
+      porClave.get(k).push(f);
+    });
+
+    const cambiosFilas = [];
+    const campsTocadas = new Set(Object.keys(ESC_ENOS_OVERRIDE));
+    let omitidosProtegidos = 0;
+
+    pendingAdjustmentKeys().forEach((rk) => {
+      const r = rows.find((x) => rowKey(x) === rk);
+      const ov = state.overrides[rk];
+      if (!r || !ov) return;
+      const m = /^(\d{2})\//.exec(String(r.campaign || ""));
+      if (!m || +m[1] < 27) {
+        omitidosProtegidos++;
+        return;
+      }
+      const fundoC = _normK(r.company).includes("qali") ? "qali" : _normK(r.company).includes("cerro") ? "acp" : _normK(r.company);
+      const k = [_normK(r.campaign), fundoC, _normK(r.module), _normK(r.variety), _normK(r.condition)].join("|");
+      const matches = porClave.get(k) || [];
+      if (!matches.length) return;
+      campsTocadas.add(r.campaign);
+
+      const curvaKg = curveForRow(r, ov);
+      const totalKgGrupo = matches.reduce((a, f) => a + (Number(f.toneladas) || 0) * 1000, 0);
+      matches.forEach((f) => {
+        const peso =
+          matches.length === 1
+            ? 1
+            : totalKgGrupo > 0
+              ? ((Number(f.toneladas) || 0) * 1000) / totalKgGrupo
+              : 1 / matches.length;
+        const cf = { fila_id: Number(f.fila_id) };
+        if (ov.targetPrune != null) {
+          cf.poda = Math.max(1, Math.min(52, Math.round(Number(ov.targetPrune))));
+          cf.semanas_kg = curvaKg.map((v) => +(Number(v || 0) * peso).toFixed(4));
+        }
+        if (ov.targetYield != null && Number.isFinite(Number(ov.targetYield))) {
+          const faseEf = ESC_ENOS_OVERRIDE[r.campaign] || f.fase_enos || "Neutro";
+          const impEf =
+            ESC_ENOS_OVERRIDE[r.campaign]
+              ? escFactorEnosHoja4(r, faseEf) || Number(f.impacto) || 1
+              : Number(f.impacto) || 1;
+          cf.kg_planta = +(Number(ov.targetYield) / (impEf > 0 ? impEf : 1)).toFixed(6);
+        }
+        if (Object.keys(cf).length > 1) cambiosFilas.push(cf);
+      });
+    });
+
+    const enosPorCampania = { ...ESC_ENOS_OVERRIDE };
+    return {
+      cambiosFilas,
+      enosPorCampania,
+      camps: [...campsTocadas].sort((a, b) => campaignOrder(a) - campaignOrder(b)),
+      omitidosProtegidos,
+    };
+  }
+
+  $("scenPublishForecast")?.addEventListener("click", async () => {
+    try {
+      const prep = await prepararPayloadPublicacionFc();
+      if (!prep.cambiosFilas.length && !Object.keys(prep.enosPorCampania).length) {
+        showToast("No hay ajustes publicables en campañas ≥ 27/28.", "warn");
+        return;
+      }
+      _pubPayload = prep;
+      const sum = $("scenPubFcSummary");
+      if (sum) {
+        const partes = [];
+        if (prep.cambiosFilas.length) partes.push(`<b>${prep.cambiosFilas.length}</b> bloque(s) ajustados (poda / kg/plt)`);
+        if (Object.keys(prep.enosPorCampania).length) partes.push(`<b>${Object.keys(prep.enosPorCampania).length}</b> campaña(s) con cambio ENOS`);
+        const protTxt = prep.omitidosProtegidos
+          ? ` · <i>${prep.omitidosProtegidos} ajuste(s) en ≤ 26/27 se omiten por protección</i>`
+          : "";
+        sum.innerHTML = `Campañas afectadas: <strong>${prep.camps.join(", ")}</strong> · ${partes.join(" + ")}${protTxt}.`;
+      }
+      const nomIn = $("scenPubFcNombre");
+      if (nomIn) {
+        nomIn.value = ($("scenarioName")?.value || "").trim().slice(0, 80);
+      }
+      const mod = $("scenPubFcModal");
+      if (mod) mod.hidden = false;
+    } catch (e) {
+      showToast("No se pudo preparar la publicación: " + e.message, "err");
+    }
+  });
+
+  $("scenPubFcCancel")?.addEventListener("click", () => {
+    const mod = $("scenPubFcModal");
+    if (mod) mod.hidden = true;
+    _pubPayload = null;
+  });
+
+  $("scenPubFcOk")?.addEventListener("click", async () => {
+    if (!_pubPayload) return;
+    const btn = $("scenPubFcOk");
+    btn.disabled = true;
+    btn.textContent = "Publicando…";
+    try {
+      const res = await fetch("/api/forecast/editor/guardar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cambiosFilas: _pubPayload.cambiosFilas,
+          enosPorCampania: _pubPayload.enosPorCampania,
+          nombre_corte: ($("scenPubFcNombre")?.value || "").trim(),
+          motivo: ($("scenPubFcMotivo")?.value || "").trim() || "Promovido desde Escenarios y Gantt",
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || `Error HTTP ${res.status}`);
+      const mod = $("scenPubFcModal");
+      if (mod) mod.hidden = true;
+      _pubPayload = null;
+      resetCurrentAdjustments();
+      showToast(`Publicado en Forecast (${json.corte?.nombre || "Nuevo corte"}) con respaldo automático.`, "ok");
+      if (typeof ForecastBD !== "undefined") {
+        await ForecastBD.cargar(true);
+      }
+      if (typeof ForecastView !== "undefined" && typeof ForecastView.recargar === "function") {
+        ForecastView.recargar();
+      }
+    } catch (e) {
+      showToast("Error al publicar al Forecast: " + e.message, "err");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Confirmar publicación";
+    }
+  });
 }
 
 // Búsqueda en la lista de escenarios guardados.
